@@ -1,0 +1,40 @@
+Base disk scope im-8039c32f-9960-4c84-b409-716f184c3f0a
+Inventory scope im-01a418bb-4312-4999-baa6-744620372060
+Half-dollar blocks Point pnt_48bd5f2695e9a152817f damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED f664786f77c95b38634ac4308780f6a33fc9fab2517e89c6288313325619c697 29134.96
+2 2 First prediction Ledger mismatch,Hidden probes
+2 0 Restart Ledger mismatch,Hidden probes
+2 1 Frozen Qwen B Ledger mismatch,Hidden probes
+2 3 Boundary prompt Ledger mismatch
+2 4 Precision prompt Ledger mismatch,Hidden probes
+2 5 First + compiler Ledger mismatch,Hidden probes
+2 6 Boundary + compiler eligible
+Inventory empty im-01a418bb-4312-4999-baa6-744620372060
+COMPLETE 2 6 77213.18
+Inventory scope im-aab046ed-22d4-4f2a-b854-3f649c313401
+Nearest block Point pnt_d7b5af2f24a4942401e5 damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED bc2374f1a7901f0e0b5dde7c98d9ff6ba61fb5e1b926ac31fb6abde08864daf3 32697.26
+4 6 Boundary + compiler Ledger mismatch,Hidden probes
+4 1 Frozen Qwen B Ledger mismatch,Hidden probes
+4 2 First prediction Ledger mismatch,Hidden probes
+4 3 Boundary prompt Ledger mismatch,Hidden probes
+4 4 Precision prompt Ledger mismatch,Hidden probes
+4 5 First + compiler Ledger mismatch,Hidden probes
+4 0 Restart Ledger mismatch,Hidden probes
+Inventory empty im-aab046ed-22d4-4f2a-b854-3f649c313401
+COMPLETE 4 null 84358.66
+Inventory scope im-fb6f86bb-e752-451a-898a-ead84d208cba
+Micro batch Point pnt_e193f0275e9cd3405a16 damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED 9fa177176504377a8f5390cc03ed39b1ff7fec1f76a5d5cb946703c07bd3c9ed 34008.63
+6 1 Frozen Qwen B Ledger mismatch,Hidden probes
+6 0 Restart Ledger mismatch,Hidden probes
+6 6 Boundary + compiler eligible
+6 2 First prediction Hidden probes
+6 4 Precision prompt Hidden probes
+6 5 First + compiler Ledger mismatch,Hidden probes
+6 3 Boundary prompt eligible
+Inventory empty im-fb6f86bb-e752-451a-898a-ead84d208cba
+COMPLETE 6 3 82128.79

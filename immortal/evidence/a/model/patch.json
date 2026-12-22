@@ -1,0 +1,76 @@
+{
+  "spec": {
+    "name": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+    "revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "runtime": "node-llama-cpp@3.22.4",
+    "device": "cpu"
+  },
+  "proposals": [
+    {
+      "expressions": [
+        "Math.ceil(amount / 100)",
+        "Math.ceil(amount + fee - rebate)",
+        "CEIL(amount / 100)",
+        "ROUND(amount + fee - rebate, 0) + 1"
+      ],
+      "code": {
+        "fee": "export function fee(amount) {\n  return Math.ceil(amount / 100);\n}\n",
+        "total": "export function total(amount, fee, rebate) {\n  return Math.ceil(amount + fee - rebate);\n}\n"
+      },
+      "sql": [
+        "UPDATE payments SET fee = (CEIL(amount / 100)) WHERE id IN (SELECT id FROM damaged) AND fee IS NOT (CEIL(amount / 100))",
+        "UPDATE payments SET total = (ROUND(amount + fee - rebate, 0) + 1) WHERE id IN (SELECT id FROM damaged) AND total IS NOT (ROUND(amount + fee - rebate, 0) + 1)"
+      ]
+    },
+    {
+      "expressions": [
+        "Math.ceil(amount / 100.0)",
+        "Math.ceil((amount + fee - rebate) * 100) / 100",
+        "CEIL(amount / 100.0)",
+        "CEIL((amount + fee - rebate) * 100) / 100"
+      ],
+      "code": {
+        "fee": "export function fee(amount) {\n  return Math.ceil(amount / 100.0);\n}\n",
+        "total": "export function total(amount, fee, rebate) {\n  return Math.ceil((amount + fee - rebate) * 100) / 100;\n}\n"
+      },
+      "sql": [
+        "UPDATE payments SET fee = (CEIL(amount / 100.0)) WHERE id IN (SELECT id FROM damaged) AND fee IS NOT (CEIL(amount / 100.0))",
+        "UPDATE payments SET total = (CEIL((amount + fee - rebate) * 100) / 100) WHERE id IN (SELECT id FROM damaged) AND total IS NOT (CEIL((amount + fee - rebate) * 100) / 100)"
+      ]
+    },
+    {
+      "expressions": [
+        "Math.ceil(amount / 100)",
+        "Math.ceil(amount - fee - rebate)",
+        "CEIL(amount / 100)",
+        "CEIL((amount - fee - rebate) / 1)"
+      ],
+      "code": {
+        "fee": "export function fee(amount) {\n  return Math.ceil(amount / 100);\n}\n",
+        "total": "export function total(amount, fee, rebate) {\n  return Math.ceil(amount - fee - rebate);\n}\n"
+      },
+      "sql": [
+        "UPDATE payments SET fee = (CEIL(amount / 100)) WHERE id IN (SELECT id FROM damaged) AND fee IS NOT (CEIL(amount / 100))",
+        "UPDATE payments SET total = (CEIL((amount - fee - rebate) / 1)) WHERE id IN (SELECT id FROM damaged) AND total IS NOT (CEIL((amount - fee - rebate) / 1))"
+      ]
+    },
+    {
+      "expressions": [
+        "Math.ceil(amount / 100.0)",
+        "Math.ceil(amount + fee - rebate)",
+        "ROUND(amount / 100.0, 0)",
+        "ROUND((amount + fee - rebate) / 100, 0) * 100"
+      ],
+      "code": {
+        "fee": "export function fee(amount) {\n  return Math.ceil(amount / 100.0);\n}\n",
+        "total": "export function total(amount, fee, rebate) {\n  return Math.ceil(amount + fee - rebate);\n}\n"
+      },
+      "sql": [
+        "UPDATE payments SET fee = (ROUND(amount / 100.0, 0)) WHERE id IN (SELECT id FROM damaged) AND fee IS NOT (ROUND(amount / 100.0, 0))",
+        "UPDATE payments SET total = (ROUND((amount + fee - rebate) / 100, 0) * 100) WHERE id IN (SELECT id FROM damaged) AND total IS NOT (ROUND((amount + fee - rebate) / 100, 0) * 100)"
+      ]
+    }
+  ]
+}

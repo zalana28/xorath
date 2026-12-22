@@ -1,0 +1,67 @@
+--- live.mjs
++++ benchmark/live.mjs
+@@ -63,9 +63,6 @@
+     proposal: digest(plans),
+   };
+   const log = (...s) => console.log(seed, ms(t), ...s);
+-  const emit = (info) => {
+-    if (process.connected) process.send(info);
+-  };
+   const work = dir + "/" + session;
+   mkdirSync(work, { mode: 0o700 });
+   let g;
+@@ -104,7 +101,6 @@
+     const p = await x.capture(vm);
+     r.point = p.id;
+     log("point", p.id, r.profile, r.diagnosis.scope, r.diagnosis.ids.length);
+-    emit({ point: p.id, damaged: r.diagnosis.ids.length });
+     const desired = state(f.released);
+     g.set("trials");
+     const group = performance.now();
+@@ -151,14 +147,6 @@
+         reasons,
+         edits: (plan.code ? 2 : 0) + (plan.sql?.length || 0),
+       };
+-      emit({
+-        trial: {
+-          name: report.name,
+-          metrics: report.metrics,
+-          ms: ms(group),
+-          reasons,
+-        },
+-      });
+       log(plan.name, branch.id, reasons.join(", ") || "eligible");
+       if (reasons.length) await c.machine.pause(branch, { wait: true, signal });
+       return { vm: branch, token: randomUUID(), report, plan };
+@@ -171,18 +159,7 @@
+     r.trials = tests.map((t) => t.report);
+     const best = elect(r.trials);
+     r.rejectAll = elect(r.trials.filter((t) => t.reasons.length)) === null;
+-    if (!best) {
+-      const original = (await c.port.get(r.port.id)).to.machine;
+-      assert.equal(original, r.source.machine);
+-      const receipt = await g.finish();
+-      save(dir + "/refused.json", {
+-        ...r,
+-        original,
+-        gateway: receipt,
+-        queueDigest: digest(g.rows()),
+-      });
+-      throw Error("No verified repair. Keep queue and abort promotion.");
+-    }
++    assert(best, "No verified repair. Keep queue and abort promotion.");
+     r.winner = best.name;
+     const primary = tests.find((t) => t.report === best);
+     // An independent eighth restore must reproduce the elected patch.
+@@ -235,10 +212,7 @@
+     assert.equal(r.rollback.outcome, "rolled-back");
+     assert.equal(r.rollback.reason, "Injected post-route failure");
+     log("rollback confirmed");
+-    const crash =
+-      process.env.IMMORTAL_CRASH === undefined
+-        ? seed % 3 === 1
+-        : process.env.IMMORTAL_CRASH === "yes";
++    const crash = process.env.IMMORTAL_CRASH === "yes" || seed % 3 === 1;
+     const ptr = (t) => ({ id: t.vm.id, token: t.token });
+     save(work + "/job", {
+       session,

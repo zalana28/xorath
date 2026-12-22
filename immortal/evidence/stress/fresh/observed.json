@@ -1,0 +1,1 @@
+{"machine":"mch_50f4f680f815561ae827","code":{"fee":"export function fee(amount) {\n  return Math.round(amount / 100);\n}\n","total":"export function total(amount, fee, rebate) {\n  return amount - fee - rebate;\n}\n"},"failures":[[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]],"fields":[455,454]}

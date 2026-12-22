@@ -1,0 +1,20 @@
+{
+  "name": "@xorath/immortal",
+  "version": "7.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "verify": "node verify.mjs"
+  },
+  "engines": {
+    "node": ">=24.24"
+  },
+  "dependencies": {
+    "virtax": "0.1.16",
+    "acorn": "8.15.0"
+  },
+  "optionalDependencies": {
+    "node-llama-cpp": "3.22.4"
+  }
+}

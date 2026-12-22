@@ -1,0 +1,83 @@
+{
+  "seed": 21,
+  "original": "ee0106382bc6d1896430a268dbd4929808621dc430e2ade6e0c56dcba122bd5d",
+  "next": "da19d6fb0625d48105e6275f44e70bf05ee996b8a5f5ddb40e2e5489d9687afa",
+  "source": "mch_91c981305759ada0a51a",
+  "point": "pnt_8d7d56ba4fa621f98383",
+  "current": "mch_a9dc1a0332df53be9a22",
+  "stale": "mch_7d4a36c89fef1a7f05df",
+  "write": {
+    "status": 200,
+    "machine": "mch_a9dc1a0332df53be9a22",
+    "inserted": 1
+  },
+  "handoff": {
+    "rolledBack": true,
+    "events": [
+      {
+        "name": "fenced",
+        "machine": "mch_a9dc1a0332df53be9a22",
+        "atMs": 76.05
+      },
+      {
+        "name": "routed",
+        "machine": "mch_7d4a36c89fef1a7f05df",
+        "atMs": 103.09,
+        "port": "prt_8dac0f7c7e5a7ca81df9"
+      },
+      {
+        "name": "audited",
+        "machine": "mch_7d4a36c89fef1a7f05df",
+        "atMs": 232.22,
+        "digest": "ee0106382bc6d1896430a268dbd4929808621dc430e2ade6e0c56dcba122bd5d",
+        "count": 100000
+      },
+      {
+        "name": "rejected",
+        "machine": "mch_7d4a36c89fef1a7f05df",
+        "atMs": 294.89,
+        "reason": "Stale ledger"
+      },
+      {
+        "name": "routed",
+        "machine": "mch_a9dc1a0332df53be9a22",
+        "atMs": 6816.67,
+        "port": "prt_8dac0f7c7e5a7ca81df9"
+      },
+      {
+        "name": "audited",
+        "machine": "mch_a9dc1a0332df53be9a22",
+        "atMs": 6952.9,
+        "digest": "da19d6fb0625d48105e6275f44e70bf05ee996b8a5f5ddb40e2e5489d9687afa",
+        "count": 100001
+      },
+      {
+        "name": "active",
+        "machine": "mch_a9dc1a0332df53be9a22",
+        "atMs": 7093.36
+      }
+    ]
+  },
+  "retry": {
+    "status": 200,
+    "machine": "mch_a9dc1a0332df53be9a22",
+    "inserted": 0
+  },
+  "final": {
+    "status": 200,
+    "machine": "mch_a9dc1a0332df53be9a22",
+    "mode": "active",
+    "count": 100001,
+    "wrong": 0,
+    "integrity": "ok",
+    "digest": "da19d6fb0625d48105e6275f44e70bf05ee996b8a5f5ddb40e2e5489d9687afa",
+    "sample": {
+      "id": 99001,
+      "amount": 13332,
+      "rebate": 10,
+      "fee": 134,
+      "total": 13456
+    }
+  },
+  "cleaned": true
+}

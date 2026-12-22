@@ -1,0 +1,3 @@
+runs/
+*.gguf
+*.sqlite*

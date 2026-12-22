@@ -1,0 +1,54 @@
+Base disk scope im-3f60e1ba-805f-4765-9a24-6357b104af66
+Inventory scope im-101a2fc3-de95-4134-b959-174ecebb4623
+5 12495.46 point pnt_12aa4eded983df66158d Mixed corruption data + code 909
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0 0 Math.ceil(amount / 100)
+1 0 amount + fee - rebate
+2 0 CEIL(amount / 100)
+3 0 total = amount + fee - rebate
+3 1 total = CEIL(amount + fee - rebate)
+3 2 total = CEIL(amount + fee - rebate)
+3 3 total = CEIL((amount + fee) - rebate)
+3 4 total = CEIL((amount + fee - rebate) * 100) / 100
+3 5 total = CEIL((amount + fee - rebate) * 100) / 100
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Model syntax exhausted
+
+3 !== 4
+
+    at file:///home/ubuntu/lab/harden/generate.mjs:113:14 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 4,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
+Inventory empty im-101a2fc3-de95-4134-b959-174ecebb4623
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at run (file:///home/ubuntu/lab/harden/live.mjs:137:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/ubuntu/lab/harden/live.mjs:365:22
+    at async withImage (file:///home/ubuntu/lab/harden/infra.mjs:267:5)
+    at async file:///home/ubuntu/lab/harden/live.mjs:358:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

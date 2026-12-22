@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>PHOENIX · Recovery review · XØRATH 6.0</title>
+<style>
+/*FONTS*/
+:root{--ink:#f4f6f5;--muted:#abbbbf;--stroke:#303c41;--surface:#192328;--accept:#74e5bd;--reject:#faac7b;--page:#0f161a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 'Public Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,.summary{max-width:1340px;width:93%;margin:auto}
+header,nav,.split,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:21px 0;border-bottom:1px solid var(--stroke)}
+header b{font-size:21px;letter-spacing:-.7px}header span{color:var(--muted);font-size:15px;margin-left:12px}header b i{font-style:normal;color:var(--accept)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;min-height:44px}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d6edfc;outline-offset:-3px}
+#download,select{padding:8px 16px;border-radius:6px;border:1px solid #56676e;background:var(--surface);font-size:14px;font-weight:600}
+button:hover,#download:hover,select:hover{background:#28383e}
+main{display:grid;grid-template-columns:225px minmax(0,1fr);gap:clamp(24px,4vw,68px);margin-top:30px}
+aside{align-self:start}aside .split{padding:0 8px;margin-bottom:12px}
+#list{max-height:668px;overflow:auto;scrollbar-width:thin;border-top:1px solid var(--stroke)}
+#list button{display:grid;text-align:left;grid-template-columns:1fr auto;width:100%;font-size:15px;padding:11px 9px;border-bottom:1px solid var(--stroke)}
+#list button small{grid-column:1/-1;font-size:13px;margin-top:2px}
+[aria-current=true]{background:var(--surface);box-shadow:inset 3px 0 var(--accept);color:var(--accept)}
+small,p,summary,footer,.muted{color:var(--muted)}small,footer{font-size:14px}p{margin:7px 0 14px}
+h1{font-size:clamp(28px,3.5vw,49px);line-height:1.09;margin:0;letter-spacing:-1.4px}h2{font-size:20px;margin:0;letter-spacing:-.45px}
+.money{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:16px 0 26px}del{color:var(--reject)}strong{color:var(--accept)}
+.money strong,.money del{font-size:21px}#mobile{display:none}
+#chart{margin:14px 0 0;border-top:1px solid var(--stroke)}
+.lane{width:100%;display:grid;grid-template-columns:148px 1fr 73px 100px;align-items:center;gap:10px;border-bottom:1px solid var(--stroke);padding:9px 13px;text-align:left;font-size:15px}
+.lane span:nth-child(3),.lane span:last-child{text-align:right}
+.lane span:last-child{font-weight:600;color:var(--reject)}
+.lane.good span:last-child{color:var(--accept)}
+.track{height:20px;position:relative;background:repeating-linear-gradient(to right,#2e3a40 0 1px,transparent 1px 25%)}
+.bar{position:absolute;height:10px;top:5px;background:var(--reject);border-radius:2px}
+.good .bar{background:var(--accept)}
+#detail{background:var(--surface);padding:18px 20px;margin-bottom:28px;border-radius:0 0 6px 6px}
+#detail p{color:var(--ink);font-size:16px;margin:3px 0 14px}
+.stats{display:flex;flex-wrap:wrap;gap:16px 28px}
+.stats b{display:block;font-weight:550;font-size:16px}
+#route{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 20px;gap:12px}
+#route div{border-top:2px solid #487466;padding-top:8px}
+#route b{display:block;font-weight:550}
+#route code{color:var(--accept);font-size:14px}
+details{padding:12px 0;border-top:1px solid var(--stroke)}
+summary{cursor:pointer;padding:10px 1px;color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;color:var(--accept);font-size:14px}
+code{overflow-wrap:anywhere}
+footer{margin:18px 0 48px;flex-wrap:wrap;align-items:baseline}
+#summary{color:var(--muted);font-size:14px}
+@media(max-width:920px){main{display:block;margin-top:18px}aside{display:none}#mobile{display:flex;margin-bottom:22px}header span{display:none}}
+@media(max-width:630px){header b{font-size:17px}#download{font-size:13px;padding:5px 10px}main,header{width:91%}header{padding:12px 0}h1{letter-spacing:-.7px}h2{font-size:18px}.lane{grid-template-columns:1fr 65px 79px;gap:3px;font-size:14px;padding:8px 9px}.track{grid-row:2;grid-column:1/-1;height:12px}.bar{top:2px;height:7px}#detail{padding:12px}#route{grid-template-columns:1fr}#route div{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}#route code{font-size:13px}#route b,small{font-size:13px}.split{flex-wrap:wrap;gap:6px}.stats{display:grid;grid-template-columns:1fr 1fr}.money{gap:7px}.money strong,.money del{font-size:17px}.money small{width:100%}p{font-size:15px}}
+</style></head>
+<body>
+<header><b>XØRATH <i>/</i> PHOENIX<span>6.0 &nbsp; · &nbsp; Boxd recovery review</span></b><button id="download">Export incident</button></header>
+<main>
+<aside><div class="split"><b>Incidents</b><small>Recovery</small></div><div id="list"></div></aside>
+<article>
+<nav id="mobile"><label for="pick">Recorded incident</label><select id="pick"></select></nav>
+<div id="headline" aria-live="polite"></div>
+<div class="split"><h2>Recovery trials</h2><small>Select a branch to inspect</small></div>
+<div id="chart" aria-label="Select a recovery trial"></div>
+<section id="detail" aria-live="polite"></section>
+<div class="split"><h2>Traffic handoff</h2><small id="queued"></small></div>
+<div id="route"></div>
+<p id="outcome"></p>
+<details><summary>Inspect the original VM after wake</summary><div id="forensic"></div></details>
+<details><summary>Read the generated JavaScript and SQL</summary><pre id="patch"></pre></details>
+<details><summary>What if the standby is one payment behind?</summary><p id="stale"></p></details>
+<details><summary>How to read these measurements</summary><p>Each incident starts with 100,000 synthetic payments. The five strategies run from one Virtax Point. A sixth VM repeats the passing strategy. Select a trial to inspect its checks. Bars show the interval from requesting a fork to evaluating its result. The time at right is the duration.</p><p>Recovery runs from the first failed semantic audit until a client sees the active VM through Virtax Ingress. The separate journal accepts 100 batches during the race. Route changes include a staged write rejection and ledger verification. Requests were sampled, so the recordings cannot establish uninterrupted availability.</p><p>Lab A and Lab B are separate single-node clusters in Frankfurt. The model ran in the first incident of each lab. Subsequent runs reused its validated output. Memory and file descriptors belong to the ledger process.</p></details>
+<footer><div id="summary"></div>Offline replay · 22 Dec 2026</footer>
+</article></main>
+<script>
+const dataset=/*RECORDS*/null;
+const el=id=>document.getElementById(id),num=n=>n.toLocaleString('en-US'),sec=n=>(n/1000).toFixed(2)+' s',money=n=>'$'+(n/100).toFixed(2),seq=n=>String(n).padStart(2,'0')
+const names=['Restart','Roll back code','Code only','SQL only','Code + SQL','Repeat check']
+let current
+function chooseBranch(i){
+ const t=current.trials[i]
+ for(const [j,b] of Array.from(el('chart').children).entries())b.setAttribute('aria-current',String(i===j))
+ const why=t.reasons.length?t.reasons.join('. ')+'.':i===4?'Both checks passed. This VM took over payment traffic after journal replay.':'The repair passed again on an independent VM. This VM served as the standby.'
+ const pairs=[['Incorrect rows',num(t.after.wrong)],['Canary failures',t.failed+' / 50'],['Ledger RSS',(t.metrics.rss/1048576).toFixed(1)+' MiB'],['Open files',t.metrics.fd],['Process CPU',((t.metrics.cpu.user+t.metrics.cpu.system)/1000).toFixed(1)+' ms']]
+ el('detail').innerHTML='<small>'+names[i]+' · <code>'+t.machine+'</code></small><p>'+why+'</p><div class="stats">'+pairs.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'
+}
+function selectIncident(i){
+ const r=dataset.runs[i];current=r
+ for(const [j,b] of Array.from(el('list').children).entries())b.setAttribute('aria-current',String(i===j))
+ el('pick').value=String(i)
+ const a=r.incident.sample,b=r.final.sample
+ el('headline').innerHTML='<h1 class="ts-title">'+num(r.incident.wrong)+' payments corrected</h1><p>The API returned HTTP 200 with incorrect charges in run '+seq(r.seed)+'. Recovery took <b>'+sec(r.recoveryMs)+'</b> '+(r.inferenceMs?'including model inference.':'using the earlier patch.')+'</p><div class="money"><small>Payment '+num(a.id)+'</small><del>'+money(a.total)+'</del><strong>'+money(b.total)+'</strong><small>after reconciliation</small></div>'
+ const end=Math.max(...r.trials.map(t=>t.finishedMs))
+ el('chart').replaceChildren(...r.trials.map((t,j)=>{
+ const btn=document.createElement('button')
+ const verdict=t.reasons.length?'Rejected':j===4?'Promoted':'Standby'
+ btn.className='lane '+(t.reasons.length?'':'good')
+ btn.innerHTML='<span>'+names[j]+'</span><span class="track"><span class="bar" style="left:'+100*t.startMs/end+'%;width:'+100*(t.finishedMs-t.startMs)/end+'%"></span></span><span>'+sec(t.finishedMs-t.startMs)+'</span><span>'+verdict+'</span>'
+ btn.onclick=()=>chooseBranch(j)
+ return btn
+ }))
+ chooseBranch(4)
+ el('queued').textContent=num(r.journal.accepted)+' queued payments replayed'
+ el('route').innerHTML=r.routes.map((s,j)=>'<div><b>'+['Promote','Switch to standby','Return to primary'][j]+'</b><code title="'+s.machine+'">'+s.machine.slice(-10)+'</code> <small>'+sec(s.ms)+'</small></div>').join('')
+ el('outcome').textContent='All '+num(r.final.count)+' rows matched the independent calculation, including two live writes. Both retries added zero rows.'
+ el('forensic').innerHTML='<p>The original VM rejected a write after waking from hibernation. Its '+num(r.forensics.reply.original.wrong)+' incorrect payments remain intact.</p><small>Original VM</small> <code>'+r.source.machine+'</code><br><small>Point</small> <code>'+r.point+'</code><br><small>Ledger SHA-256</small> <code>'+r.incident.digest+'</code>'
+ const p=dataset.models[r.lab]
+ el('patch').textContent=p.fee+'\n'+p.total+'\n'+p.sql.join('\n')
+}
+dataset.runs.forEach((r,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>Incident '+seq(r.seed)+'</span><span>'+sec(r.recoveryMs)+'</span><small>Lab '+r.lab+' · '+(r.inferenceMs?'New patch':'Reused patch')+'</small>'
+ b.onclick=()=>selectIncident(i);el('list').append(b)
+ el('pick').add(new Option(seq(r.seed)+' · Lab '+r.lab+' · '+sec(r.recoveryMs),i))
+})
+el('summary').textContent=dataset.runs.length+' incidents · '+dataset.runs.length*6+' restores · Boxd Frankfurt'
+el('pick').onchange=e=>selectIncident(Number(e.target.value))
+el('download').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}))
+ a.download='phoenix-'+seq(current.seed)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+const fault=dataset.fault
+el('stale').textContent='In a separate test, the standby held '+num(fault.handoff.events[2].count)+' payments. The current writer held '+num(fault.final.count)+'. The controller detected the stale copy at '+sec(fault.handoff.events[3].atMs)+' and restored the current writer at '+sec(fault.handoff.events[6].atMs)+'. Retrying the last payment inserted '+fault.retry.inserted+' rows.'
+selectIncident(0)
+</script>
+<!--LICENSE--></body></html>

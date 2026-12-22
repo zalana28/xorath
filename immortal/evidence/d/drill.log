@@ -1,0 +1,29 @@
+Base disk scope im-e6132588-af45-40b1-8b9d-357667ecf054
+Inventory scope im-94135de7-db9f-4b84-b982-1442bcac1b06
+Inventory scope im-94135de7-db9f-4b84-b982-1442bcac1b06
+Inventory empty im-94135de7-db9f-4b84-b982-1442bcac1b06
+Inventory scope im-e6132588-af45-40b1-8b9d-357667ecf054
+Inventory empty im-e6132588-af45-40b1-8b9d-357667ecf054
+Recovered orphan scope im-94135de7-db9f-4b84-b982-1442bcac1b06
+Base disk scope im-0a1e59a2-495e-417c-8e89-a2bfc6e09e36
+Inventory scope im-42c36e67-e835-4965-9dd4-f9c31d017f2f
+31 12289.39 point pnt_0f797edc0842c58a6d49 Rounding drift data + code 909
+31 35898.59 SQL only mch_962d1bcc376afd3a8bc0 Ledger differs from invoices, 62 of 64 failed canaries, Unexpected write count
+31 36600.86 Qwen A mch_5410ec05accfd5c78523 Ledger differs from invoices, Unexpected write count
+31 36640.31 Code only mch_f6e5099ac1edbe970ad0 Ledger differs from invoices
+31 36978.33 Restart mch_2fa2ddfda71a596c59d4 Ledger differs from invoices, 62 of 64 failed canaries
+31 37163.32 Qwen B mch_0e1e1d1ec94240ebcdc7 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+Inventory empty im-42c36e67-e835-4965-9dd4-f9c31d017f2f
+file:///home/ubuntu/lab/immortal/live.mjs:184
+      throw Error("No verified repair. Keep queue and abort promotion.");
+            ^
+
+Error: No verified repair. Keep queue and abort promotion.
+    at run (file:///home/ubuntu/lab/immortal/live.mjs:184:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/ubuntu/lab/immortal/live.mjs:316:22
+    at async withImage (file:///home/ubuntu/lab/immortal/infra.mjs:267:5)
+    at async file:///home/ubuntu/lab/immortal/live.mjs:309:3
+
+Node.js v24.24.0
+PASS refuse all, no backend activated, pending 239

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Watch a Virtax application repair and follow payment #170041 through the loss of the primary Boxd machine."
+    />
+    <title>Watch The Last Writer · XØRATH 7.0</title>
+    <link rel="stylesheet" href="font.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        color-scheme: dark;
+        margin: auto;
+        width: min(92%, 1312px);
+        font:
+          16px/1.5 "Public Sans",
+          system-ui,
+          sans-serif;
+        color: #f0f7f2;
+        background: #0d1514;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        padding: 12px 0;
+        border-bottom: 1px solid #345049;
+      }
+      header b {
+        letter-spacing: 1px;
+      }
+      b span,
+      a,
+      button[aria-current] {
+        color: #a6f1c3;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        text-underline-offset: 4px;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #9acbf6;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(38px, 5vw, 64px);
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+        margin: 30px 0 10px;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.025em;
+      }
+      p,
+      footer {
+        color: #b5cabf;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(288px, 29%);
+        align-items: start;
+        gap: 26px;
+        margin: 24px 0;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1440/1026;
+        max-height: 70vh;
+        background: #080e0d;
+        border-radius: 9px;
+        border: 1px solid #345049;
+        object-fit: contain;
+      }
+      aside {
+        padding: 22px;
+        background: #14211d;
+        border: 1px solid #345049;
+        border-radius: 9px;
+      }
+      button {
+        display: flex;
+        width: 100%;
+        text-align: left;
+        gap: 14px;
+        align-items: baseline;
+        cursor: pointer;
+        font: inherit;
+        border: 0;
+        border-bottom: 1px solid #345049;
+        padding: 13px 5px;
+        background: transparent;
+        color: inherit;
+      }
+      button:hover {
+        background: #23342e;
+      }
+      button[aria-current] {
+        font-weight: 700;
+        box-shadow: inset 3px 0 #a6f1c3;
+        padding-left: 10px;
+      }
+      button span {
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+        color: #c4d8ce;
+      }
+      aside p {
+        font-size: 15px;
+        margin-top: 18px;
+      }
+      footer {
+        border-bottom: 0;
+        border-top: 1px solid #345049;
+        margin-bottom: 18px;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        aside {
+          padding: 16px;
+        }
+        header {
+          font-size: 14px;
+        }
+        h1 {
+          margin-top: 18px;
+        }
+        video {
+          max-height: none;
+        }
+        button {
+          padding: 10px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>XØRATH <span> / </span> IMMORTAL</b
+      ><a href="../">Open interactive replay</a>
+    </header>
+    <main>
+      <h1>The Last Writer</h1>
+      <p>
+        Watch a payment survive the loss of its primary machine.
+        <span>2 min 10 s · English on-screen text</span>
+      </p>
+      <div class="layout">
+        <video
+          playsinline
+          controls
+          preload="metadata"
+          poster="preview.png"
+          src="last-writer.mp4"
+          aria-label="The Last Writer, narrated with on-screen captions"
+        >
+          Your browser cannot play this video.
+        </video>
+        <aside>
+          <h2>Chapters</h2>
+          <button data-at="0"><span>0:00</span>Find the faulty invoices</button>
+          <button data-at="12"><span>0:12</span>Race seven Virtax VMs</button>
+          <button data-at="30">
+            <span>0:30</span>Interrupt the controller
+          </button>
+          <button data-at="60.5"><span>1:00</span>Lose the primary host</button>
+          <button data-at="79"><span>1:19</span>Verify the standby</button>
+          <button data-at="96"><span>1:36</span>Compare blind repairs</button>
+          <button data-at="118"><span>1:58</span>Learn from intact rows</button>
+          <p>
+            The first minute shows a live lab recording. The second part replays
+            separate Boxd experiments using recorded evidence.
+          </p>
+          <p id="status" role="status" hidden></p>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/zalana28/xorath/blob/main/last-writer/REPORT.md"
+        >Read the experiment report</a
+      ><a href="../video/">Watch Forkline 3.1</a
+      ><a href="last-writer.mp4">Open MP4</a>
+    </footer>
+    <script>
+      const player = document.querySelector("video"),
+        chapters = Array.from(document.querySelectorAll("[data-at]")),
+        statusLine = document.querySelector("#status");
+      function update() {
+        const active = chapters
+          .filter((b) => Number(b.dataset.at) <= player.currentTime)
+          .at(-1);
+        for (const b of chapters) {
+          if (b === active) b.setAttribute("aria-current", "step");
+          else b.removeAttribute("aria-current");
+        }
+      }
+      function failure() {
+        statusLine.hidden = false;
+        statusLine.textContent =
+          "Playback paused. Use the video controls or the Open MP4 link below.";
+      }
+      for (const b of chapters)
+        b.addEventListener("click", () => {
+          player.currentTime = Number(b.dataset.at);
+          player.play().catch(failure);
+        });
+      player.addEventListener("timeupdate", update);
+      player.addEventListener("playing", () => (statusLine.hidden = true));
+      player.addEventListener("error", failure);
+      update();
+    </script>
+  </body>
+</html>
