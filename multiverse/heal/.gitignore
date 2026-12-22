@@ -1,0 +1,6 @@
+*.db
+*.db-*
+*.pem
+!evidence/issuer.pem
+*.key
+results/

@@ -1,0 +1,9 @@
+No machines.
+No networks.
+No points.
+No disks.
+v24.24.0
+7.0.0-48-generic
+virtax_host           262144  0
+kvm_amd               262144  0
+kvm                  1536000  1 kvm_amd

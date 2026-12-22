@@ -29,3 +29,9 @@ jobs:
           node cli.mjs verify evidence
           npm test
           node cli.mjs export evidence "$RUNNER_TEMP/observatory.html"
+      - name: Verify service healing, rollback and persistent data
+        working-directory: multiverse/heal
+        run: |
+          node verify.mjs
+          node --test *.test.mjs
+          node demo.mjs

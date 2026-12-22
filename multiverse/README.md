@@ -1,5 +1,7 @@
 # XØRATH 5.0 · The Multiverse Engine
 
+**New in the service recovery preview** — [Run a supervised HTTP service](heal/README.md) or [inspect the two service recovery experiments](heal/REPORT.md). The signed 100-branch inventory experiment remains independently reproducible.
+
 **One live inventory process. One Virtax Point. 100 independent VM branches.**
 
 At order 777, a warehouse has exactly one unit left. The incumbent refuses to ship it. Which replacement policy can recover the order while keeping the remaining ledger correct?

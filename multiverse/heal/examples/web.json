@@ -1,0 +1,32 @@
+{
+  "commands": [
+    {
+      "name": "current",
+      "argv": [
+        "python3",
+        "-m",
+        "http.server",
+        "{port}",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "current"
+      ]
+    },
+    {
+      "name": "stable",
+      "argv": [
+        "python3",
+        "-m",
+        "http.server",
+        "{port}",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "stable"
+      ]
+    }
+  ],
+  "checks": [{ "path": "/", "status": 200, "text": "ready\n" }],
+  "interval": 250
+}

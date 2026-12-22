@@ -1,0 +1,19 @@
+{
+  "commands": [
+    { "name": "legacy", "argv": ["{node}", "notes.mjs", "legacy"] },
+    { "name": "partial", "argv": ["{node}", "notes.mjs", "partial"] },
+    { "name": "utf8", "argv": ["{node}", "notes.mjs", "utf8"] }
+  ],
+  "checks": [
+    { "path": "/health", "status": 200, "json": { "ok": true } },
+    {
+      "path": "/notes/1",
+      "status": 200,
+      "json": { "text": "Jakarta · 東京 🌏" }
+    }
+  ],
+  "after": [
+    { "path": "/integrity", "status": 200, "json": { "integrity": "ok" } }
+  ],
+  "interval": 150
+}
