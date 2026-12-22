@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XØRATH · Multiverse Observatory</title>
+<style>
+/*FONT*/
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c1016;--panel:#121821;--line:#283140;--dim:#a4b0c1;--pass:#70e6bd;--err:#ff937c;--ink:#eff4fc;--blue:#96bbff}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,.metrics,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:17px 4%;border-bottom:1px solid var(--line)}
+strong{font-size:18px;letter-spacing:.12em}
+header span,small,.dim,footer{color:var(--dim)}
+main{max-width:1550px;margin:auto;padding:25px 4%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.035em;font-weight:570}
+h2{font-size:18px;font-weight:580}h3{font-size:22px}
+p{line-height:1.5}small{font-size:13px}
+button,select{border:1px solid #39465a;background:#1b2431;color:var(--ink);font:inherit;font-weight:530;border-radius:7px;padding:9px 13px;cursor:pointer}
+button:hover{border-color:var(--blue)}:focus-visible{outline:2px solid white;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.ts-button{background:var(--pass);color:#0b201c;border-color:var(--pass);font-weight:650}
+.metrics{padding:20px 0;justify-content:flex-start;gap:40px;flex-wrap:wrap}
+.metrics b{display:block;font-size:25px;margin-top:5px;font-weight:550}
+.pass{color:var(--pass)}.err{color:var(--err)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+section,aside{padding:21px;min-width:0}
+section{background:#10161e}
+aside{background:#161e29;border-left:1px solid var(--line)}
+#map{position:relative;margin:14px 0;background-image:radial-gradient(#263341 1px,transparent 1px);background-size:17px 17px}
+#fan{position:absolute;inset:0 auto 0 0;width:14%;height:100%}
+.lane{margin-left:14%;display:flex;gap:10px;align-items:center;height:68px}
+.name{width:116px;font-weight:520;font-size:14px}
+.cells{display:grid;flex:1;align-items:center;position:relative;grid-template-columns:repeat(var(--n),1fr)}
+.cells:before{content:"";height:1px;background:#475365;position:absolute;inset:50% 0}
+.cell{padding:0;position:relative;height:44px;border:0;background:none;display:grid;place-items:center}
+.cell:after{content:"";height:12px;width:12px;border-radius:50%;background:#3c4657;box-shadow:0 0 0 3px #10161e}
+.cell.pass:after,.cell.err:after,.cell.running:after{background:currentColor}
+.cell.running{color:#ffcf78}
+.cell.err:after{transform:rotate(45deg);border-radius:2px;width:10px;height:10px}
+.cell[aria-pressed=true]:after,.cell:hover:enabled:after{outline:2px solid white;outline-offset:4px}
+.rail{border-top:1px solid var(--line);padding-top:13px}
+input{accent-color:var(--pass);width:100%;margin:12px 0}
+code,.num{font:13px ui-monospace,monospace;color:var(--blue);overflow-wrap:anywhere}
+#inspect h3{margin:13px 0 5px}
+#inspect .row{margin:9px 0}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.values div{background:#0e151e;border-radius:6px;padding:10px}
+.values b{display:block;margin-top:4px;font-size:18px}
+aside #intervene{margin-top:12px}aside button{font-size:14px;width:100%;margin-top:10px}
+#board{overflow:auto;margin:12px 0 18px}
+table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);font-size:14px;padding:10px}
+th{font-size:13px;font-weight:500;color:var(--dim)}
+th:first-child,td:first-child{text-align:left}
+td button{padding:3px 0;background:none;border:0;color:var(--ink)}
+td button:hover{text-decoration:underline}
+footer{font-size:13px;flex-wrap:wrap}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line)}.metrics{gap:24px}.name{width:95px}}
+@media(max-width:720px){header span,#fan{display:none}.lane{margin-left:0;display:block;height:auto;margin:14px 0}.cells{grid-template-columns:repeat(10,1fr)}.cells:before{display:none}.cell{height:31px}.row,nav,header{flex-wrap:wrap}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:15px}.metrics b{font-size:20px}.name{width:auto}section,aside{padding:14px}.metrics small,small{font-size:12px}nav{gap:6px}button,select{min-height:40px}header{padding:14px}main{padding:18px 4%}}
+</style>
+<header><div><strong>XØRATH</strong>　<span>Multiverse Observatory　/　05</span></div><div id="mode"></div></header>
+<main>
+<div class="row"><h1>Inventory recovery</h1><nav><button id="winner">Show repair</button><button class="ts-button" id="play">Replay run</button></nav></div>
+<div class="metrics" id="stats"></div>
+<div class="layout">
+<section>
+<div class="row"><h2>Branch map</h2><small><span class="pass">● Matched</span>　<span class="err">◆ Diverged</span>　◯ Selected</small></div>
+<div id="map"></div>
+<div class="rail"><div class="row"><small id="point"></small><small id="elapsed"></small></div>
+<input type="range" id="progress" aria-label="Completed branches" min="0">
+<div class="row"><small id="checkpoint"></small><small id="phase"></small></div></div>
+</section>
+<aside><div class="row"><h2>Inspect branch</h2><select id="branch" aria-label="Branch"></select></div>
+<div id="inspect"></div><div id="intervene" hidden><div class="row"><label for="supply">Order 801 restock</label><select aria-label="Change restock" id="supply"></select></div><small>Switch to a recorded VM with this supply and its own demand and fault scenario.</small></div>
+</aside></div>
+<section id="lab" hidden style="margin:16px 0 0;border:1px solid var(--line);border-radius:12px">
+<div class="row"><div><h2>Try the repair</h2><p class="dim" id="source"></p></div>
+<div class="row"><label for="quantity">Units requested</label>
+<input type="number" style="width:94px;background:#1b2431;color:white;padding:9px;font:inherit;border:1px solid #465369;border-radius:6px" id="quantity" min="1" max="1000000" value="1">
+<button id="simulate">Run locally</button></div></div>
+<p role="status" id="outcome"></p></section>
+<div class="row" style="margin-top:25px"><h2>Agent standings</h2><small>Ranked by incorrect records, then mean CPU time</small></div>
+<div id="board"></div>
+<footer><span>Costs estimate 1 vCPU and 1 GiB per restore through result retrieval. Host billing is separate.</span><span id="stamp"></span></footer>
+</main>
+<script>
+let p=/*STATE*/
+const $=id=>document.getElementById(id)
+const labels=p.labels
+/*RANK*/
+const policies=/*POLICIES*/
+let n=p.results.length,selected=1,record=p.trigger,timer=null
+const format=id=>'B'+String(id).padStart(3,'0')
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const rows=()=>p.results.slice(0,n)
+function choose(id){
+ selected=Number(id);draw()
+}
+function simulate(){
+ const r=rows().find(x=>x.id===selected)
+ if(!p.signed||n!==p.total||!r)return
+ const t=record-1,quantity=Number($('quantity').value)
+ $('source').textContent='Local replay · '+format(r.id)+' before order '+record+' · '+labels[p.champion]
+ const msg=$('outcome')
+ if(record<=p.checkpoint){msg.textContent='Choose an order after '+p.checkpoint+'.';return}
+ if(!Number.isInteger(quantity)||quantity<1||quantity>1000000){msg.textContent='Enter a whole number from 1 to 1,000,000.';return}
+ const input=orders(r.scenario),stock=r.trace[t-1][0]
+ input[t]=quantity
+ const replay=execute(input,t,stock,policies[p.champion])
+ const changed=replay.filter(([a,b],i)=>a!==r.trace[t+i][0]||b!==r.trace[t+i][1]).length
+ msg.textContent=stock+' in stock · '+(replay[0][1]?'Accepted':'Rejected')+' · '+replay[0][0]+' left · '+changed+' records differ from '+format(r.id)
+}
+$('simulate').onclick=simulate
+$('quantity').oninput=simulate
+function inspect(r){
+ if(!r){$('inspect').innerHTML='<p style="margin:24px 0">Waiting for the first restore.</p>';return}
+ const s=p.reference[r.scenario][record-1],v=r.trace[record-1]
+ const val=([stock,ok])=>'<b>'+(ok?'Accepted':'Rejected')+'</b><small>'+stock+' left</small>'
+ $('inspect').innerHTML='<h3 class="'+(r.mismatch?'err':'pass')+'">'+labels[r.agent]+'</h3><small>'+safe(r.machine)+'</small><div class="row"><span>'+safe(r.fault)+'</span><span class="num">'+r.ms.toFixed(2)+' ms</span></div><p class="dim">'+safe(r.evidence)+'</p><div class="row rail"><label for="record">Order <b id="number">'+record+'</b></label><small>'+(r.first?'First drift at '+r.first:'All records matched')+'</small></div><input id="record" type="range" min="1" max="1000" value="'+record+'"><div class="values"><div><small>Expected</small>'+val(s)+'</div><div class="'+(String(v)===String(s)?'pass':'err')+'"><small>Observed</small>'+val(v)+'</div></div><button id="jump">'+(r.first?'Jump to first difference':'Inspect trigger order')+'</button>'
+ $('record').oninput=e=>{
+ record=+e.target.value;simulate()
+ const actual=r.trace[record-1],expected=p.reference[r.scenario][record-1]
+ $('number').textContent=record
+ const [left,right]=document.querySelectorAll('.values div')
+ left.innerHTML='<small>Expected</small>'+val(expected)
+ right.innerHTML='<small>Observed</small>'+val(actual)
+ right.className=String(actual)===String(expected)?'pass':'err'
+ }
+ $('jump').onclick=()=>{record=r.first||p.trigger;inspect(r);simulate()}
+}
+function draw(){
+ const shown=rows(),done=p.signed&&n===p.total
+ const picked=shown.find(r=>r.id===selected)||shown.at(-1)
+ if(picked)selected=picked.id
+ $('mode').textContent=p.signed?'Signed run · Boxd / Virtax':'Live · provisional'
+ $('mode').className=p.signed?'pass':'num'
+ $('winner').disabled=!p.signed
+ $('play').disabled=!p.signed
+ $('progress').max=p.results.length;$('progress').value=n
+ $('progress').disabled=!p.signed
+ $('branch').innerHTML=[...shown].sort((a,b)=>a.id-b.id).map(r=>'<option value="'+r.id+'">'+format(r.id)+'</option>').join('')
+ $('branch').value=selected
+ const hits=shown.filter(r=>!r.mismatch).length
+ $('stats').innerHTML=[['Restores',n+' / '+p.total,''],['Matched',hits,'pass'],['Diverged',n-hits,'err'],['Selected repair',done?labels[p.champion]:'Pending','pass']].map(([label,value,cls])=>'<div><small>'+label+'</small><b class="'+cls+'">'+value+'</b></div>').join('')
+ $('map').style.setProperty('--n',p.total/5)
+ let svg='<svg id="fan" viewBox="0 0 120 275" preserveAspectRatio="none" aria-hidden="true">'
+ for(let i=0;i<5;i++)svg+='<path d="M20 137 C65 137 52 '+(27+i*55)+' 112 '+(27+i*55)+'" stroke="'+(done&&i===p.champion?'#70e6bd':'#6685ad')+'" stroke-width="1.4" fill="none"/>'
+ svg+='<circle cx="20" cy="137" r="14" fill="#162941" stroke="#96bbff"/><circle cx="20" cy="137" r="6" fill="#96bbff"/></svg>'
+ $('map').innerHTML=svg+labels.map((label,i)=>{
+ let html='<div class="lane"><div class="name '+(done&&i===p.champion?'pass':'')+'">'+label+'</div><div class="cells">'
+ for(let j=0;j<p.total/5;j++){
+ const r=shown.find(x=>x.agent===i&&x.scenario===j)
+ const running=!p.signed&&p.active.some(x=>x.agent===i&&x.scenario===j)
+ const desc=r?format(r.id)+' · '+label+' · '+safe(r.fault)+' · '+(r.first?'Diverged':'Matched'):running?'Running':'Pending'
+ html+='<button class="cell '+(r?r.first?'err':'pass':running?'running':'')+'" aria-label="'+desc+'" title="'+desc+'" aria-pressed="'+(r?.id===selected)+'" '+(r?'data-id="'+r.id+'"':'disabled')+'></button>'
+ }
+ return html+'</div></div>'
+ }).join('')
+ $('point').textContent=p.host?.point||'Capturing Point'
+ $('checkpoint').textContent='Shared checkpoint · Order '+p.checkpoint
+ $('phase').textContent=done?'Recovery confirmed · extra restore':p.signed?'Replay · completion order':p.active.length+' active'
+ $('elapsed').textContent=((done?p.elapsed:shown.at(-1)?.at||0)/1000).toFixed(1)+' s'
+ const standings=rank(shown).filter(r=>r.total)
+ $('board').innerHTML='<table><thead><tr>'+['Strategy','Matched','Wrong records','Guest ms','CPU ms','RSS MiB','Est. µUSD'].map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+standings.map(r=>'<tr><td><button data-id="'+shown.find(x=>x.agent===r.i).id+'" class="'+(done&&r.i===p.champion?'pass':'')+'">'+r.agent+(done&&r.i===p.champion?' · Selected':'')+'</button></td><td>'+r.correct+' / '+r.total+'</td><td>'+r.misses+'</td><td>'+r.ms.toFixed(2)+'</td><td>'+(r.cpu/1000).toFixed(2)+'</td><td>'+(r.rss/1048576).toFixed(1)+'</td><td>'+r.cost.toFixed(1)+'</td></tr>').join('')+'</tbody></table>'
+ $('stamp').textContent=p.created.slice(0,10)+' · UTC'
+ $('intervene').hidden=!done
+ if(done){
+ $('supply').innerHTML=shown.filter(r=>r.agent===picked.agent).sort((a,b)=>a.scenario-b.scenario).map(r=>'<option value="'+r.id+'">+'+((r.scenario+1)*13)+'</option>').join('')
+ $('supply').value=picked.id
+ }
+ $('lab').hidden=!done
+ inspect(picked);simulate()
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Replay run'}
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(n===p.total)n=0
+ $('play').textContent='Pause'
+ timer=setInterval(()=>{n++;if(n>=p.total)stop();draw()},150)
+ draw()
+}
+$('progress').oninput=e=>{stop();n=+e.target.value;draw()}
+$('supply').onchange=e=>{stop();record=801;choose(e.target.value)}
+$('branch').onchange=e=>{stop();choose(e.target.value)}
+$('winner').onclick=()=>{stop();n=p.total;record=p.trigger;$('quantity').value='1';choose(p.results.find(r=>r.agent===p.champion&&r.scenario===0).id)}
+document.onclick=e=>{if(e.target.dataset.id){stop();choose(e.target.dataset.id);document.querySelector('.cell[aria-pressed=true]')?.focus({preventScroll:true})}}
+draw()
+async function refresh(){
+ if(p.signed)return
+ try{
+ const next=await (await fetch('/state',{cache:'no-store'})).json()
+ p=next;n=p.results.length;draw()
+ }catch{$('mode').textContent='Feed interrupted · retrying'}
+ setTimeout(refresh,1400)
+}
+refresh()
+</script></html>
