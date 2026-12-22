@@ -15,7 +15,7 @@ All amounts are synthetic cents. These are separate experiments run in Frankfurt
 | 7. Restore an interrupted writer | [writers.mjs](writers.mjs) | Four independent cohorts of 1, 8, 32 and 100 restored VMs. |
 | 8. Recover after deleting a primary | [loss.mjs](loss.mjs) · [recovery.mjs](recovery.mjs) | First deletion exposed an election bug. After the fix, the second deletion recovered automatically. |
 | 9. Choose or withhold a repair | [trials.mjs](trials.mjs) · [repair.mjs](repair.mjs) | 120 distinct restores across 30 cases. Three SQLite tables checked per repair. |
-| 10. Reproduce the verdict | [judge.mjs](judge.mjs) · [independent.py](independent.py) | Two offline implementations and two separate one-ghost live smoke runs, including a fresh lab. |
+| 10. Reproduce the verdict | [judge.mjs](judge.mjs) · [independent.py](independent.py) | Two offline implementations and three separate one-ghost live smoke runs, including the packaged build. |
 
 ## Why fork the VM?
 
@@ -48,7 +48,7 @@ The prototype supports one cooperative checkpoint, one specific validation contr
 | [32](evidence/a/px-b32/result.json) | 6 | 2 | 64 | 72.455 s |
 | [100](evidence/a/px-b100/result.json) | 6 | 2 | 200 | 191.184 s |
 
-Every final balance was 100,000 − 30,000 − 5,000 = 65,000. The 100 restorations were spread across waves. Elapsed time includes preparation and excludes final cleanup. These measurements establish neither a 100-client concurrency result nor a speedup over serial execution. Two additional one-ghost checks are recorded [before](evidence/judge/a.json) and [after](evidence/reinstalled/a.json) rebuilding the lab.
+Every final balance was 100,000 − 30,000 − 5,000 = 65,000. The 100 restorations were spread across waves. Elapsed time includes preparation and excludes final cleanup. These measurements establish neither a 100-client concurrency result nor a speedup over serial execution. Two additional one-ghost checks are recorded [before](evidence/judge/a.json) and [after](evidence/reinstalled/a.json) rebuilding the lab. A third [one-ghost run](evidence/packaged/a.json) and a [two-VM Python continuation](evidence/python/packaged.json) were executed from a clean copy of the packaged build.
 
 **T5 · Full Boxd machine loss.** An operator deliberately removed the temporary primary while it led the three-member etcd cluster. On the [first attempt](evidence/failed/first-survivor.log), a leadership election produced HTTP 503. The standby exited. [C's read](evidence/failed/first-ledger.json) found P exactly once, balance 70,000. We preserved this failed trial.
 
@@ -78,6 +78,6 @@ The 100-writer experiment preceded the addition of the repair handlers. [Origina
 
 Development exposed a lease-ID encoding error, a reconnect timeout during an early partition drill, the first failed deletion, a guest image without both runtimes and a [UTF-8 receipt mismatch](evidence/failed/unicode.log). We corrected the encoding and recovery paths, used the pinned full Debian image with Node and Python, and standardized the compact JSON representation for the tested record types. Early plumbing pilots are excluded from the reported cohorts. Only selected failed logs were retained.
 
-[Provider usage](evidence/provenance/usage.json) is a point-in-time report across both labs. The provider may still settle rows marked incomplete. Scope checks matched the original inventory after cleanup. No live account access is required to review any result.
+[Provider usage](evidence/provenance/usage.json) is a point-in-time report across all three labs. The provider may still settle rows marked incomplete. Scope checks matched the original inventory after cleanup. No live account access is required to review any result.
 
-The seven deleted machines showed **USD 0.346385** in recorded usage at this check. Six machine records were still marked incomplete. This is a provisional total for the lab, including setup, pilots and reinstallation. It cannot be attributed to any individual repair strategy.
+The ten deleted machines showed **USD 0.356494** in recorded usage at this check. The provider still listed 6 of the records as incomplete. This provisional total includes setup, pilots and reinstallation. It cannot be attributed to any individual repair strategy.

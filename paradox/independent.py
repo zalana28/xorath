@@ -144,7 +144,7 @@ assert loss['proof']['retry']['receipt']==loss['proof']['original']['posted']['r
 assert loss['proof']['premature']==False and loss['absent'] and loss['standbyPresent']
 print('Surviving member C confirms B. Ledger validation complete.')
 
-for folder in ['judge','reinstalled']:
+for folder in ['judge','reinstalled','packaged']:
     a,b=[load(f'{folder}/{k}.json') for k in 'ab']
     assert a['b']==b and a['n']==len(a['ghosts'])==1
     restored(a['ghosts'][0],a['arm'])
@@ -162,12 +162,12 @@ assert r['fromLastPulseMs']==r['settled']-r['events'][-1][1]
 assert int(r['first']['rev'])<int(r['promoted'])<int(r['final']['rev'])
 assert r['events'][-1][1]<r['expired']<r['settled']
 assert all(a[0]<b[0] and a[1]<b[1] and int(a[2])<int(b[2]) for a,b in zip(r['events'],r['events'][1:]))
-print('Validated both Judge Mode samples, first failed election and subsequent successful retry.')
+print('Validated all three Judge Mode samples, first failed election and subsequent successful retry.')
 
 def utf8(record):
     return json.dumps(record,ensure_ascii=False,separators=(',',':')).encode()
 
-for name,n in [('two',2),('eight',8)]:
+for name,n in [('two',2),('eight',8),('packaged',2)]:
     f=load('python/'+name+'.json')
     assert f['n']==len(f['branches'])==n
     stream=b''.join(utf8(row)+b'\n' for row in f['tail'])

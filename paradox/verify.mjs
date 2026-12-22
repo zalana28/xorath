@@ -127,7 +127,7 @@ export function verify() {
   );
   assert.equal(r.retry.reason, "REPLAY");
   assert.equal(r.debit.receipt.writer, r.vm);
-  for (const dir of ["judge", "reinstalled"]) {
+  for (const dir of ["judge", "reinstalled", "packaged"]) {
     ghost(
       json(dir + "/a"),
       json(dir + "/b"),
@@ -149,10 +149,11 @@ export function verify() {
     ...provenance("hosts"),
     provenance("replacement"),
     ...provenance("clean-hosts"),
+    ...provenance("packaged-hosts"),
   ];
   const usage = provenance("usage");
-  assert.equal(hosts.length, 7);
-  assert.equal(new Set(hosts.map((h) => h.providerIdHash)).size, 7);
+  assert.equal(hosts.length, 10);
+  assert.equal(new Set(hosts.map((h) => h.providerIdHash)).size, 10);
   assert.deepEqual(
     hosts.map((h) => h.providerIdHash).sort(),
     usage.machines.map((m) => m.providerIdHash).sort(),
@@ -170,6 +171,8 @@ export function verify() {
     "final-inventory-b",
     "reinstalled-a",
     "reinstalled-b",
+    "packaged-a",
+    "packaged-b",
   ]) {
     assert.deepEqual(
       file("evidence/provenance/" + key + ".txt")
@@ -185,10 +188,22 @@ export function verify() {
       ],
     );
   }
-  const forks = ["two", "eight"].map((key, i) => {
+  const shipping = provenance("packaged");
+  const instants = [
+    shipping.started,
+    shipping.prepared,
+    shipping.writerCompleted,
+    shipping.forkCompleted,
+  ].map(Date.parse);
+  for (let i = 1; i < instants.length; i++)
+    assert(instants[i] > instants[i - 1]);
+  for (const [name, sum] of Object.entries(shipping.installerHashes)) {
+    assert.equal(digest(file("lab/" + name)), sum);
+  }
+  const forks = ["two", "eight", "packaged"].map((key, i) => {
     const f = json("python/" + key),
       seq = lines("python/" + key);
-    const n = [2, 8][i];
+    const n = [2, 8, 2][i];
     assert.equal(f.n, n);
     assert.equal(f.n, f.branches.length);
     for (const path of ["example.py", "vmfork.py"])

@@ -1,0 +1,6 @@
+{"phase":"parked","ms":80518,"source":"mch_23b6c0a5705e3a92304a","pid":1,"offset":6}
+{"phase":"captured","ms":82767,"point":"pnt_3adb843f366daebf598f"}
+{"phase":"resumed","ms":87463,"index":0,"vm":"mch_e96c708cefe4c668a14e","pid":1}
+{"phase":"resumed","ms":87763,"index":1,"vm":"mch_727df804123446c6d772","pid":1}
+{"phase":"served","ms":88054,"machine":"mch_727df804123446c6d772","port":31415,"receipt":"d290ef6ed483f24cd9df54296d1bc192fe1c3a3a57498807a3f0f25bd748b91e"}
+{"phase":"verified","ms":88245,"count":2,"point":"pnt_3adb843f366daebf598f","index":1,"port":31415,"winner":"mch_727df804123446c6d772"}
