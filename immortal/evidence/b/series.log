@@ -1,0 +1,174 @@
+Base disk scope im-264b3df4-9363-4eec-b47c-786aca784c6a
+Inventory scope im-0f041aba-0cb4-4dc8-995e-620fa49bb670
+11 15194.33 point pnt_7cc0864aa01735da8476 Mixed corruption data + code 909
+11 56453.92 Qwen D mch_29a261da5139cbe4a122 Ledger differs from invoices, Unexpected write count
+11 56557.5 Qwen A mch_f4e367cf70a6970c6299 Ledger differs from invoices, Unexpected write count
+11 57430.76 SQL only mch_3b36f58dfdb5ea3829d3 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+11 57611.7 Qwen B mch_86478b596aa6b5457931 eligible
+11 57686.77 Qwen C mch_6311330d99cd8b9a7bc6 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+11 57707.28 Restart mch_a05ec4058bd52758fcf5 Ledger differs from invoices, 64 of 64 failed canaries
+11 58238.71 Code only mch_1041098dab245c4d5408 Ledger differs from invoices
+11 65908.9 Qwen B mch_895fded01fb9adfda61f eligible
+11 66800.86 promoted Qwen B 54136.34
+11 68908.92 rollback confirmed
+Inventory scope im-0f041aba-0cb4-4dc8-995e-620fa49bb670
+11 70185.36 controller normal
+11 76388.45 verified 170569
+Inventory empty im-0f041aba-0cb4-4dc8-995e-620fa49bb670
+PASS 11 77002.14
+Inventory scope im-fabd534c-6834-418f-9877-e068c88c6667
+12 13264.99 point pnt_91c8a5b4176a5313a992 Code regression code 0
+12 57397.69 Code only mch_03232917099eb03e2d43 eligible
+12 58732.22 Qwen B mch_e9ae7c530bc092a3e937 eligible
+12 58779.52 Restart mch_6e38d4be050bdaf27618 63 of 64 failed canaries
+12 58879.04 SQL only mch_ade24e0d0974724a4f89 63 of 64 failed canaries
+12 58922.26 Qwen A mch_b3758400f49debdcc3f4 eligible
+12 59097.53 Qwen D mch_6ef343c8e9b384b9e3d4 eligible
+12 59116.83 Qwen C mch_c5cd82c58a6b28abd4b6 64 of 64 failed canaries
+12 66705.02 Code only mch_60b7c1ecdd4a499a12e8 eligible
+12 67919.03 promoted Code only 55756.3
+12 69902.67 rollback confirmed
+Inventory scope im-fabd534c-6834-418f-9877-e068c88c6667
+12 71111.18 controller normal
+12 76055.65 verified 170581
+Inventory empty im-fabd534c-6834-418f-9877-e068c88c6667
+PASS 12 76612.7
+Inventory scope im-f77a3b9d-ec46-4dc3-8f58-451cec3f55d1
+13 13258.63 point pnt_5238ac38890f40d267d8 Rounding drift data + code 909
+13 56373.06 Restart mch_812ca591734608c6be66 Ledger differs from invoices, 62 of 64 failed canaries
+13 56983.36 Qwen C mch_8e0c84b6bbadeaa2e8fc Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+13 57022.13 Qwen A mch_f2856d67484663f82b9e Ledger differs from invoices, Unexpected write count
+13 57076.15 SQL only mch_28712fde4ab008c8b224 Ledger differs from invoices, 62 of 64 failed canaries, Unexpected write count
+13 57097.33 Qwen B mch_5dc08bcd94947d76fcf4 eligible
+13 57207.01 Qwen D mch_73d695fb54fd023280e1 Ledger differs from invoices, Unexpected write count
+13 57316.95 Code only mch_a3f18e107513c497d8c1 Ledger differs from invoices
+13 65087.51 Qwen B mch_9d352a84578c0252a947 eligible
+13 66362.41 promoted Qwen B 54351.5
+13 68295.37 rollback confirmed
+Inventory scope im-f77a3b9d-ec46-4dc3-8f58-451cec3f55d1
+Inventory scope im-f77a3b9d-ec46-4dc3-8f58-451cec3f55d1
+13 70679 controller resumed
+13 75931.34 verified 170582
+Inventory empty im-f77a3b9d-ec46-4dc3-8f58-451cec3f55d1
+PASS 13 76430.97
+Inventory scope im-87976483-022d-4912-8ea3-a250c81277c8
+14 13028.33 point pnt_9c6363cf48e10fcd26d9 Fee sign reversal data + code 909
+14 55033.64 Qwen D mch_d36fafb6a2a676e4f4fb Ledger differs from invoices, Unexpected write count
+14 55509.05 Qwen C mch_6c4be0a200aa7fcf4696 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+14 55974.67 Qwen A mch_15f06ae44dca615beb5b Ledger differs from invoices, Unexpected write count
+14 56078.16 Code only mch_0094eb011d0dd4d159ec Ledger differs from invoices
+14 56146.93 Qwen B mch_480ac4de7655b934c26b eligible
+14 56158.64 SQL only mch_6885231df5209d56f141 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+14 56298.43 Restart mch_2924c58e8030de4e8450 Ledger differs from invoices, 64 of 64 failed canaries
+14 63612.7 Qwen B mch_ddf86a3486e67e7a0371 eligible
+14 64736.1 promoted Qwen B 52859.39
+14 66831.28 rollback confirmed
+Inventory scope im-87976483-022d-4912-8ea3-a250c81277c8
+14 67990.1 controller normal
+14 72986.33 verified 170556
+Inventory empty im-87976483-022d-4912-8ea3-a250c81277c8
+PASS 14 73490.96
+Inventory scope im-1105ddd6-2c33-4603-85b2-f34cb1c97779
+15 13076.01 point pnt_67e19c877b0eb60b95a4 Missing rebate data + code 905
+15 44679.91 Qwen C mch_d13f472ed92a4f842424 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+15 44743.24 Restart mch_f1abfe058b5d2e58f262 Ledger differs from invoices, 63 of 64 failed canaries
+15 44923.72 SQL only mch_90f155f5e9d15f61c0ac Ledger differs from invoices, 63 of 64 failed canaries, Unexpected write count
+15 45020.05 Qwen B mch_beaba62b1687f8e8a3d9 eligible
+15 45220.5 Qwen D mch_54b82244282a01a9eee7 Ledger differs from invoices, Unexpected write count
+15 45614.7 Qwen A mch_80c792fee613d9fec402 Ledger differs from invoices, Unexpected write count
+15 45720.96 Code only mch_6b00a90242e6eaa04a0d Ledger differs from invoices
+15 53610.96 Qwen B mch_42680dd136bf691cc893 eligible
+15 55962.85 promoted Qwen B 43691.75
+15 58087.03 rollback confirmed
+Inventory scope im-1105ddd6-2c33-4603-85b2-f34cb1c97779
+15 59285.44 controller normal
+15 64569.39 verified 170478
+Inventory empty im-1105ddd6-2c33-4603-85b2-f34cb1c97779
+PASS 15 65112.09
+Inventory scope im-11f8db27-4912-4d88-a287-e4ce9210ff88
+16 13283.99 point pnt_aaf2e347e7e301cbc0cb Stale import data 303
+16 54156.63 Qwen A mch_79dda25358ed4c78d960 Ledger differs from invoices, Unexpected write count
+16 54238.44 Qwen D mch_faeb122c6137d9a7791a Ledger differs from invoices, Unexpected write count
+16 54319.61 Qwen C mch_4ffea5c71d67e274bcda Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+16 54394.37 Qwen B mch_2616c145e1b7516c2564 eligible
+16 54421.63 Code only mch_e5050cfd6ae937ef99b1 Ledger differs from invoices
+16 54496.94 Restart mch_d3ae04d986cad4e382a6 Ledger differs from invoices
+16 54616.5 SQL only mch_0005fe9e83a4ead86d7e Ledger differs from invoices, Unexpected write count
+16 62543.6 Qwen B mch_948aab5460475120a03c eligible
+16 63487.24 promoted Qwen B 51463.21
+16 65429.41 rollback confirmed
+Inventory scope im-11f8db27-4912-4d88-a287-e4ce9210ff88
+Inventory scope im-11f8db27-4912-4d88-a287-e4ce9210ff88
+16 68026.93 controller resumed
+16 73988.8 verified 170564
+Inventory empty im-11f8db27-4912-4d88-a287-e4ce9210ff88
+PASS 16 74535.44
+Inventory scope im-7dcab680-a7fe-4dd9-9ee6-ab4ae895f02c
+17 13741.44 point pnt_6dfa6b31e03cb7534ef5 Mixed corruption data + code 909
+17 56217.64 Qwen D mch_b49eca3127c96a7ee7a1 Ledger differs from invoices, Unexpected write count
+17 57024.5 Code only mch_69164cbc12eb52873adc Ledger differs from invoices
+17 57295.33 Qwen B mch_3c69944623006e731131 eligible
+17 57326.16 SQL only mch_4a49b15d06583377c820 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+17 57443.16 Qwen C mch_608fbf731b9605f7021d Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+17 57539.03 Restart mch_6ce5f333ce07dafad3c4 Ledger differs from invoices, 64 of 64 failed canaries
+17 57583.15 Qwen A mch_e8ebd63a3b8abec6079f Ledger differs from invoices, Unexpected write count
+17 65954.97 Qwen B mch_18820b7760c04243c28f eligible
+17 66853.14 promoted Qwen B 54134.02
+17 68511.93 rollback confirmed
+Inventory scope im-7dcab680-a7fe-4dd9-9ee6-ab4ae895f02c
+17 69771.68 controller normal
+17 75564.58 verified 170571
+Inventory empty im-7dcab680-a7fe-4dd9-9ee6-ab4ae895f02c
+PASS 17 76098.48
+Inventory scope im-ae793dc4-c72b-43b2-be0e-e7703c8a65fd
+18 13746.18 point pnt_b8a7d461a0d9ca8d8b6e Code regression code 0
+18 55572.68 SQL only mch_68515a1cc38147b5f793 63 of 64 failed canaries
+18 55598.21 Qwen A mch_823ef1bca97d4e7ba72a eligible
+18 55747.98 Qwen B mch_bb23b801f30a64513a09 eligible
+18 56211.47 Qwen D mch_2eda87483332cd72bc18 eligible
+18 56308.6 Restart mch_50d375d9d0980a9638cf 63 of 64 failed canaries
+18 56402.13 Qwen C mch_a216a40a99377e35246d 64 of 64 failed canaries
+18 56410.28 Code only mch_0bdf9e148732c6703bac eligible
+18 63284.21 Code only mch_a9dbb70737026458493d eligible
+18 64200.26 promoted Code only 51699.19
+18 66146.6 rollback confirmed
+Inventory scope im-ae793dc4-c72b-43b2-be0e-e7703c8a65fd
+18 67347.28 controller normal
+18 72788.25 verified 170552
+Inventory empty im-ae793dc4-c72b-43b2-be0e-e7703c8a65fd
+PASS 18 73270.59
+Inventory scope im-1c975432-db1e-4023-a7d6-ca57be256927
+19 13944.51 point pnt_0438bc86ec01d30f9711 Rounding drift data + code 909
+19 56766.42 Qwen D mch_6490830d5513ac5c9553 Ledger differs from invoices, Unexpected write count
+19 56878.82 Restart mch_bd463332034d301ce499 Ledger differs from invoices, 62 of 64 failed canaries
+19 56903.43 SQL only mch_119c2810edb0effc6a6f Ledger differs from invoices, 62 of 64 failed canaries, Unexpected write count
+19 57056.98 Qwen B mch_8021d1595e392385d79a eligible
+19 57593.86 Qwen C mch_46f8a3c4f635eea9213a Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+19 57646.72 Qwen A mch_a30863bf66ac187e3b38 Ledger differs from invoices, Unexpected write count
+19 57935.52 Code only mch_ecbb476d15a5b259bdab Ledger differs from invoices
+19 65622.97 Qwen B mch_d15df708fc4fb153f34d eligible
+19 67123.74 promoted Qwen B 54242.93
+19 68685.42 rollback confirmed
+Inventory scope im-1c975432-db1e-4023-a7d6-ca57be256927
+Inventory scope im-1c975432-db1e-4023-a7d6-ca57be256927
+19 71206.73 controller resumed
+19 76974.2 verified 170586
+Inventory empty im-1c975432-db1e-4023-a7d6-ca57be256927
+PASS 19 77516.87
+Inventory scope im-02d1bb29-9e33-44bf-b09c-16425d031076
+20 14449.78 point pnt_acafe137f93c965fafbc Fee sign reversal data + code 909
+20 50133.22 Restart mch_0f90be3d1df02bf0e053 Ledger differs from invoices, 64 of 64 failed canaries
+20 51103.88 Qwen C mch_3007677d80e54ae55d43 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+20 51107.48 Qwen A mch_3bc5ed4d4abbf3fa4adb Ledger differs from invoices, Unexpected write count
+20 51333.84 Qwen B mch_5fd8bce8299b094a2872 eligible
+20 51800.06 Code only mch_9b840e43c287a22563c0 Ledger differs from invoices
+20 51806.84 SQL only mch_1dca23c97c7e4e559de1 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+20 51866.36 Qwen D mch_ce44f252fbb9d963e0ee Ledger differs from invoices, Unexpected write count
+20 59922.2 Qwen B mch_77539b5941392bfc609b eligible
+20 60902.6 promoted Qwen B 47694.76
+20 63388.09 rollback confirmed
+Inventory scope im-02d1bb29-9e33-44bf-b09c-16425d031076
+20 65380.05 controller normal
+20 71081.71 verified 170532
+Inventory empty im-02d1bb29-9e33-44bf-b09c-16425d031076
+PASS 20 71647.28

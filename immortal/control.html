@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>XØRATH · Live chaos console</title>
+  <style>
+    /*FONTS*/
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101717;
+      color: #f6f6ed;
+      font:
+        17px/1.6 "Public Sans",
+        sans-serif;
+      margin: 6vh auto;
+      max-width: 960px;
+      padding: 20px;
+    }
+    small {
+      font: 13px monospace;
+      color: #94e7bc;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      letter-spacing: -0.05em;
+    }
+    form {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 22px 0;
+      border-block: 1px solid #415050;
+    }
+    button,
+    select,
+    a {
+      font: inherit;
+      border-radius: 6px;
+      padding: 10px 14px;
+      border: 1px solid #557665;
+      background: #1b2a28;
+      color: inherit;
+      cursor: pointer;
+    }
+    button,
+    a {
+      background: #abeec4;
+      color: #0d3328;
+      font-weight: 700;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: #c6d7d1;
+      font-size: 14px;
+    }
+    input {
+      width: 18px;
+      height: 18px;
+      accent-color: #74e09e;
+    }
+    #samples {
+      font-variant-numeric: tabular-nums;
+    }
+    #samples div {
+      border-bottom: 1px solid #324643;
+      padding: 10px 0;
+    }
+    a {
+      display: inline-block;
+    }
+    a[hidden] {
+      display: none;
+    }
+  </style>
+  <small>XØRATH / IMMORTAL　　 LIVE LAB</small>
+  <h1>Inject a payment fault</h1>
+  <p>
+    Each run creates temporary Virtax resources in this private cluster. All
+    payments are synthetic. The interruption targets only the newly spawned
+    promotion controller.
+  </p>
+  <form>
+    <label
+      >Incident
+      <select id="pick"></select></label
+    ><label><input type="checkbox" id="crash" checked /> Kill the healer</label
+    ><button>Run incident</button>
+  </form>
+  <p role="status" id="progress">Ready</p>
+  <a href="/result" hidden>Inspect verified result →</a>
+  <div id="samples"></div>
+  <pre id="logs"></pre>
+  <script>
+    const cfg = /*CONFIG*/ null,
+      $ = (s) => document.querySelector(s),
+      headers = { Authorization: "Bearer " + cfg.token };
+    cfg.profiles.forEach((label, i) =>
+      $("#pick").add(new Option(label, i + 1)),
+    );
+    async function refresh() {
+      const r = await fetch("/state", { headers });
+      if (!r.ok) throw Error("State unavailable");
+      const s = await r.json();
+      $("button").disabled = s.running;
+      $("#progress").textContent = s.running
+        ? "Running · " +
+          (s.origin
+            ? s.origin.damaged +
+              " affected invoices · " +
+              s.samples.length +
+              " restores evaluated"
+            : "Preparing Virtax")
+        : s.failed
+          ? "Stopped. Review lab logs."
+          : s.complete
+            ? "Verified · resources released"
+            : "Ready";
+      $("a").hidden = !s.complete;
+      $("#logs").textContent = s.lines.join("\n");
+      $("#samples").replaceChildren(
+        ...s.samples.map((t) => {
+          const node = document.createElement("div"),
+            m = t.metrics;
+          node.textContent = [
+            t.name,
+            t.reasons.length ? "Rejected" : "Eligible",
+            Math.round(m.rss / 1048576) + " MiB RSS",
+            m.fd + " FDs",
+            ((m.cpu.user + m.cpu.system) / 1000).toFixed(1) + " ms CPU",
+            m.io.match(/^write_bytes: \d+/m)?.[0],
+          ].join("   /   ");
+          return node;
+        }),
+      );
+    }
+    $("form").onsubmit = async (e) => {
+      e.preventDefault();
+      $("button").disabled = true;
+      const r = await fetch("/run", {
+        headers,
+        method: "POST",
+        body: JSON.stringify({
+          seed: +$("#pick").value,
+          crash: $("#crash").checked,
+        }),
+      });
+      if (!r.ok && r.status !== 409)
+        $("#progress").textContent = "Request rejected";
+      await refresh();
+    };
+    async function poll() {
+      try {
+        await refresh();
+      } catch {
+        $("#progress").textContent = "Connection lost";
+        $("button").disabled = true;
+      }
+      setTimeout(poll, 1200);
+    }
+    poll();
+  </script>
+</html>

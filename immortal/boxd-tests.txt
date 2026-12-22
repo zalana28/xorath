@@ -1,0 +1,40 @@
+Boxd FRA · Node 24.24.0 · Virtax 0.1.16
+A, B and C each completed ten incidents. See evidence/{a,b,c}/series.log.
+D ran drill.mjs with five rejected forks, recovered the orphan scope and reopened 239 pending transactions.
+D ran live-browser.cjs with Chromium on a fresh eight-restore incident, including the controller interruption.
+See evidence/d/{drill.log,ui.log,browser.json,refused.json,drill.json}.
+Final inventories cover all four labs and five Virtax resource kinds.
+Checking phoenix
+ℹ pass 28
+ℹ fail 0
+ℹ skipped 0
+Checking debugger
+ℹ pass 11
+ℹ fail 0
+ℹ skipped 0
+Checking multiverse
+ℹ pass 17
+ℹ fail 0
+ℹ skipped 0
+Checking multiverse/heal
+ℹ pass 20
+ℹ fail 0
+ℹ skipped 0
+Checking multiverse/auto
+ℹ pass 16
+ℹ fail 0
+ℹ skipped 0
+ℹ tests 165
+ℹ suites 0
+ℹ pass 165
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+cfc5ae19b9e9a123e94cde565fbf21c350d62893c90ffed92e3eb5acb4c66567  ../standalone1.html
+154aa0c67cb5c35a09ccdcc51bc7a4546e6a873ac59ba95f4d17ae2caeccba7f  ../summary1.json
+PASS 320 offline controls, comparison, SQL, export, no overflow
+PASS 375 offline controls, comparison, SQL, export, no overflow
+PASS 768 offline controls, comparison, SQL, export, no overflow
+PASS 1024 offline controls, comparison, SQL, export, no overflow
+PASS 1440 offline controls, comparison, SQL, export, no overflow
