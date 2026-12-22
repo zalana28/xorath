@@ -1,0 +1,90 @@
+> @xorath/forkline@4.0.0 test
+> node --test tests.mjs
+
+✔ finds rounding error in all four channels (0.878977ms)
+✔ no false positive on identical code (110.3282ms)
+✔ transient divergence, escaped JSON pointer, last row convergence (107.121304ms)
+✔ rejects unstable controls (1.011858ms)
+✔ rejects mismatched memory commitment (0.656555ms)
+✔ rejects invalid boundaries and backend (0.438833ms)
+✔ guest exception aborts experiment (61.630413ms)
+✔ no symlinks in artifacts (62.232458ms)
+✔ signature, payload, key substitution and trailing junk (4.327075ms)
+✔ reproduce all three signed Boxd traces locally from published inputs (404.134177ms)
+✔ reject duplicated networks and missing lifecycle events (1.325831ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 965.52626
+
+added 35 packages in 779ms
+
+> @xorath/multiverse@5.0.0 test
+> node --test tests.mjs
+
+✔ independent resource counts and lifecycle bindings (1.025759ms)
+✔ every agent faces every scenario once (0.213612ms)
+✔ reproduce all 100 traces using generated policies (50.365471ms)
+✔ failure and selected repair (1.690343ms)
+✔ alternate order and rewind guard (1.745144ms)
+✔ modified repair cannot execute (1.10173ms)
+✔ wrong issuer and tampering (15.121993ms)
+✔ reject invalid disk (35.265478ms)
+✔ reject invalid hook (31.470477ms)
+✔ reject invalid marker (45.850234ms)
+✔ reject invalid source (24.382629ms)
+✔ reject invalid fault (23.826524ms)
+✔ reject invalid winner (126.856415ms)
+✔ reject invalid trace (41.896942ms)
+✔ reject invalid score (52.651819ms)
+✔ reject invalid cost (24.52589ms)
+✔ reject invalid incomplete (23.412251ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 713.349267
+Verified issuer PEM SHA-256 8e3daad91623deee0fd3ab738cc21c812d88f16150df00348449584e3e93adf0
+notes pnt_1acb6afa06a2ac9ae9d2 4 restores, original VM recovered mch_21793eddf8061bce1efb records 3
+inbox pnt_4881341d36b46a0ddcb9 3 restores, original VM recovered mch_28cfd01b5b25c489ee1d records 3
+┌─────────┬───────────────┬─────────────┬───────────┐
+│ (index) │ action        │ ms          │ release   │
+├─────────┼───────────────┼─────────────┼───────────┤
+│ 0       │ 'exit'        │ 851.883287  │ 'current' │
+│ 1       │ 'bad-release' │ 1012.588141 │ 'stable'  │
+└─────────┴───────────────┴─────────────┴───────────┘
+✔ signed receipts for two separate Points (0.772867ms)
+✔ modified payload and issuer substitution (2.943874ms)
+✔ reject application swap (1.397051ms)
+✔ reject missing repeat (2.564951ms)
+✔ reject invalid disk (5.181963ms)
+✔ reject recovery state (1.045488ms)
+✔ reject lost event (1.618193ms)
+✔ reject source change (1.032589ms)
+✔ reject missing rollback (1.113869ms)
+✔ reject invalid release (2.256178ms)
+✔ damaged source journal cannot overwrite either data file (286.58543ms)
+✔ SQLite content incident, failed canary, promotion and persistent writes (1701.474863ms)
+✔ rollback after the new process starts serving ordinary requests (446.438112ms)
+✔ no candidate passes, no switch and no parallel repair (178.590736ms)
+✔ in-flight requests drain on promotion (1031.02296ms)
+✔ timeout and oversized response fail closed (218.119347ms)
+✔ circuit opens after persistent faults (470.579689ms)
+✔ reject incomplete or malformed service contracts (14.318437ms)
+✔ watch entry point starts on loopback and releases service on SIGTERM (159.616205ms)
+✔ manifest-only recovery of Python HTTP server via watch CLI (1114.3678ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5408.070429

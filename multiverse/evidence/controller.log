@@ -1,0 +1,104 @@
+Inventory scope fl-0973dd6f-2f66-4ce9-8198-dd4a2ffd5dd0
+Point ready pnt_95fb2ca8aaad811ab87b
+Finished 1 mch_705effc12245ad6dc79d clean 224
+Finished 2 mch_8df0c48d4988a0e6914e clean 0
+Finished 3 mch_979e8f04d976bca2fdef clean 0
+Finished 4 mch_2e755619aa553e906f86 clean 0
+Finished 5 mch_51e01df66bb199198306 clean 0
+Finished 6 mch_df3fb760330f1a9fba5a touched 33554432 0
+Finished 7 mch_7f8143209dffbf3ccd68 touched 33554432 0
+Finished 11 mch_7ebc65ebc9df500f1248 file size limit 0
+Finished 10 mch_02f0926dd56cc8ac521f touched 33554432 224
+Finished 9 mch_03f45894998afbcc88a1 touched 33554432 0
+Finished 8 mch_3df48a7f4a04b308babc touched 33554432 0
+Finished 14 mch_1647aa5044045401bbd4 file size limit 224
+Finished 15 mch_a8ef922313525a2cc17e file size limit 0
+Finished 12 mch_dd3b46091bda2fd65683 file size limit 0
+Finished 13 mch_d381624aca87329437c3 file size limit 0
+Finished 19 mch_f8064b4fae1137cee182 ECONNREFUSED 0
+Finished 16 mch_8dd468ed041d8a6e380b ECONNREFUSED 0
+Finished 18 mch_c31a2f83aa7e15d85933 ECONNREFUSED 224
+Finished 17 mch_986cc7baa963a93477eb ECONNREFUSED 0
+Finished 23 mch_90dd36ca362843751671 closed sqlite connection 0
+Finished 20 mch_4662f44ab8d21786aed5 ECONNREFUSED 0
+Finished 22 mch_ddd1f95a749080bd83b8 closed sqlite connection 224
+Finished 21 mch_054f683c9d56aeb19b52 closed sqlite connection 0
+Finished 27 mch_3ffea54254da32372cc9 SIGKILL 0
+Finished 26 mch_786d857fe03dd79233f6 SIGKILL 224
+Finished 24 mch_1b38e6e33ec598a93ddc closed sqlite connection 0
+Finished 25 mch_2890a3d4ea9a06f9244e closed sqlite connection 0
+Finished 31 mch_3e0f98e2c98bc6e7159a replica rejected 0
+Finished 28 mch_31a047f2a7385bd34b98 SIGKILL 0
+Finished 30 mch_1d63d8954afec295baea SIGKILL 0
+Finished 29 mch_73a23304f578f0723a11 SIGKILL 0
+Finished 32 mch_c44164309752d367b7e6 replica rejected 0
+Finished 35 mch_4730a244c86a09f6cea3 replica rejected 224
+Finished 34 mch_73782b780463fd44dacb replica rejected 0
+Finished 33 mch_f2149b3431199bbfa6b5 replica rejected 0
+Finished 39 mch_6719af06a83892796a3b clean 224
+Finished 36 mch_27c471486e95e4a9b9d5 clean 0
+Finished 37 mch_aa57dd66527bb1905abe clean 0
+Finished 38 mch_5d79c1a53980fa2d388d clean 0
+Finished 40 mch_679dad15241735cebc0a clean 0
+Finished 43 mch_cd8fd0e593dcc2fb71c0 touched 33554432 224
+Finished 42 mch_be0bbbb5bd5801e8f650 touched 33554432 0
+Finished 41 mch_39789071474799b35810 touched 33554432 0
+Finished 47 mch_de512533ff9a16bfde96 file size limit 224
+Finished 46 mch_35944d070d82045c8d99 file size limit 0
+Finished 44 mch_f7b1d2f24dc3861e8477 touched 33554432 0
+Finished 45 mch_a6e69045b22bf08ff6bb touched 33554432 0
+Finished 49 mch_d43b090889965bf3d2df file size limit 0
+Finished 51 mch_8f2ac3654c7f0d5b862e ECONNREFUSED 224
+Finished 48 mch_a89eedf215b5bfaf9a05 file size limit 0
+Finished 50 mch_d47754a41c02b64c649a file size limit 0
+Finished 53 mch_d349cf7e2f22438ae88d ECONNREFUSED 0
+Finished 52 mch_a2202cc05b9eb90bdd21 ECONNREFUSED 0
+Finished 54 mch_8064d120a8de1101bd05 ECONNREFUSED 0
+Finished 55 mch_6bde1a79ffa7af6698f0 ECONNREFUSED 0
+Finished 57 mch_bc901249c67af20e991c closed sqlite connection 0
+Finished 56 mch_208660f74392c4d811d4 closed sqlite connection 0
+Finished 58 mch_99ce34645d51158250e3 closed sqlite connection 0
+Finished 59 mch_e6b4b873a6536f79c5b3 closed sqlite connection 0
+Finished 61 mch_3bde49d26cb4dee1eb5d SIGKILL 0
+Finished 60 mch_d5508c34553bae47468f closed sqlite connection 224
+Finished 62 mch_206b495f825a6deb65db SIGKILL 0
+Finished 63 mch_ff2a6cac1f0ed404ccd5 SIGKILL 0
+Finished 65 mch_70dc4f5798f0f34a056d SIGKILL 0
+Finished 64 mch_48d05c97d8849d7d495a SIGKILL 224
+Finished 67 mch_c79d0e1c43b586ea0e0f replica rejected 0
+Finished 66 mch_845830c35ac519092a2b replica rejected 0
+Finished 70 mch_3528cf7a9e99fb02574d replica rejected 0
+Finished 68 mch_bdcbba07f2d746482214 replica rejected 224
+Finished 71 mch_ec28550331b304be5a3d clean 0
+Finished 69 mch_4e8fb9fee89b008db1b8 replica rejected 0
+Finished 72 mch_25e11df0cf9b539cbb1e clean 224
+Finished 73 mch_7f59a3581b3cfe789922 clean 0
+Finished 74 mch_a86d1439171b6a2bbc5a clean 0
+Finished 75 mch_2fbd13d95dadbe358fd9 clean 0
+Finished 78 mch_782cb9766c1dcf45f826 touched 33554432 0
+Finished 77 mch_eb91a08f9cd26123ea1a touched 33554432 0
+Finished 76 mch_232c0b51adba12a46f84 touched 33554432 224
+Finished 79 mch_61c972576e5f61e58214 touched 33554432 0
+Finished 81 mch_17f82236bd0d2c91b172 file size limit 0
+Finished 82 mch_5ab76e8672ee62d51766 file size limit 0
+Finished 83 mch_7914967a9b6b7218335d file size limit 0
+Finished 80 mch_c0a57b56637efd732ac8 touched 33554432 0
+Finished 86 mch_160de16247dc0fa47735 ECONNREFUSED 0
+Finished 84 mch_63cd02aab47555d8b9ab file size limit 0
+Finished 85 mch_8dc4afb4f2368064cd61 file size limit 224
+Finished 87 mch_75488cfd8497946c0a03 ECONNREFUSED 0
+Finished 91 mch_c22eafb29da87136540c closed sqlite connection 0
+Finished 90 mch_868fce04a31d0fd90826 ECONNREFUSED 0
+Finished 88 mch_6e6e3b3ea2afe50b528e ECONNREFUSED 0
+Finished 89 mch_25ba5cc125e46968adf1 ECONNREFUSED 224
+Finished 94 mch_eb852c037c4ed0bbf356 closed sqlite connection 0
+Finished 95 mch_4611864dc06dea292b81 closed sqlite connection 0
+Finished 93 mch_72e6a7662fbeae11fda6 closed sqlite connection 224
+Finished 92 mch_ed7454e0bc3baa7c402f closed sqlite connection 0
+Finished 98 mch_d9c756b61192b96401dc SIGKILL 0
+Finished 99 mch_516b1b6358c753cdaa4a SIGKILL 0
+Finished 97 mch_8d6ddfaf269cae353a8b SIGKILL 224
+Finished 96 mch_b707a2818bc7a9528f73 SIGKILL 0
+Finished 100 mch_b1a326ddb220630a0a0c SIGKILL 0
+Inventory empty fl-0973dd6f-2f66-4ce9-8198-dd4a2ffd5dd0
+Recovery verified 2 210331.22931599998

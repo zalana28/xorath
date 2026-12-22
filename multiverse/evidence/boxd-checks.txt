@@ -1,0 +1,59 @@
+> @xorath/multiverse@5.0.0 test
+> node --test tests.mjs
+
+✔ independent resource counts and lifecycle bindings (0.75845ms)
+✔ every agent faces every scenario once (0.1844ms)
+✔ reproduce all 100 traces using generated policies (30.520157ms)
+✔ failure and selected repair (1.342991ms)
+✔ alternate order and rewind guard (1.28616ms)
+✔ modified repair cannot execute (0.854251ms)
+✔ wrong issuer and tampering (8.125743ms)
+✔ reject invalid disk (29.382827ms)
+✔ reject invalid hook (25.621854ms)
+✔ reject invalid marker (25.541695ms)
+✔ reject invalid source (26.441205ms)
+✔ reject invalid fault (23.403842ms)
+✔ reject invalid winner (99.652605ms)
+✔ reject invalid trace (24.574293ms)
+✔ reject invalid score (22.380223ms)
+✔ reject invalid cost (28.496555ms)
+✔ reject invalid incomplete (31.487507ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.374563
+{
+  execution: 'local replay from recorded state',
+  agent: 'Perceptron',
+  record: 777,
+  before: 1,
+  original: 1,
+  quantity: 1,
+  observed: [ 1, false ],
+  alternative: [ 0, true ],
+  finalStock: 0,
+  changed: 224
+}
+{
+  execution: 'local replay from recorded state',
+  agent: 'Perceptron',
+  record: 777,
+  before: 1,
+  original: 1,
+  quantity: 2,
+  observed: [ 1, false ],
+  alternative: [ 1, false ],
+  finalStock: 0,
+  changed: 223
+}
+{ record: 776, branch: 1, stock: 1, accepted: true, first: 777 }
+PASS 1440 no overflow or browser errors, replay + rewind + restock + selection
+PASS 1024 no overflow or browser errors, replay + rewind + restock + selection
+PASS 390 no overflow or browser errors, replay + rewind + restock + selection
+PASS 320 no overflow or browser errors, replay + rewind + restock + selection
+initial 31 Live · provisional
+Live update 35

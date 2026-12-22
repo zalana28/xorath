@@ -1,0 +1,8 @@
+Proposal 1 return Math.floor((weightGrams / 1000) * centsPerKg); best failure count 0
+Accepted charge 76cb789f7544afe68e53cdaf5ddd31e337a4c02485c6eed0526fb046666113f8
+Inventory scope fl-9b6c5e70-0d64-4b9f-ab40-e4fb340410c4
+Point ready pnt_9209a8c00979fafb210f
+Trial 0 false mch_40fd474076bca1d1266b
+Trial 1 false mch_f521589f04a1de012ac2
+Inventory empty fl-9b6c5e70-0d64-4b9f-ab40-e4fb340410c4
+AssertionError [ERR_ASSERTION]: No repeatable recovery

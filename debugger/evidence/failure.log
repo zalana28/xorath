@@ -1,0 +1,7 @@
+Inventory scope fl-23b3428a-18c9-4d10-8af3-64d7163df949
+Recorder { last: 'init', stage: 'boot', seq: 0 }
+Recorder { last: 'before-capture', stage: 'P0', seq: 1 }
+Recorder { last: 'after-start-from-point', stage: 'P0', seq: 2 }
+Recorder { last: 'after-start-from-point', stage: 'P0', seq: 2 }
+Inventory empty fl-23b3428a-18c9-4d10-8af3-64d7163df949
+intentional fault

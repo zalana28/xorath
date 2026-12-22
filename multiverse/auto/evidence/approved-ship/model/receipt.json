@@ -1,0 +1,54 @@
+{
+  "source": "3fc784d3e5681bd9794ed088b5d70866f8e5036e1c09bbd9978fc060f8ff62b3",
+  "output": "76cb789f7544afe68e53cdaf5ddd31e337a4c02485c6eed0526fb046666113f8",
+  "before": [
+    {
+      "args": [
+        1,
+        500
+      ],
+      "expected": 500,
+      "actual": 0
+    },
+    {
+      "args": [
+        1001,
+        500
+      ],
+      "expected": 1000,
+      "actual": 500
+    }
+  ],
+  "attempts": [
+    {
+      "prompt": "Fix this incorrect pure function:\nexport function charge(weightGrams, centsPerKg) {\n  return Math.floor(weightGrams / 1000) * centsPerKg;\n}\n\nSpecification: Calculate shipping cost in cents. Each started kilogram costs centsPerKg. A partial kilogram always counts as a full kilogram. An empty parcel costs zero.\nInput arguments and expected values: [[[1,500],500],[[1000,500],500],[[1001,500],1000],[[0,500],0]]\nObserved failures: [{\"args\":[1,500],\"expected\":500,\"actual\":0},{\"args\":[1001,500],\"expected\":1000,\"actual\":500}]\nUse only parameter names, numbers, arithmetic, comparisons, ternary and Math.round, Math.floor, Math.ceil, Math.min, Math.max or Math.abs. Prefer integer arithmetic before dividing to avoid floating point error. Return only: return EXPRESSION;",
+      "reply": "return Math.floor((weightGrams / 1000) * centsPerKg);",
+      "evaluated": [
+        {
+          "sha256": "a0b36f21c1cab03f031d96778b0924401094e43ee4ee066c6551590dd46d7a42",
+          "rule": "model",
+          "failed": 2
+        },
+        {
+          "sha256": "e60385ae65f8c365697378ba7151877b7f5b39f3b09e4817d32a5bb5048421a3",
+          "rule": "defer division",
+          "failed": 2
+        },
+        {
+          "sha256": "02d6d6cfd9cf9a3846bbcfd792d3c06eb2a8c7dad1807f2b375aebb583e96384",
+          "rule": "rounding operator",
+          "failed": 2
+        },
+        {
+          "sha256": "76cb789f7544afe68e53cdaf5ddd31e337a4c02485c6eed0526fb046666113f8",
+          "rule": "move rounding boundary",
+          "failed": 0
+        }
+      ],
+      "rule": "move rounding boundary",
+      "sha256": "76cb789f7544afe68e53cdaf5ddd31e337a4c02485c6eed0526fb046666113f8"
+    }
+  ],
+  "visible": 4,
+  "private": 5
+}

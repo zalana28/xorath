@@ -1,0 +1,33 @@
+> @xorath/forkline@4.0.0 test
+> node --test tests.mjs
+
+✔ finds rounding error in all four channels (1.060194ms)
+✔ no false positive on identical code (122.234116ms)
+✔ transient divergence, escaped JSON pointer, last row convergence (127.498144ms)
+✔ rejects unstable controls (1.157955ms)
+✔ rejects mismatched memory commitment (0.626774ms)
+✔ rejects invalid boundaries and backend (0.423175ms)
+✔ guest exception aborts experiment (91.00315ms)
+✔ no symlinks in artifacts (93.589851ms)
+✔ signature, payload, key substitution and trailing junk (4.704296ms)
+✔ reproduce all three signed Boxd traces locally from published inputs (491.137386ms)
+✔ reject duplicated networks and missing lifecycle events (1.600909ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1152.914506
+{
+  "issuer": "c26043500ceb1465ea037ff5f64c562b75df50130820c6a03c228667380fbab0",
+  "backend": "virtax",
+  "checkpoint": 500,
+  "count": 1000,
+  "changed": 224
+}
+No machines.
+No disks.
+No networks.
+No points.
