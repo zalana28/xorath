@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://zalana28.github.io/xorath/"><strong>Try the interactive replay</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/zalana28/xorath/releases/download/v3.1.0/Forkline-v3.1-Championship.mp4">65-second video</a>
+  <a href="https://zalana28.github.io/xorath/video/">65-second video</a>
   &nbsp; · &nbsp;
   <a href="docs/CHAMPIONSHIP.md">Benchmark report</a>
   &nbsp; · &nbsp;

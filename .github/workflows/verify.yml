@@ -41,6 +41,8 @@ jobs:
         run: |
           git diff --exit-code -- demo/index.html
           install -Dm644 demo/index.html _site/index.html
+          mkdir -p _site/video
+          install -m644 demo/video/index.html demo/video/poster.jpg demo/video/forkline.mp4 _site/video/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.ref == 'refs/heads/main' && github.repository == 'zalana28/xorath'
         with:
