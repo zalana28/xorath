@@ -1,0 +1,19 @@
+Base disk scope im-b811ee8c-e488-424e-bd38-893c3e6afb76
+Inventory scope im-6c829f15-e167-493f-962a-0ecf80788d88
+B caught up. Early promotion refused.
+Inventory empty im-6c829f15-e167-493f-962a-0ecf80788d88
+file:///home/ubuntu/lab/paradox/journal.mjs:12
+  if(!response.ok) throw Error('etcd status '+response.status)
+                         ^
+
+Error: etcd status 503
+    at rpc (file:///home/ubuntu/lab/paradox/journal.mjs:12:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async read (file:///home/ubuntu/lab/paradox/journal.mjs:22:11)
+    at async file:///home/ubuntu/lab/paradox/loss.mjs:47:15
+    at async file:///home/ubuntu/lab/paradox/fleet.mjs:15:17
+    at async withImage (file:///home/ubuntu/lab/immortal/infra.mjs:267:5)
+    at async lab (file:///home/ubuntu/lab/paradox/fleet.mjs:10:3)
+    at async file:///home/ubuntu/lab/paradox/loss.mjs:10:1
+
+Node.js v24.24.0

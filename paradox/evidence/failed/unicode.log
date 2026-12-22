@@ -1,0 +1,6 @@
+{"phase":"parked","ms":70367,"source":"mch_f0e4e33d9538be5c2a46","pid":1,"offset":6}
+{"phase":"captured","ms":72637,"point":"pnt_0e51a6bdacee6b08d7ad"}
+{"phase":"resumed","ms":78437,"index":1,"vm":"mch_c8d871a0fd3f99a48a77","pid":1}
+{"phase":"resumed","ms":78494,"index":0,"vm":"mch_986216a4aa9b6c4d4b85","pid":1}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+    at checkBranches (file:///home/ubuntu/lab/paradox/vmfork/validation.mjs:37:10)

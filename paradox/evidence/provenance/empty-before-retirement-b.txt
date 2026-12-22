@@ -1,0 +1,5 @@
+No machines.
+No disks.
+No networks.
+No points.
+No public ports.

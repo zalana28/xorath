@@ -1,0 +1,40 @@
+name: PARADOX continuation lab
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Verify manifest, continuations, fault traces and negative controls
+        working-directory: paradox
+        run: |
+          for script in lab/*.sh; do bash -n "$script"; done
+          node --test *.test.mjs
+          node verify.mjs
+          python3 independent.py
+          node judge.mjs --replay "$RUNNER_TEMP/paradox.html"
+      - name: Recompute the v7 comparison without changing its source
+        run: |
+          npm ci --prefix immortal --omit=optional --ignore-scripts
+          cd paradox
+          node compare.mjs > "$RUNNER_TEMP/legacy.json"
+          cmp evidence/b/legacy.json "$RUNNER_TEMP/legacy.json"
+      - name: Test the offline replay in Chromium
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium --only-shell
+          node paradox/browser.cjs "$RUNNER_TEMP/paradox.html"

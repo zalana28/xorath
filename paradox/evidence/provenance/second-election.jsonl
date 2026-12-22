@@ -1,0 +1,4 @@
+{"level":"info","ts":"2026-12-22T19:29:28.442459Z","logger":"raft","caller":"v3@v3.6.0/node.go:376","msg":"raft.node: c3f92695bb3883b7 lost leader d92e6f6999cb9268 at term 15"}
+{"level":"info","ts":"2026-12-22T19:29:28.442958Z","logger":"raft","caller":"v3@v3.6.0/node.go:370","msg":"raft.node: c3f92695bb3883b7 elected leader 6a849ee7bb21b5cf at term 15"}
+{"level":"info","ts":"2026-12-22T19:31:32.330182Z","logger":"raft","caller":"v3@v3.6.0/node.go:376","msg":"raft.node: c3f92695bb3883b7 lost leader 6a849ee7bb21b5cf at term 16"}
+{"level":"info","ts":"2026-12-22T19:31:32.330688Z","logger":"raft","caller":"v3@v3.6.0/node.go:370","msg":"raft.node: c3f92695bb3883b7 elected leader d92e6f6999cb9268 at term 16"}

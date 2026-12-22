@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>PARADOX · The Writer That Came Back</title>
+<style>/*FONT*/
+*{box-sizing:border-box}body{margin:0;color:#edf9f1;background:#0b1918;font:17px/1.52 'Public Sans',sans-serif;--mint:#9df4c0;--amber:#ffc181;--quiet:#bad0c9;--line:#37574d}
+main{max-width:1290px;padding:0 4% 32px;margin:auto}header,footer,.row,nav{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{padding:22px 0;border-bottom:1px solid var(--line)}header b{letter-spacing:.04em;font-weight:820}header span,small,dt,.quiet,footer{color:var(--quiet)}small,dt,footer{font-size:15px}h1{font-size:clamp(36px,5.4vw,72px);font-weight:820;line-height:1.05;letter-spacing:-.055em;margin:32px 0 12px}h2,h3,p{margin:0 0 14px}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;line-height:1.2}h3{font-size:21px}p{max-width:72ch;color:var(--quiet)}
+nav{justify-content:flex-start;border-bottom:1px solid var(--line);gap:5px 22px;margin-top:16px}button,select{cursor:pointer;font:inherit;font-weight:650;border:none;border-radius:6px;min-height:44px;padding:9px 14px;background:#25463e;color:inherit}select{max-width:100%;font-size:16px}nav button{background:none;color:var(--quiet);padding:12px 0;border-radius:0;border-bottom:3px solid transparent}button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}button:hover{filter:brightness(1.25)}:focus-visible{outline:3px solid #9fddff;outline-offset:3px}
+.primary{background:var(--mint);color:#0b2018}section{margin:28px 0}section[hidden]{display:none}.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:5%}article{min-width:0}
+#cells{display:grid;grid-template-columns:repeat(10,1fr);margin:15px 0;gap:5px}
+#cells button{min-height:0;aspect-ratio:1.23;font:650 15px 'Public Sans',sans-serif;border:2px solid transparent;border-radius:4px;padding:0;background:#28403b}
+#cells .refused{background:var(--amber);color:#372511}#cells [aria-current=true]{background:var(--mint);color:#10271e;border-color:#0b1918;box-shadow:0 0 0 2px #fff}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}.kpi b{display:block;font-size:clamp(22px,3.4vw,39px);letter-spacing:-.045em;line-height:1.18}.kpi b:first-child{font-variant-numeric:tabular-nums}
+.panel{border:1px solid var(--line);border-radius:10px;padding:21px;background:#102421}dl{margin:6px 0 18px}dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+dd{margin:0;text-align:right;font-size:16px;overflow-wrap:anywhere;min-width:0;font-weight:600}
+dt{flex-shrink:0}code,pre{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;color:#c7e7d7}details{margin-top:14px}summary,a{color:var(--mint);cursor:pointer;text-underline-offset:4px}summary{min-height:40px}
+#cursor{width:100%;accent-color:var(--mint);height:27px;margin:8px 0}label{display:block;margin:6px 0 10px}.badge{color:var(--mint);font-weight:750}footer{border-bottom:0;border-top:1px solid var(--line);margin-top:28px}
+#bars{display:grid;gap:8px;margin-top:15px}.bar{display:grid;grid-template-columns:36px auto 74px;align-items:center;gap:9px;font-variant-numeric:tabular-nums}.bar i{height:13px;background:var(--mint);border-radius:2px}.bar span{text-align:right}button:disabled{opacity:.48;cursor:default}#answer{margin:17px 0 0;color:var(--mint);min-height:52px}.note{color:var(--amber)}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:24px}main{max-width:680px}header{gap:2px}nav{gap:0 14px}nav button{font-size:15px}#cells button{aspect-ratio:1}dt{flex-shrink:1}.panel{padding:16px}}
+@media(max-width:480px){body{font-size:16px}#cells{gap:3px}#cells button{font-size:12px;min-height:26px}small,dt,dd,.quiet{font-size:14px}.kpi{gap:8px}.row{gap:9px}nav button{font-size:14px}h1{margin-top:23px}.kpi small{display:block}header span{font-size:14px}}
+#py-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}#py-list button{padding:6px 1px;font-variant-numeric:tabular-nums}#py-list button[aria-pressed=true]{background:var(--mint);color:#081f18}nav{flex-wrap:wrap} @media(max-width:480px){#py-list{grid-template-columns:repeat(2,1fr)}nav{justify-content:space-between;gap:6px}nav button{font-size:13px}}
+</style></head><body>
+<main>
+<header><b>XØRATH / PARADOX</b><span>Boxd Frankfurt · Offline replay</span></header>
+<h1 id="headline">Did I just pay twice?</h1>
+<p id="intro">A payment commits, then the connection drops. A second writer takes over. Restore the first writer from memory and see which requests reach the ledger.</p>
+<nav aria-label="Experiments"><button aria-pressed="true" data-view="ghosts">Ghost writers</button><button aria-pressed="false" data-view="forks">vmfork()</button><button aria-pressed="false" data-view="failures">Quorum</button><button aria-pressed="false" data-view="questions">One question</button></nav>
+<section id="ghosts"><div class="grid"><article>
+<div class="row"><h2 id="progress">Restores</h2><select id="size" aria-label="Restore cohort"></select></div>
+<div id="cells" aria-label="Select a restore"></div>
+<small>Amber marks a refused writer. Mint marks the selected VM. Each number opens a different receipt.</small>
+<label for="cursor" id="stage">Recorded events</label>
+<input type="range" id="cursor" min="0" value="0">
+<div class="row"><button class="primary" id="play">Replay incident</button><small id="clock"></small></div>
+</article><article>
+<div class="kpi"><div><b id="balance">65,000</b><small>Balance · cents</small></div><div><b id="debits">1</b><small>Debits for P</small></div><div><b id="stale">0</b><small>Stale debits</small></div></div>
+<div class="panel"><h3 id="selected"></h3><div id="details"></div><p id="reason"></p><details><summary>Inspect recorded JSON</summary><pre id="raw"></pre></details></div>
+</article></div></section>
+<section hidden id="forks"><div class="grid">
+<article><h2 id="py-count">One Python call. Eight VMs.</h2>
+<p>Python had read half of the “é” in “café”. Sixty-four inserts were still uncommitted. Virtax captured both the process and the open SQLite transaction.</p>
+<pre>i = vmfork(8)
+win(import_payments(plans[i]))</pre>
+<label for="py-size">Choose a recorded fork</label><select id="py-size"><option value="1">8 VMs</option><option value="0">2 VMs</option></select>
+<div id="py-list"></div><p id="py-path"></p></article>
+<article class="panel"><h3 id="py-title"></h3><div id="py-receipt"></div>
+<p id="py-why"></p>
+<details><summary>Inspect the selected continuation</summary><pre id="py-raw"></pre></details></article>
+</div></section>
+<section hidden id="failures"><div class="grid">
+<article><h2>Who can still commit?</h2><p>The three etcd members ran on separate Boxd machines. In ten trials we killed the test coordinator and paused one member. Two candidates raced for ownership on the majority side.</p>
+<div id="bars"></div><p id="median"></p><small>Time from the standby readiness marker to its verified debit. Each row represents a separate process drill.</small></article>
+<article class="panel"><h3>What happens without a majority?</h3><p id="outages"></p>
+<label for="part">Inspect a partition</label><select id="part"></select><div id="windows"></div>
+<h3>Full machine loss</h3><p id="loss"></p><details><summary>Inspect survivor receipt</summary><pre id="survivor"></pre></details></article></div></section>
+<section hidden id="questions"><div class="grid">
+<article><h2>Two rules fit the same receipts.</h2><p>Sixteen healthy examples leave two candidates. Each one predicts a different credit on a carefully chosen amount. The reference service can answer once.</p>
+<label for="policy">Select a recorded case</label><select id="policy"></select>
+<div id="predictions"></div>
+<div class="row"><button id="ask" class="primary">Reveal the answer</button><button id="silent">Try a silent reference</button></div>
+<div id="answer" role="status"></div></article>
+<article class="panel"><h3>What the model missed</h3><p id="model"></p><div id="scores"></div>
+<p>Four prewritten rules ran in isolated VMs per case. Each VM updated orders, payments and wallets inside one SQLite transaction. The checker compared all twelve changed rows and 128 probes.</p>
+<details><summary>Compare all four VM outcomes</summary><pre id="trial"></pre></details>
+</article></div></section>
+<footer><span>Recorded synthetic workloads · Operator-signed evidence</span><button id="download">Export recorded data</button></footer>
+</main>
+<script type="application/json" id="source">/*DATA*/</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('source').textContent)
+const show=(id,value)=>$(id).textContent=value,fmt=n=>n.toLocaleString('en-US'),pretty=x=>JSON.stringify(x,null,2)
+function fields(id,items){
+ const list=document.createElement('dl')
+ for(const [label,value] of items){
+  const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd')
+  dt.textContent=label;dd.textContent=value;row.append(dt,dd);list.append(row)
+ }
+ $(id).replaceChildren(list)
+}
+let run,selected=0,timer
+function stop(){clearInterval(timer);timer=null;show('play','Replay incident')}
+function render(){
+ const pos=+$('cursor').value,e=run.events[pos],count=Math.min(run.n,Math.max(0,pos-3)),canRead=count>0
+ selected=Math.max(0,Math.min(count-1,selected))
+ show('progress',count+' / '+run.n+' refused')
+ show('clock',(e.elapsed/1000).toFixed(2)+' s · lab time')
+ show('stage',['Writer A ready','Memory captured','P debited, reply lost','Writer B verified'][pos]||(pos===run.events.length-1?'Final ledger verified':'Testing restored writers'))
+ show('balance',pos<2?'100,000':pos===2?'70,000':'65,000')
+ show('debits',pos<2?'0':'1')
+ show('stale',pos===run.events.length-1?'0':'…')
+ Array.from($('cells').children).forEach((el,i)=>{
+  el.disabled=i>=count;el.className=i<count?'refused':'';el.setAttribute('aria-current',String(canRead&&i===selected))
+ })
+ const g=run.ghosts[selected]
+ show('selected',canRead?'Restore '+(selected+1)+' · Old generation refused':'The interrupted payment')
+ fields('details',canRead?[['Machine',g.vm],['Payment P',g.repeat.reason],['Fresh ID',g.reply.requests[1].id],['Fresh attempt',g.fresh.status+' · '+g.fresh.reason],['Ledger revision',g.fresh.rev],['Wave limit',run.width+' VMs']]:[['Source',run.vm],['Point',pos?run.point:'Pending'],['P',pos<2?'Waiting':'30,000 cents'],['B',pos<3?'Standby':run.b.vm]])
+ show('reason',canRead?'Even a fresh payment ID was refused. A stale writer could not use a different ID to bypass deduplication.':'A started with 100,000 cents. After takeover, B returned the original receipt for P and charged 5,000 for Q.')
+ show('raw',pretty(canRead?g:e))
+}
+function choose(){
+ stop();run=data.runs[+$('size').value];selected=0
+ $('cursor').max=run.events.length-1;$('cursor').value=run.events.length-1
+ $('cells').replaceChildren(...run.ghosts.map((g,i)=>{
+  const b=document.createElement('button');b.textContent=i+1;b.setAttribute('aria-label','Inspect restore '+(i+1))
+  b.onclick=()=>{stop();selected=i;render()};return b
+ }))
+ render()
+}
+data.runs.forEach((r,i)=>$('size').add(new Option(r.n+' VM'+(r.n>1?'s':''),i)))
+$('size').value='3';$('size').onchange=choose;choose()
+$('cursor').oninput=()=>{stop();selected=+$('cursor').value-4;render()}
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ $('cursor').value=0;render();show('play','Pause')
+ let step=0;timer=setInterval(()=>{
+  step=Math.min(run.events.length-1,step+(step>=4?run.width:1));$('cursor').value=step;selected=step-4;render()
+  if(step===run.events.length-1)stop()
+ },600)
+}
+const headings={
+ ghosts:[$('headline').textContent,$('intro').textContent],
+ forks:['Fork a running Python process','Copies of the same stack frame resume from one Virtax Point. Inspect the branch that earned the original port.'],
+ failures:['Who can take over?','Each test targets a different failure. Timing starts at a different event in the process and machine loss experiments.'],
+ questions:['What should we ask?','A repair can match every healthy receipt and still fail at a boundary. See which input separates the two candidate rules.']
+}
+for(const button of document.querySelectorAll('nav button'))button.onclick=()=>{
+ const [headline,intro]=headings[button.dataset.view];show('headline',headline);show('intro',intro)
+ stop();for(const a of document.querySelectorAll('nav button'))a.setAttribute('aria-pressed',String(a===button))
+ for(const section of document.querySelectorAll('section'))section.hidden=section.id!==button.dataset.view
+}
+function showFork(){
+ const f=data.forks[+$('py-size').value]
+ show("py-count",f.n===2?"One Python call. Two VMs.":"One Python call. Eight VMs.")
+ const win=f.branches.findIndex(b=>b.vm===f.after.machine)
+ show('py-path','Port '+f.portBefore.port+' moved from the source to VM '+win+'. A new HTTP connection returned the verified ledger. The other '+(f.n===2?'VM was':'VMs were')+' removed.')
+ function inspect(index){
+  const b=f.branches[index],r=b.reply
+  for(const [i,item] of Array.from($('py-list').children).entries())item.setAttribute('aria-pressed',String(i===index))
+  show('py-title','VM '+index+(index===win?' · Served the result':' · Rejected'))
+  const flags=f.plans[index]
+  fields('py-receipt',[['VM identity',b.vm],['File offset at capture',r.checkpoint.offset+' bytes'],['Same PID',r.pid+' → '+r.resumed_pid],['Inherited random sample',r.inherited],['Reseeded sample',r.nonce],['Tenant in key',flags[0]?'Yes':'No'],['Compare amount',flags[1]?'Yes':'No'],['Deduplicate',flags[2]?'Yes':'No'],['Import decisions',r.result.outcomes.join(' · ')],['Final rows',r.result.rows.length]])
+  show('py-why',index===win?'Only this branch kept exact retries, rejected an amount change and accepted the second tenant’s payment.':!flags[2]?'A repeated payment created an extra charge.':!flags[0]?'This branch treated two different tenants as the same payer.':'A changed amount was treated as a harmless retry.')
+  show('py-raw',pretty(b))
+ }
+ $('py-list').replaceChildren(...f.branches.map((b,i)=>{
+   const t=document.createElement('button')
+   t.textContent=(i===win?'✓ ':'')+'VM '+i
+   t.onclick=()=>inspect(i)
+   return t
+ }))
+ inspect(win)
+}
+$('py-size').onchange=showFork
+showFork()
+for(const [i,t] of data.double.entries()){
+ const bar=document.createElement('div'),m=document.createElement('i'),number=document.createElement('span')
+ bar.className='bar';m.style.width=(100*t.elapsed/Math.max(...data.double.map(x=>x.elapsed)))+'%';number.textContent=(t.elapsed/1000).toFixed(3)+' s'
+ bar.append(String(i+1),m,number);$('bars').append(bar)
+}
+show('median','Median '+(data.summary.medianMs/1000).toFixed(3)+' s')
+show('outages','In five partitions, neither a new debit nor a promotion could pass the required majority read. Each retry after reconnection succeeded.')
+data.parts.forEach((p,i)=>$('part').add(new Option('Partition '+(i+1),i)))
+$('part').onchange=()=>{const p=data.parts[$('part').value];fields('windows',[['Observation window',((p.end-p.start)/1000).toFixed(2)+' s'],['Blocked requests',p.attempts.length],['Revision before / after',p.init.rev+' / '+p.restored.rev],['Retry',p.retry.reason]])};$('part').onchange()
+show('loss','On the first deletion B stopped at HTTP 503. After the fix, B retried that error and verified the new balance '+(data.summary.lossMs/1000).toFixed(3)+' seconds after it last observed a pulse from A. The timing includes lease expiry. The provider removal is a separate event.')
+show('survivor',pretty(data.loss))
+const studies=data.studies.flatMap(f=>f.cases.map((c,i)=>({c,row:f.results[i],query:f.model.queries[c.policy.family]})))
+const family={tier:'Tier threshold',cap:'Cashback cap',refund:'Partial refund'}
+studies.forEach(({c},i)=>$('policy').add(new Option(family[c.policy.family]+' · '+(i%10+1)+(c.policy.silent?' · silent':''),i)))
+function pick(){
+ const {c,row,query}=studies[$('policy').value],plan=c.plan
+ fields('predictions',[['Question amount',fmt(plan.question)],...plan.fits.map((v,i)=>['Rule '+v,fmt(plan.predictions[i])+' cents'])])
+ show('answer','');$('ask').disabled=false
+ show('model','Qwen suggested '+fmt(Number(query.reply.trim()))+' cents for this family. Both rules agreed there. The symbolic selector tested their predictions and chose '+fmt(plan.question)+' instead.')
+ fields('scores',[['With a quote','24 / 24 correct'],['First matching rule','12 / 24 correct'],['Reference silent','6 / 6 refused']])
+ show('trial',pretty(row.trials.map(t=>({slot:t.slot,vm:t.vm,history:t.historical,probes:t.future}))))
+}
+$('policy').onchange=pick;pick()
+$('silent').onclick=()=>{$('policy').value=String(Math.floor(+$('policy').value/10)*10+8);pick();$('ask').click()}
+$('ask').onclick=()=>{const c=studies[$('policy').value].c;show('answer',c.answer===null?'No answer. Both rules still fit, so the system withheld the repair.':'The service returned '+fmt(c.answer)+' cents. Only rule '+c.selected+' matched.');$('ask').disabled=true}
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('source').textContent],{type:'application/json'}));a.download='paradox-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+</script>
+</body></html>

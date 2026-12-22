@@ -1,0 +1,232 @@
+{
+  "sets": [
+    [
+      "Math.floor(amount / 5)",
+      "amount - fee"
+    ],
+    [
+      "Math.floor(amount / 10)",
+      "amount - fee"
+    ],
+    [
+      "Math.floor(amount / 25)",
+      "amount - fee"
+    ],
+    [
+      "Math.floor(amount / 50)",
+      "amount - fee"
+    ]
+  ],
+  "results": [
+    {
+      "id": "cap0",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 5);\n}\n",
+      "status": "incorrect",
+      "history": 4,
+      "probes": 57
+    },
+    {
+      "id": "cap1",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 5);\n}\n",
+      "status": "incorrect",
+      "history": 1,
+      "probes": 35
+    },
+    {
+      "id": "cap2",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 10);\n}\n",
+      "status": "incorrect",
+      "history": 5,
+      "probes": 62
+    },
+    {
+      "id": "cap3",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 10);\n}\n",
+      "status": "incorrect",
+      "history": 3,
+      "probes": 70
+    },
+    {
+      "id": "cap4",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 10);\n}\n",
+      "status": "incorrect",
+      "history": 8,
+      "probes": 107
+    },
+    {
+      "id": "cap5",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 5);\n}\n",
+      "status": "incorrect",
+      "history": 1,
+      "probes": 31
+    },
+    {
+      "id": "cap6",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 5);\n}\n",
+      "status": "incorrect",
+      "history": 3,
+      "probes": 53
+    },
+    {
+      "id": "cap7",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 10);\n}\n",
+      "status": "incorrect",
+      "history": 10,
+      "probes": 110
+    },
+    {
+      "id": "cap8",
+      "silent": true,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 5);\n}\n",
+      "status": "incorrect",
+      "history": 3,
+      "probes": 63
+    },
+    {
+      "id": "cap9",
+      "silent": true,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 10);\n}\n",
+      "status": "incorrect",
+      "history": 7,
+      "probes": 110
+    },
+    {
+      "id": "tier0",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 50);\n}\n",
+      "status": "incorrect",
+      "history": 9,
+      "probes": 69
+    },
+    {
+      "id": "tier1",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 50);\n}\n",
+      "status": "incorrect",
+      "history": 6,
+      "probes": 63
+    },
+    {
+      "id": "tier2",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 25);\n}\n",
+      "status": "incorrect",
+      "history": 5,
+      "probes": 63
+    },
+    {
+      "id": "tier3",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 25);\n}\n",
+      "status": "incorrect",
+      "history": 3,
+      "probes": 67
+    },
+    {
+      "id": "tier4",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 25);\n}\n",
+      "status": "incorrect",
+      "history": 6,
+      "probes": 59
+    },
+    {
+      "id": "tier5",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 25);\n}\n",
+      "status": "incorrect",
+      "history": 3,
+      "probes": 67
+    },
+    {
+      "id": "tier6",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 50);\n}\n",
+      "status": "incorrect",
+      "history": 4,
+      "probes": 55
+    },
+    {
+      "id": "tier7",
+      "silent": false,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 50);\n}\n",
+      "status": "incorrect",
+      "history": 7,
+      "probes": 71
+    },
+    {
+      "id": "tier8",
+      "silent": true,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 25);\n}\n",
+      "status": "incorrect",
+      "history": 5,
+      "probes": 72
+    },
+    {
+      "id": "tier9",
+      "silent": true,
+      "fee": "export function fee(amount) {\n  return Math.floor(amount / 25);\n}\n",
+      "status": "incorrect",
+      "history": 8,
+      "probes": 63
+    },
+    {
+      "id": "refund0",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund1",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund2",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund3",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund4",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund5",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund6",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund7",
+      "silent": false,
+      "status": "abstained"
+    },
+    {
+      "id": "refund8",
+      "silent": true,
+      "status": "abstained"
+    },
+    {
+      "id": "refund9",
+      "silent": true,
+      "status": "abstained"
+    }
+  ]
+}

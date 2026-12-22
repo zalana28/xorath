@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PARADOX · Boxd run</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../immortal/font.css">
+<style>
+*{box-sizing:border-box}body{background:#091615;color:#f5fbf8;font:18px/1.48 'Public Sans',sans-serif;margin:0}
+main{max-width:1410px;margin:auto;padding:3vh 5vw}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{font-weight:750;font-size:20px;padding-bottom:17px;border-bottom:1px solid #39574c}
+header span,small,.small{font:16px/1.55 ui-monospace,monospace;color:#adcbc2}header span{color:#96ecbb}
+h1{font-size:clamp(36px,4.3vw,68px);font-weight:810;line-height:1.03;letter-spacing:-.045em;margin:28px 0 14px}
+p{color:#bad1c9;margin:8px 0 20px;font-size:20px}
+section{display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;margin-top:24px}
+article{border-top:1px solid #476359;padding-top:18px}
+#dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0}
+#dots i{background:#1d3731;aspect-ratio:1.34;display:grid;place-items:center;border-radius:3px;font:700 14px system-ui;color:#92aca4}
+#dots .done{color:#30200a;background:#ffbb7b}
+strong{font-size:28px}ol{padding:0;list-style:none;line-height:1.22;margin:8px 0}
+li{display:grid;grid-template-columns:36px auto;gap:10px;align-items:start;border-bottom:1px solid #28453c;padding:13px 0;color:#9bb4a9;font-weight:580;font-size:20px}
+li.on{color:#eff7f3}li.on b{color:#99f2bd}li small{display:block;margin-top:4px;font-size:15px;overflow-wrap:anywhere}
+footer{padding:18px 0;border-top:1px solid #3b584e;margin-top:22px}footer span{color:#9bf0c1;font-weight:680}
+@media(max-width:800px){section{grid-template-columns:1fr}main{padding:16px}#dots i{font-size:11px}header span,small{font-size:13px}}
+</style>
+<main><header>XØRATH / PARADOX <span id="state">Waiting for lab</span></header>
+<h1>Did I just pay twice?</h1>
+<p>The debit commits. The reply disappears. Can a copy of yesterday’s writer spend again?</p>
+<section><article><div class="row"><strong id="count">0 refused</strong><small id="target"></small></div>
+<div id="dots"></div><small id="who">Waiting for the original writer</small></article>
+<article><div class="row"><strong>Payment P</strong><small>Synthetic cents</small></div>
+<ol id="events"></ol></article></section>
+<footer><span id="caption">Waiting for the first signed-in lab connection.</span><small id="elapsed"></small></footer></main>
+<script>
+const el=id=>document.getElementById(id)
+const steps=['Source VM ready','Virtax Point captured','Debit committed, response lost','B took over and replayed P','Old writers attempted fresh IDs','Final journal verified']
+window.draw=(rows,count,live)=>{
+ const phases=['armed','captured','connection-lost','standby-active','refused','verified']
+ const hits=rows.filter(e=>e.phase==='refused'),last=hits.at(-1),data=rows.at(-1)
+ el('state').textContent=live?'BOXD  /  LIVE RUN':'BOXD  /  RECORDED RUN'
+ el('count').textContent=hits.length+' refused'
+ el('target').textContent=count+' restores requested'
+ el('who').textContent=last?'Last VM   '+last.vm:'Restored machines will appear here'
+ el('dots').replaceChildren(...Array.from({length:count},(_,i)=>{
+ const d=document.createElement('i'); d.textContent=i+1;if(hits[i])d.className='done';return d}))
+ const values=phases.map(p=>rows.findLast(e=>e.phase===p))
+ const detail=[values[0]?.vm,values[1]?.point,'Receipt stored before socket close','P replayed once. Q debited 5,000.',last?.id?.slice(0,31),'Balance '+values[5]?.balance?.toLocaleString('en-US')+'  /  Two debits, P and Q']
+ el('events').replaceChildren(...steps.map((title,i)=>{
+ const li=document.createElement('li'),b=document.createElement('b'),wrap=document.createElement('div'),info=document.createElement('small')
+ b.textContent=values[i]?'✓':String(i+1);wrap.textContent=title;info.textContent=values[i]?detail[i]:'Pending'
+ if(values[i])li.className='on';wrap.append(info);li.append(b,wrap);return li}))
+ el('elapsed').textContent=data?(data.elapsed/1000).toFixed(2)+' s · lab clock':'Preparing Virtax'
+ el('caption').textContent=values[5]?'No stale debit reached the ledger.':last?'Amber cells show completed ownership checks.':values[3]?'Each restored VM retries P and asks for a new debit.':'Waiting for a running VM and its memory checkpoint.'
+}
+</script></html>

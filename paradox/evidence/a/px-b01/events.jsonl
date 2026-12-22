@@ -1,0 +1,6 @@
+{"phase":"armed","elapsed":26432,"vm":"mch_5050dbaca752a5803caa"}
+{"phase":"captured","elapsed":26871,"point":"pnt_91e51a88a934417090d1"}
+{"phase":"connection-lost","elapsed":28636,"revision":"11"}
+{"phase":"standby-active","elapsed":29292,"vm":"mch_6ad3a46951e3368073e8","balance":65000}
+{"phase":"refused","elapsed":31776,"ordinal":1,"vm":"mch_f407453356edec322a3f","id":"ghost-mch_f407453356edec322a3f-add6c7c44422","ms":2272}
+{"phase":"verified","elapsed":31787,"count":1,"balance":65000}
