@@ -1,0 +1,4 @@
+*.pem
+proof*.json
+.live*/
+!**/issuer.pem
