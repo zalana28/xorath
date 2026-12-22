@@ -1,0 +1,65 @@
+name: Verify Forkline
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, audit and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install local services
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql redis-server
+          pg_config --bindir >> "$GITHUB_PATH"
+      - name: Build, run tests, replay the investigation and audit evidence
+        run: npm run setup -- --check
+      - name: Exercise the console and offline replay in Chromium
+        run: |
+          npx playwright install --with-deps chromium --only-shell
+          bash scripts/ci-browser.sh
+      - name: Stop private stores
+        if: always()
+        run: bash scripts/stop.sh
+      - name: Stage the verified standalone page
+        if: github.ref == 'refs/heads/main' && github.repository == 'zalana28/xorath'
+        run: |
+          git diff --exit-code -- demo/index.html
+          install -Dm644 demo/index.html _site/index.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main' && github.repository == 'zalana28/xorath'
+        with:
+          path: _site
+
+  publish:
+    name: Publish jury replay
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.repository == 'zalana28/xorath'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the tested page
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,16 @@
+Mon Dec 21 23:51:02 UTC 2026
+7.0.0-48-generic
+virtax_host           262144  0
+kvm_amd               262144  0
+kvm                  1536000  1 kvm_amd
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        [internal]                                 8d23ae4870007834  5-9
+ingress-0  ingress  x86-64        [internal]  serving                alive   8d23ae4870007834  5-9
+worker-0   worker   x86-64        [internal]  serving     included   alive   8d23ae4870007834  5-9
+No machines.
+No points.
+No disks.
+No networks.
+df192140fb49613eca9dfb42e3d696d408af1536ac76a1d11135aa259cf871ea  app/runner
+{"at":"2026-12-21T23:46:15.560Z","what":"Inventory empty","session":"fl-bccf2f32-bdfd-428f-9781-46b5787fae01","elapsedMs":23615.592068}
+Error: Unconfirmed hook before-capture

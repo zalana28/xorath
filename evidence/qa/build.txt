@@ -1,0 +1,27 @@
+#1 DONE 0.0s
+#2 DONE 0.0s
+#3 DONE 0.0s
+#4 [builder 1/4] FROM docker.io/library/gcc:14-bookworm@sha256:5e927c284bf55a7dc796262e311a0703344f62f41f5621eb56843111b1d37e15
+#4 DONE 0.0s
+#5 DONE 0.0s
+#7 DONE 0.0s
+#8 [builder 4/4] RUN --network=none g++ -O3 -static -pthread -std=c++17 engine.cpp -o /runner && /runner selftest
+#8 DONE 2.2s
+#9 DONE 0.0s
+#10 DONE 0.0s
+de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab  native/engine.cpp
+1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24  .runtime/linux/runner
+#1 DONE 0.0s
+#2 DONE 0.4s
+#3 DONE 0.0s
+#4 [dependencies 1/6] FROM docker.io/library/node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
+#4 DONE 0.0s
+#5 DONE 0.0s
+#7 DONE 1.0s
+#8 [dependencies 4/6] RUN npm ci --omit=dev --ignore-scripts
+#8 DONE 1.2s
+#9 DONE 0.0s
+#10 [dependencies 6/6] RUN printf '#!/bin/sh\nexec /usr/local/bin/node "$(dirname "$0")/recorder.mjs" "$@"\n' > launch && chmod 755 launch
+#10 DONE 0.1s
+#11 DONE 0.1s
+#12 DONE 0.9s

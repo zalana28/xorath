@@ -1,0 +1,18 @@
+Tue Dec 22 00:23:21 UTC 2026
+7.0.0-48-generic
+virtax_host           262144  0
+kvm_amd               262144  0
+kvm                  1536000  1 kvm_amd
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        [internal]                                 8d23ae4870007834  5-9
+ingress-0  ingress  x86-64        [internal]  serving                alive   8d23ae4870007834  5-9
+worker-0   worker   x86-64        [internal]  serving     included   alive   8d23ae4870007834  5-9
+No machines.
+No points.
+No disks.
+No networks.
+1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24  runner2
+de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab  app/native/engine.cpp
+2a0cb8be946b705c62d3d90189a3e9f94e943ee7c93ef5e6687b9859635b1a1d  app/package-lock.json
+sha256:5f5c7cafb0cec8849e23c51f1053a39c2277be169c469252bf8aac6f9d3256f2
+19M	svc/service

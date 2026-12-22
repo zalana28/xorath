@@ -1,0 +1,18 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.runtime/
+*.tsbuildinfo
+.DS_Store
+
+/evidence-*.json
+
+/e2e-*.json
+/generated-*.json
+/batch-*.json
+
+# Local planning notes and release staging
+/PLANS.md
+/_site/

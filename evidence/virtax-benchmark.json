@@ -1,0 +1,1483 @@
+{
+  "record": {
+    "version": "forkline-3",
+    "id": "8ba4e2a5-1421-4a82-9448-c5211d72abc7",
+    "platform": "virtax",
+    "dataset": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+    "controller": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-48-generic",
+      "model": "AMD EPYC",
+      "logical": 4,
+      "node": "v24.22.3",
+      "runnerSource": "b60641a4508b932756c6a0610114a87af6df394979ec5a160f60a22d9ea64847",
+      "lock": "2a0cb8be946b705c62d3d90189a3e9f94e943ee7c93ef5e6687b9859635b1a1d"
+    },
+    "events": [
+      {
+        "at": "2026-12-21T23:46:40.329Z",
+        "what": "Inventory scope",
+        "session": "fl-90c6a644-a6c1-4940-a711-02f0a1083268",
+        "image": "docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"
+      },
+      {
+        "at": "2026-12-21T23:46:40.507Z",
+        "what": "Cluster connected",
+        "build": "8d23ae4870007834"
+      },
+      {
+        "at": "2026-12-21T23:47:03.378Z",
+        "what": "Runner loaded",
+        "binary": "df192140fb49613eca9dfb42e3d696d408af1536ac76a1d11135aa259cf871ea"
+      },
+      {
+        "at": "2026-12-21T23:47:06.027Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_c36e7e598c9e43597c3c",
+        "hook": "init",
+        "stage": "boot",
+        "seq": 0
+      },
+      {
+        "at": "2026-12-21T23:47:07.203Z",
+        "what": "Cold start ready",
+        "machine": "mch_c36e7e598c9e43597c3c",
+        "disk": "dsk_430c325bab509ed2c822",
+        "network": "net_5e69c99f3d02337174b6",
+        "readyMs": 26693.09846
+      },
+      {
+        "at": "2026-12-21T23:47:09.282Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_c36e7e598c9e43597c3c",
+        "hook": "before-capture",
+        "stage": "P0",
+        "seq": 1
+      },
+      {
+        "at": "2026-12-21T23:47:09.282Z",
+        "what": "Point ready",
+        "stage": "P0",
+        "point": "pnt_cefca4629bb371fec019",
+        "captureMs": 1338.9995310000013
+      },
+      {
+        "at": "2026-12-21T23:47:09.533Z",
+        "what": "Running A",
+        "phase": "warmup-G1",
+        "round": 0,
+        "count": 0
+      },
+      {
+        "at": "2026-12-21T23:47:10.716Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_197129c313988f415c75",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:10.717Z",
+        "what": "Fork ready",
+        "machine": "mch_197129c313988f415c75",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_7220288ffac0e4cb74a1",
+        "network": "net_8b0ac6dee6041c2d7dcb",
+        "readyMs": 1183.9175529999993
+      },
+      {
+        "at": "2026-12-21T23:47:11.845Z",
+        "what": "Running B",
+        "phase": "warmup-G1",
+        "round": 0,
+        "count": 1
+      },
+      {
+        "at": "2026-12-21T23:47:13.038Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_0e7a7d5c29a52cbfae4f",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:13.038Z",
+        "what": "Fork ready",
+        "machine": "mch_0e7a7d5c29a52cbfae4f",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_c8f21072d32903b2c110",
+        "network": "net_eeb5f563fbe9745fa32a",
+        "readyMs": 1192.6044699999984
+      },
+      {
+        "at": "2026-12-21T23:47:15.160Z",
+        "what": "Running C",
+        "phase": "warmup-G1",
+        "round": 0,
+        "count": 2
+      },
+      {
+        "at": "2026-12-21T23:47:16.472Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_d3bcc9f723d02d24a59f",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:16.472Z",
+        "what": "Fork ready",
+        "machine": "mch_d3bcc9f723d02d24a59f",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_1306449c3ca49204105b",
+        "network": "net_49fbc29e7c2a47920328",
+        "readyMs": 1311.9018810000052
+      },
+      {
+        "at": "2026-12-21T23:47:17.705Z",
+        "what": "Running D",
+        "phase": "warmup-G1",
+        "round": 0,
+        "count": 3
+      },
+      {
+        "at": "2026-12-21T23:47:19.023Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_16d4522fcdaa92b278b1",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:19.024Z",
+        "what": "Fork ready",
+        "machine": "mch_16d4522fcdaa92b278b1",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_cd900759b70a98a83b5a",
+        "network": "net_b6c0be85374691fd1d54",
+        "readyMs": 1318.0288419999997
+      },
+      {
+        "at": "2026-12-21T23:47:20.560Z",
+        "what": "Running D",
+        "phase": "G1",
+        "round": 1,
+        "count": 4
+      },
+      {
+        "at": "2026-12-21T23:47:21.805Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_804b3d20c441343131a3",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:21.805Z",
+        "what": "Fork ready",
+        "machine": "mch_804b3d20c441343131a3",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_309324257508ccc899d0",
+        "network": "net_c6fdae9438fa02d31d94",
+        "readyMs": 1244.542481000004
+      },
+      {
+        "at": "2026-12-21T23:47:23.114Z",
+        "what": "Running A",
+        "phase": "G1",
+        "round": 1,
+        "count": 5
+      },
+      {
+        "at": "2026-12-21T23:47:24.378Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_3e194c9f56a6d0e8c5d9",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:24.378Z",
+        "what": "Fork ready",
+        "machine": "mch_3e194c9f56a6d0e8c5d9",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_8bebb7fea3354453322a",
+        "network": "net_935c92c03289f25403d2",
+        "readyMs": 1264.6456089999992
+      },
+      {
+        "at": "2026-12-21T23:47:25.534Z",
+        "what": "Running B",
+        "phase": "G1",
+        "round": 1,
+        "count": 6
+      },
+      {
+        "at": "2026-12-21T23:47:27.127Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_37336c6c2f02cf6d9cab",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:27.127Z",
+        "what": "Fork ready",
+        "machine": "mch_37336c6c2f02cf6d9cab",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_dff0eaf2a77614cfb24e",
+        "network": "net_67e9bccf7e45b7100c75",
+        "readyMs": 1593.6154210000022
+      },
+      {
+        "at": "2026-12-21T23:47:29.421Z",
+        "what": "Running C",
+        "phase": "G1",
+        "round": 1,
+        "count": 7
+      },
+      {
+        "at": "2026-12-21T23:47:30.645Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_2c0db7ad683083bbd344",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:30.645Z",
+        "what": "Fork ready",
+        "machine": "mch_2c0db7ad683083bbd344",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_9d5a94b8c7b4af6d525e",
+        "network": "net_d432f8613a9b96f4cd43",
+        "readyMs": 1223.7495599999966
+      },
+      {
+        "at": "2026-12-21T23:47:31.905Z",
+        "what": "Running B",
+        "phase": "G1",
+        "round": 2,
+        "count": 8
+      },
+      {
+        "at": "2026-12-21T23:47:33.181Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_de85ff7e1a1a88e779ce",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:33.181Z",
+        "what": "Fork ready",
+        "machine": "mch_de85ff7e1a1a88e779ce",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_074444fb157b0196f273",
+        "network": "net_cb31241492304e3acd9f",
+        "readyMs": 1276.4178580000007
+      },
+      {
+        "at": "2026-12-21T23:47:34.947Z",
+        "what": "Running C",
+        "phase": "G1",
+        "round": 2,
+        "count": 9
+      },
+      {
+        "at": "2026-12-21T23:47:36.403Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_28fe598ce9927337e3d7",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:36.403Z",
+        "what": "Fork ready",
+        "machine": "mch_28fe598ce9927337e3d7",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_3545df2a725cb98bfc70",
+        "network": "net_8e3823d4e5b590246d38",
+        "readyMs": 1455.454512000004
+      },
+      {
+        "at": "2026-12-21T23:47:37.565Z",
+        "what": "Running D",
+        "phase": "G1",
+        "round": 2,
+        "count": 10
+      },
+      {
+        "at": "2026-12-21T23:47:38.820Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_3d10a179f698626b9fb3",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:38.820Z",
+        "what": "Fork ready",
+        "machine": "mch_3d10a179f698626b9fb3",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_1a25fc4026b13fdc5d99",
+        "network": "net_1a373024c9369becbca0",
+        "readyMs": 1255.0465960000001
+      },
+      {
+        "at": "2026-12-21T23:47:39.903Z",
+        "what": "Running A",
+        "phase": "G1",
+        "round": 2,
+        "count": 11
+      },
+      {
+        "at": "2026-12-21T23:47:41.141Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_e6216412d6b8037e90cf",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:41.141Z",
+        "what": "Fork ready",
+        "machine": "mch_e6216412d6b8037e90cf",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_76b36bf8aba4a49dc005",
+        "network": "net_73b37c426ec13ccd1e52",
+        "readyMs": 1237.4993659999964
+      },
+      {
+        "at": "2026-12-21T23:47:42.308Z",
+        "what": "Running A",
+        "phase": "G1",
+        "round": 3,
+        "count": 12
+      },
+      {
+        "at": "2026-12-21T23:47:43.768Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_03634b8f6e77ab839981",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:43.768Z",
+        "what": "Fork ready",
+        "machine": "mch_03634b8f6e77ab839981",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_1bda0e98781a3354cb6b",
+        "network": "net_8e94bd2e75f45788c4f2",
+        "readyMs": 1459.7563579999987
+      },
+      {
+        "at": "2026-12-21T23:47:44.943Z",
+        "what": "Running C",
+        "phase": "G1",
+        "round": 3,
+        "count": 13
+      },
+      {
+        "at": "2026-12-21T23:47:46.152Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_327a6993ac64f11bc3db",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:46.152Z",
+        "what": "Fork ready",
+        "machine": "mch_327a6993ac64f11bc3db",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_33f1ebdfb5a5321282ef",
+        "network": "net_f59b9aa5bbffa9b3007f",
+        "readyMs": 1208.4012580000053
+      },
+      {
+        "at": "2026-12-21T23:47:47.337Z",
+        "what": "Running D",
+        "phase": "G1",
+        "round": 3,
+        "count": 14
+      },
+      {
+        "at": "2026-12-21T23:47:48.767Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_112faa5d025ba5ce8e96",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:48.767Z",
+        "what": "Fork ready",
+        "machine": "mch_112faa5d025ba5ce8e96",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_3761f753a4d91a8faf0d",
+        "network": "net_e1cd75c73ff7230c50bd",
+        "readyMs": 1429.82379699999
+      },
+      {
+        "at": "2026-12-21T23:47:50.384Z",
+        "what": "Running B",
+        "phase": "G1",
+        "round": 3,
+        "count": 15
+      },
+      {
+        "at": "2026-12-21T23:47:51.828Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_cf26c4e5c1b1176ba0b7",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:51.828Z",
+        "what": "Fork ready",
+        "machine": "mch_cf26c4e5c1b1176ba0b7",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_039f94e7b88c46f66a57",
+        "network": "net_e53dd733e18fba43c3fb",
+        "readyMs": 1443.920994
+      },
+      {
+        "at": "2026-12-21T23:47:53.773Z",
+        "what": "Running A",
+        "phase": "warmup-G2",
+        "round": 0,
+        "count": 16
+      },
+      {
+        "at": "2026-12-21T23:47:55.226Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_b214f0fa985cf438e979",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:55.226Z",
+        "what": "Fork ready",
+        "machine": "mch_b214f0fa985cf438e979",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_b0c0080bca5d5e45b3d3",
+        "network": "net_ef4e835e0e6aa7b0d035",
+        "readyMs": 1452.740273000003
+      },
+      {
+        "at": "2026-12-21T23:47:56.403Z",
+        "what": "Running M1",
+        "phase": "warmup-G2",
+        "round": 0,
+        "count": 17
+      },
+      {
+        "at": "2026-12-21T23:47:57.829Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_1989e1ad2ba0e3a88821",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:47:57.830Z",
+        "what": "Fork ready",
+        "machine": "mch_1989e1ad2ba0e3a88821",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_98410481a7df927164fd",
+        "network": "net_eb52651f74fa382261d6",
+        "readyMs": 1426.4092149999924
+      },
+      {
+        "at": "2026-12-21T23:47:58.860Z",
+        "what": "Running A",
+        "phase": "G2",
+        "round": 1,
+        "count": 18
+      },
+      {
+        "at": "2026-12-21T23:48:00.166Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_9815ff669fac194a3573",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:00.166Z",
+        "what": "Fork ready",
+        "machine": "mch_9815ff669fac194a3573",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_7703a63dde0570e5e432",
+        "network": "net_fca0fe33f8db5d78be8a",
+        "readyMs": 1305.7549770000041
+      },
+      {
+        "at": "2026-12-21T23:48:01.405Z",
+        "what": "Running M1",
+        "phase": "G2",
+        "round": 1,
+        "count": 19
+      },
+      {
+        "at": "2026-12-21T23:48:02.805Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_ebc149bac1d3bd178bc0",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:02.806Z",
+        "what": "Fork ready",
+        "machine": "mch_ebc149bac1d3bd178bc0",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_f796b2a2f433649463b6",
+        "network": "net_332f40b3d388a61cef24",
+        "readyMs": 1400.1436979999999
+      },
+      {
+        "at": "2026-12-21T23:48:04.056Z",
+        "what": "Running A",
+        "phase": "G2",
+        "round": 2,
+        "count": 20
+      },
+      {
+        "at": "2026-12-21T23:48:05.459Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_5d5342835848e4a8d2ea",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:05.459Z",
+        "what": "Fork ready",
+        "machine": "mch_5d5342835848e4a8d2ea",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_9dce0acfc9f34d595388",
+        "network": "net_de9c239f40f4192825d9",
+        "readyMs": 1402.3641650000063
+      },
+      {
+        "at": "2026-12-21T23:48:06.492Z",
+        "what": "Running M1",
+        "phase": "G2",
+        "round": 2,
+        "count": 21
+      },
+      {
+        "at": "2026-12-21T23:48:07.776Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_7f5fbe1c7ddb6cd6eaf6",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:07.776Z",
+        "what": "Fork ready",
+        "machine": "mch_7f5fbe1c7ddb6cd6eaf6",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_092598daa700a13fd582",
+        "network": "net_d38248eaeadb22ef9589",
+        "readyMs": 1284.2693960000033
+      },
+      {
+        "at": "2026-12-21T23:48:09.198Z",
+        "what": "Running A",
+        "phase": "G2",
+        "round": 3,
+        "count": 22
+      },
+      {
+        "at": "2026-12-21T23:48:10.846Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_80d44f642fc1d9dd6cbf",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:10.846Z",
+        "what": "Fork ready",
+        "machine": "mch_80d44f642fc1d9dd6cbf",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_f76a0c4aaa45c2db1dee",
+        "network": "net_224dc71a96559e0bacf0",
+        "readyMs": 1647.939155
+      },
+      {
+        "at": "2026-12-21T23:48:12.426Z",
+        "what": "Running M1",
+        "phase": "G2",
+        "round": 3,
+        "count": 23
+      },
+      {
+        "at": "2026-12-21T23:48:13.825Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_2b5b8eee2cb4e160ab20",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:13.825Z",
+        "what": "Fork ready",
+        "machine": "mch_2b5b8eee2cb4e160ab20",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_ce3431157893db30ac05",
+        "network": "net_e73037a6aec9f6814b95",
+        "readyMs": 1398.4468119999947
+      },
+      {
+        "at": "2026-12-21T23:48:15.297Z",
+        "what": "Running A",
+        "phase": "validation",
+        "round": 1,
+        "count": 24
+      },
+      {
+        "at": "2026-12-21T23:48:16.811Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_b4889922e058eca408b9",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:16.812Z",
+        "what": "Fork ready",
+        "machine": "mch_b4889922e058eca408b9",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_32e7d906d1225c484bed",
+        "network": "net_3a5869f0ff4713c5f3a9",
+        "readyMs": 1513.9560020000063
+      },
+      {
+        "at": "2026-12-21T23:48:18.342Z",
+        "what": "Running M1",
+        "phase": "validation",
+        "round": 1,
+        "count": 25
+      },
+      {
+        "at": "2026-12-21T23:48:19.571Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_7115f2c2cdd165ae3067",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:19.571Z",
+        "what": "Fork ready",
+        "machine": "mch_7115f2c2cdd165ae3067",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_56715a0756cea6bd7bed",
+        "network": "net_6644e04c27395e63e5e6",
+        "readyMs": 1229.1361780000007
+      },
+      {
+        "at": "2026-12-21T23:48:20.790Z",
+        "what": "Running M1",
+        "phase": "validation",
+        "round": 2,
+        "count": 26
+      },
+      {
+        "at": "2026-12-21T23:48:22.337Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_75b3ec368e616489c8ee",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:22.337Z",
+        "what": "Fork ready",
+        "machine": "mch_75b3ec368e616489c8ee",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_50ac2a52401253e6f6e4",
+        "network": "net_a9d007b4251e9d381340",
+        "readyMs": 1546.4308519999904
+      },
+      {
+        "at": "2026-12-21T23:48:23.548Z",
+        "what": "Running A",
+        "phase": "validation",
+        "round": 2,
+        "count": 27
+      },
+      {
+        "at": "2026-12-21T23:48:24.836Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_102d9c822cff570edfd3",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:24.836Z",
+        "what": "Fork ready",
+        "machine": "mch_102d9c822cff570edfd3",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_bb631c78b53de1a6ae4c",
+        "network": "net_46ce605cedf5f1a51101",
+        "readyMs": 1287.5758659999992
+      },
+      {
+        "at": "2026-12-21T23:48:25.984Z",
+        "what": "Running A",
+        "phase": "validation",
+        "round": 3,
+        "count": 28
+      },
+      {
+        "at": "2026-12-21T23:48:27.322Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_deeddce471d8a24364a2",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:27.323Z",
+        "what": "Fork ready",
+        "machine": "mch_deeddce471d8a24364a2",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_8ce71a0ff05a3184e833",
+        "network": "net_817371070dbca763cfaa",
+        "readyMs": 1338.196299999996
+      },
+      {
+        "at": "2026-12-21T23:48:28.474Z",
+        "what": "Running M1",
+        "phase": "validation",
+        "round": 3,
+        "count": 29
+      },
+      {
+        "at": "2026-12-21T23:48:29.674Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_6150511fa780780e7293",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:29.675Z",
+        "what": "Fork ready",
+        "machine": "mch_6150511fa780780e7293",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_bdcb7662fe7f54788514",
+        "network": "net_14837fee38a11c731da4",
+        "readyMs": 1200.693776
+      },
+      {
+        "at": "2026-12-21T23:48:30.935Z",
+        "what": "Running M1",
+        "phase": "validation",
+        "round": 4,
+        "count": 30
+      },
+      {
+        "at": "2026-12-21T23:48:32.271Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_57224eb8dec33b135d06",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:32.271Z",
+        "what": "Fork ready",
+        "machine": "mch_57224eb8dec33b135d06",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_38cc9b8f0896fc98df99",
+        "network": "net_ea51e42e9e5de5f3b0a2",
+        "readyMs": 1335.7390160000068
+      },
+      {
+        "at": "2026-12-21T23:48:33.379Z",
+        "what": "Running A",
+        "phase": "validation",
+        "round": 4,
+        "count": 31
+      },
+      {
+        "at": "2026-12-21T23:48:34.741Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_fb410d33396b8570396f",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:34.741Z",
+        "what": "Fork ready",
+        "machine": "mch_fb410d33396b8570396f",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_c183c386a8b029892df9",
+        "network": "net_4eb47579ec7d02a7eb1c",
+        "readyMs": 1361.9506640000036
+      },
+      {
+        "at": "2026-12-21T23:48:35.851Z",
+        "what": "Running A",
+        "phase": "validation",
+        "round": 5,
+        "count": 32
+      },
+      {
+        "at": "2026-12-21T23:48:37.339Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_2834c17cb9271270dcae",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:37.339Z",
+        "what": "Fork ready",
+        "machine": "mch_2834c17cb9271270dcae",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_dd1dd3e186720c7b62f2",
+        "network": "net_c24b1f331432c5bd0335",
+        "readyMs": 1488.529316
+      },
+      {
+        "at": "2026-12-21T23:48:38.467Z",
+        "what": "Running M1",
+        "phase": "validation",
+        "round": 5,
+        "count": 33
+      },
+      {
+        "at": "2026-12-21T23:48:39.750Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_fe282d5534ad4b266c99",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-21T23:48:39.751Z",
+        "what": "Fork ready",
+        "machine": "mch_fe282d5534ad4b266c99",
+        "from": "pnt_cefca4629bb371fec019",
+        "disk": "dsk_badf30961025038e4bac",
+        "network": "net_eb8c18d486c8b44fa097",
+        "readyMs": 1284.0605740000028
+      },
+      {
+        "at": "2026-12-21T23:48:40.981Z",
+        "what": "Inventory empty",
+        "session": "fl-90c6a644-a6c1-4940-a711-02f0a1083268",
+        "elapsedMs": 120652.820083
+      },
+      {
+        "at": "2026-12-21T23:48:40.982Z",
+        "what": "Execution resources released"
+      }
+    ],
+    "result": {
+      "platform": "virtax",
+      "kind": "benchmark",
+      "g1": [
+        {
+          "id": "A",
+          "kind": "hash",
+          "batch": 1,
+          "workers": 1,
+          "adaptive": false,
+          "phase": "G1",
+          "ms": 753.756,
+          "rss": 2028,
+          "cpu": 760.838
+        },
+        {
+          "id": "B",
+          "kind": "hash",
+          "batch": 1,
+          "workers": 2,
+          "adaptive": false,
+          "phase": "G1",
+          "ms": 1482.35,
+          "rss": 13804,
+          "cpu": 1337.71
+        },
+        {
+          "id": "C",
+          "kind": "hash",
+          "batch": 1000,
+          "workers": 1,
+          "adaptive": false,
+          "phase": "G1",
+          "ms": 758.345,
+          "rss": 2028,
+          "cpu": 762.773
+        },
+        {
+          "id": "D",
+          "kind": "hash",
+          "batch": 1000,
+          "workers": 1,
+          "adaptive": true,
+          "phase": "G1",
+          "ms": 828.162,
+          "rss": 2028,
+          "cpu": 826.397
+        }
+      ],
+      "g2": [
+        {
+          "id": "A",
+          "kind": "hash",
+          "batch": 1,
+          "workers": 1,
+          "adaptive": false,
+          "phase": "G2",
+          "ms": 874.956,
+          "rss": 2028,
+          "cpu": 875.793
+        },
+        {
+          "id": "M1",
+          "kind": "dense",
+          "batch": 1,
+          "workers": 1,
+          "adaptive": false,
+          "parent": "A",
+          "phase": "G2",
+          "ms": 992.15,
+          "rss": 2028,
+          "cpu": 992.559
+        }
+      ],
+      "parent": "A",
+      "final": "M1",
+      "pairs": [
+        {
+          "control": 1011.92,
+          "candidate": 969.887
+        },
+        {
+          "control": 785.965,
+          "candidate": 670.873
+        },
+        {
+          "control": 638.573,
+          "candidate": 914.594
+        },
+        {
+          "control": 779.617,
+          "candidate": 638.515
+        },
+        {
+          "control": 712.142,
+          "candidate": 677.948
+        }
+      ],
+      "verdict": {
+        "gain": 4.801570473304495,
+        "wins": 4,
+        "confirmed": false
+      },
+      "seed": 300562503,
+      "decisions": [
+        {
+          "id": "M1",
+          "accepted": true,
+          "units": 4,
+          "reason": "Structural mutation"
+        },
+        {
+          "id": "M2",
+          "accepted": false,
+          "units": 4,
+          "reason": "Validation reserve"
+        },
+        {
+          "id": "M3",
+          "accepted": false,
+          "units": 4,
+          "reason": "Validation reserve"
+        }
+      ],
+      "maxRuns": 34,
+      "runs": [
+        {
+          "ms": 723.33,
+          "cpuMs": 721.489,
+          "rssKiB": 1900,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "warmup-G1",
+          "round": 0,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1382494.850206683
+        },
+        {
+          "ms": 1747.03,
+          "cpuMs": 1656.48,
+          "rssKiB": 13676,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "B",
+          "phase": "warmup-G1",
+          "round": 0,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 572400.0160272005
+        },
+        {
+          "ms": 886.926,
+          "cpuMs": 888.319,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 1000,
+          "batchChanges": [],
+          "id": "C",
+          "phase": "warmup-G1",
+          "round": 0,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1127489.7793051505
+        },
+        {
+          "ms": 990.415,
+          "cpuMs": 988.343,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 253,
+          "batchChanges": [
+            500,
+            1000,
+            2000,
+            4000
+          ],
+          "id": "D",
+          "phase": "warmup-G1",
+          "round": 0,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1009677.7613424676
+        },
+        {
+          "ms": 828.162,
+          "cpuMs": 826.397,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 186,
+          "batchChanges": [
+            2000,
+            4000,
+            2000,
+            4000,
+            8000
+          ],
+          "id": "D",
+          "phase": "G1",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1207493.21992557
+        },
+        {
+          "ms": 753.756,
+          "cpuMs": 760.838,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "G1",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1326689.2734518864
+        },
+        {
+          "ms": 1884.27,
+          "cpuMs": 1772.93,
+          "rssKiB": 13676,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "B",
+          "phase": "G1",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 530709.5055379537
+        },
+        {
+          "ms": 816.857,
+          "cpuMs": 816.623,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 1000,
+          "batchChanges": [],
+          "id": "C",
+          "phase": "G1",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1224204.4813229244
+        },
+        {
+          "ms": 1243.97,
+          "cpuMs": 1244.82,
+          "rssKiB": 13676,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "B",
+          "phase": "G1",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 803877.9070234812
+        },
+        {
+          "ms": 682.429,
+          "cpuMs": 684.292,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 1000,
+          "batchChanges": [],
+          "id": "C",
+          "phase": "G1",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1465353.9049483538
+        },
+        {
+          "ms": 657.657,
+          "cpuMs": 656.802,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 129,
+          "batchChanges": [
+            2000,
+            4000,
+            8000
+          ],
+          "id": "D",
+          "phase": "G1",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1520549.465754945
+        },
+        {
+          "ms": 672.373,
+          "cpuMs": 672.308,
+          "rssKiB": 1900,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "G1",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1487269.7148755228
+        },
+        {
+          "ms": 772.591,
+          "cpuMs": 765.825,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "G1",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1294345.9087667342
+        },
+        {
+          "ms": 758.345,
+          "cpuMs": 762.773,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 1000,
+          "batchChanges": [],
+          "id": "C",
+          "phase": "G1",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1318661.031588525
+        },
+        {
+          "ms": 1006.58,
+          "cpuMs": 1002.66,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 247,
+          "batchChanges": [
+            2000,
+            4000,
+            8000
+          ],
+          "id": "D",
+          "phase": "G1",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 993463.0133720121
+        },
+        {
+          "ms": 1482.35,
+          "cpuMs": 1337.71,
+          "rssKiB": 13804,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "B",
+          "phase": "G1",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 674604.5131041927
+        },
+        {
+          "ms": 896.833,
+          "cpuMs": 899.839,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "warmup-G2",
+          "round": 0,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1115034.7946607675
+        },
+        {
+          "ms": 678.108,
+          "cpuMs": 677.997,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "warmup-G2",
+          "round": 0,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1474691.3471010518
+        },
+        {
+          "ms": 874.956,
+          "cpuMs": 875.793,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "G2",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1142914.6151349326
+        },
+        {
+          "ms": 833.933,
+          "cpuMs": 834.648,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "G2",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1199137.100942162
+        },
+        {
+          "ms": 752.82,
+          "cpuMs": 758.774,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "G2",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1328338.7795223293
+        },
+        {
+          "ms": 994.23,
+          "cpuMs": 992.559,
+          "rssKiB": 1900,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "G2",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1005803.4861148829
+        },
+        {
+          "ms": 991.645,
+          "cpuMs": 986.766,
+          "rssKiB": 1900,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "G2",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1008425.394168276
+        },
+        {
+          "ms": 992.15,
+          "cpuMs": 992.627,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "G2",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1007912.1100640025
+        },
+        {
+          "ms": 1011.92,
+          "cpuMs": 1011.88,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "validation",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 988220.4126808444
+        },
+        {
+          "ms": 969.887,
+          "cpuMs": 972.19,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "validation",
+          "round": 1,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1031047.9468226711
+        },
+        {
+          "ms": 670.873,
+          "cpuMs": 670.494,
+          "rssKiB": 1900,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "validation",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1490595.0902778916
+        },
+        {
+          "ms": 785.965,
+          "cpuMs": 785.051,
+          "rssKiB": 1900,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "validation",
+          "round": 2,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1272321.286571285
+        },
+        {
+          "ms": 638.573,
+          "cpuMs": 637.075,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "validation",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1565991.672056288
+        },
+        {
+          "ms": 914.594,
+          "cpuMs": 914.869,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "validation",
+          "round": 3,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1093381.3254843133
+        },
+        {
+          "ms": 638.515,
+          "cpuMs": 645.777,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "validation",
+          "round": 4,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1566133.9201115088
+        },
+        {
+          "ms": 779.617,
+          "cpuMs": 778.735,
+          "rssKiB": 1900,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "validation",
+          "round": 4,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1282681.1113662221
+        },
+        {
+          "ms": 712.142,
+          "cpuMs": 721.24,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "A",
+          "phase": "validation",
+          "round": 5,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1404214.3280413174
+        },
+        {
+          "ms": 677.948,
+          "cpuMs": 674.359,
+          "rssKiB": 2028,
+          "pid": 1,
+          "batches": 0,
+          "batchChanges": [],
+          "id": "M1",
+          "phase": "validation",
+          "round": 5,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3",
+          "throughput": 1475039.3835515408
+        }
+      ]
+    }
+  },
+  "sha256": "cb23e1b32ae6ccd64783b5a7a8ec2a375bc4879a9ea2cac95716fac2704cf6b6"
+}

@@ -1,0 +1,6 @@
+id,kind,state,reserved,cost,settled
+9ed9e766-1000-46be-bf98-ecf75fce48fa,challenge,cancelled,50,50,50
+a9d9e67c-4e54-434e-908f-2ae1485990a2,challenge,failed,50,50,50
+aff50f2b-30ad-4e61-9a07-8b9fea716dae,challenge,completed,50,50,50
+5ecdfb4e-eeb4-4343-ab38-60b33277fc10,challenge,completed,50,50,50
+9a3b3365-bc86-44aa-8129-532326bb527f,challenge,completed,50,50,50

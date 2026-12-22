@@ -1,0 +1,275 @@
+=== fault1
+{"at":"2026-12-22T00:02:52.026Z","what":"Inventory scope","session":"fl-5afe2e36-b6c3-4cdd-a383-5f1497b6c948","image":"docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"}
+{"at":"2026-12-22T00:02:52.032Z","what":"Cluster connected","build":"8d23ae4870007834"}
+{"at":"2026-12-22T00:03:14.710Z","what":"Runner loaded","binary":"b2869c16a2b2f7bee9df1b35e2cf6592d965402ec7e46610a45799bbfb69e99f"}
+{"at":"2026-12-22T00:03:17.706Z","what":"Guest hook confirmed","machine":"mch_4478e843c263b536cfb9","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:03:19.005Z","what":"Cold start ready","machine":"mch_4478e843c263b536cfb9","disk":"dsk_81f9a399d6c71ad4ea8a","network":"net_c8dcb2be6aa9e4d4a70b","readyMs":26970.059323999998,"marker":"6397758815-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:03:20.505Z","what":"Guest hook confirmed","machine":"mch_4478e843c263b536cfb9","hook":"before-capture","stage":"P0","seq":1}
+{"at":"2026-12-22T00:03:20.505Z","what":"Point ready","stage":"P0","point":"pnt_612a60e452101e23656a","captureMs":1246.0636859999977}
+{"at":"2026-12-22T00:03:21.996Z","what":"Guest hook confirmed","machine":"mch_56f269ee8bec5654e0f8","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:03:21.996Z","what":"Probe fork","machine":"mch_56f269ee8bec5654e0f8","disk":"dsk_83597a0e6d2b57bb265c","point":"pnt_612a60e452101e23656a","network":"net_f3d8ac90d04c35aa4b43","deny":false}
+{"at":"2026-12-22T00:03:23.545Z","what":"Guest hook confirmed","machine":"mch_c49fd04f4091db351fa4","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:03:23.546Z","what":"Probe fork","machine":"mch_c49fd04f4091db351fa4","disk":"dsk_799157b52155d90a05af","point":"pnt_612a60e452101e23656a","network":"net_4e2fb3e295f9c3ff8a19","deny":true}
+{"at":"2026-12-22T00:03:24.934Z","what":"Guest hook confirmed","machine":"mch_1eeaf23636a32fb7665d","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:03:24.934Z","what":"Probe fork","machine":"mch_1eeaf23636a32fb7665d","disk":"dsk_3450b60d1f11ed170c65","point":"pnt_612a60e452101e23656a","network":"net_f3d8ac90d04c35aa4b43","deny":false}
+{"at":"2026-12-22T00:03:25.050Z","what":"T02","shared":"6397758815-1","distinctDisks":true,"sentinelIsolated":true}
+{"at":"2026-12-22T00:03:35.688Z","what":"Network controls","same":true,"other":false,"reverse":false,"allowed":false,"denied":false}
+{"at":"2026-12-22T00:03:36.206Z","what":"Inventory empty","session":"fl-5afe2e36-b6c3-4cdd-a383-5f1497b6c948","elapsedMs":44368.352118}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+=== fault2
+{"at":"2026-12-22T00:09:07.817Z","what":"Inventory scope","session":"fl-a78080a4-0a85-4089-bb7c-b2d75272a25a","image":"docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"}
+{"at":"2026-12-22T00:09:07.823Z","what":"Cluster connected","build":"8d23ae4870007834"}
+{"at":"2026-12-22T00:09:31.691Z","what":"Runner loaded","binary":"1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"}
+{"at":"2026-12-22T00:09:34.658Z","what":"Guest hook confirmed","machine":"mch_78ac6c9c50f7ea2a3ec9","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:09:35.812Z","what":"Cold start ready","machine":"mch_78ac6c9c50f7ea2a3ec9","disk":"dsk_3ddd543c5119251a5925","network":"net_3cf2fa60a4c02e3fdcd6","readyMs":27986.607279,"marker":"7088393537-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:09:37.722Z","what":"Guest hook confirmed","machine":"mch_78ac6c9c50f7ea2a3ec9","hook":"before-capture","stage":"P0","seq":1}
+{"at":"2026-12-22T00:09:37.723Z","what":"Point ready","stage":"P0","point":"pnt_3fe7dc9cad5f6eb52b9a","captureMs":1316.064075000002}
+{"at":"2026-12-22T00:09:39.478Z","what":"Guest hook confirmed","machine":"mch_360571ecf69c105984c9","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:09:39.478Z","what":"Probe fork","machine":"mch_360571ecf69c105984c9","disk":"dsk_58362de0e8836c300e27","point":"pnt_3fe7dc9cad5f6eb52b9a","network":"net_bfe003de10ac81952b35","deny":false}
+{"at":"2026-12-22T00:09:41.343Z","what":"Guest hook confirmed","machine":"mch_f92bb17fa702fc655a74","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:09:41.343Z","what":"Probe fork","machine":"mch_f92bb17fa702fc655a74","disk":"dsk_e4484d42a6e3f2a8af67","point":"pnt_3fe7dc9cad5f6eb52b9a","network":"net_530027c65da0fab9f1c4","deny":true}
+{"at":"2026-12-22T00:09:43.186Z","what":"Guest hook confirmed","machine":"mch_a80339ec82c98259a602","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:09:43.186Z","what":"Probe fork","machine":"mch_a80339ec82c98259a602","disk":"dsk_17a1aaa987a7948e3617","point":"pnt_3fe7dc9cad5f6eb52b9a","network":"net_bfe003de10ac81952b35","deny":false}
+{"at":"2026-12-22T00:09:43.268Z","what":"T02","shared":"7088393537-1","distinctDisks":true,"sentinelIsolated":true}
+{"at":"2026-12-22T00:09:54.951Z","what":"Control unreachable","machine":"mch_f92bb17fa702fc655a74","exit":1,"error":"wget: download timed out\n"}
+{"at":"2026-12-22T00:09:54.951Z","what":"Network controls","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:09:54.951Z","what":"T03","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:09:55.268Z","what":"Schema rejected","beforeStart":true}
+{"at":"2026-12-22T00:09:56.200Z","what":"Inventory empty","session":"fl-a78080a4-0a85-4089-bb7c-b2d75272a25a","elapsedMs":48582.573144999995}
+VirtaxError: the machine's user may not do this here
+=== fault3
+{"at":"2026-12-22T00:10:21.321Z","what":"Inventory scope","session":"fl-433346e3-6604-466a-b03a-37eb93b41014","image":"docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"}
+{"at":"2026-12-22T00:10:21.330Z","what":"Cluster connected","build":"8d23ae4870007834"}
+{"at":"2026-12-22T00:10:33.349Z","what":"Runner loaded","binary":"1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"}
+{"at":"2026-12-22T00:10:38.191Z","what":"Guest hook confirmed","machine":"mch_32f61f53dd2792493956","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:10:39.750Z","what":"Cold start ready","machine":"mch_32f61f53dd2792493956","disk":"dsk_661aa1272de8bc5e1929","network":"net_d3c3e6ef5488ef2f355a","readyMs":18414.858818,"marker":"10005495835-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:10:42.116Z","what":"Guest hook confirmed","machine":"mch_32f61f53dd2792493956","hook":"before-capture","stage":"P0","seq":1}
+{"at":"2026-12-22T00:10:42.116Z","what":"Point ready","stage":"P0","point":"pnt_158492e5973ebef7c1e1","captureMs":1721.484238000001}
+{"at":"2026-12-22T00:10:43.986Z","what":"Guest hook confirmed","machine":"mch_ca350e8c4f7cdcb21d4c","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:10:43.987Z","what":"Probe fork","machine":"mch_ca350e8c4f7cdcb21d4c","disk":"dsk_2cfd8d9e68017af3d9c4","point":"pnt_158492e5973ebef7c1e1","network":"net_dec6984224c2d4225c6d","deny":false}
+{"at":"2026-12-22T00:10:45.997Z","what":"Guest hook confirmed","machine":"mch_a79cb7ed13654cde6441","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:10:45.997Z","what":"Probe fork","machine":"mch_a79cb7ed13654cde6441","disk":"dsk_26b0855ec6b2f616aaf2","point":"pnt_158492e5973ebef7c1e1","network":"net_44bca637f8f2d3abd811","deny":true}
+{"at":"2026-12-22T00:10:48.355Z","what":"Guest hook confirmed","machine":"mch_d2559e5548a71af48f05","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:10:48.355Z","what":"Probe fork","machine":"mch_d2559e5548a71af48f05","disk":"dsk_d8505865e159cc25e29f","point":"pnt_158492e5973ebef7c1e1","network":"net_dec6984224c2d4225c6d","deny":false}
+{"at":"2026-12-22T00:10:48.510Z","what":"T02","shared":"10005495835-1","distinctDisks":true,"sentinelIsolated":true}
+{"at":"2026-12-22T00:11:00.214Z","what":"Control unreachable","machine":"mch_a79cb7ed13654cde6441","exit":1,"error":"wget: download timed out\n"}
+{"at":"2026-12-22T00:11:00.215Z","what":"Network controls","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:11:00.215Z","what":"T03","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:11:00.575Z","what":"Schema rejected","beforeStart":true}
+{"at":"2026-12-22T00:11:01.419Z","what":"Fixture","label":"empty","count":0,"input":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","digest":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","variants":3}
+{"at":"2026-12-22T00:11:01.477Z","what":"Fixture","label":"single","count":1,"input":"6edf941f10a1e0f132c013f8360a57e28f59f25297ddd1a0531a3a8ab1ce7934","digest":"dc9df1d06b1fa84dffd1991076e6988ae54de0cf20aa5403ea2a1d8136d8d3e1","variants":3}
+{"at":"2026-12-22T00:11:01.649Z","what":"Fixture","label":"overflow","count":50000,"input":"11c9b568f3123461ca399ce7fadd62f4a61b9dcff1a72622358d2c4b66404722","digest":"9f9adcdf16f165f1493d5dfd27f43e1eb60a2412b680c0d38dadb3c1435df269","variants":3}
+{"at":"2026-12-22T00:11:01.701Z","what":"Fixture","label":"sparse","count":3,"input":"e0b22c9c114648504f5de72e907ed25c7f5d8b8170be044cc052ee131435afc1","digest":"7dd2c9436145f4583284f2c3796b4159bb7c4077e15743bf8fde442922bc5dfb","variants":3}
+{"at":"2026-12-22T00:11:01.771Z","what":"Fixture","label":"tail","count":1001,"input":"8cbf27f4273b0bec75c0f0c93dc6f685b50303fddf2bf7bf0101a6690c4cba49","digest":"23816c580e480fe111ccd0fe4a9d31796831dd5035ac5d11b24aac7396a10c7e","variants":3}
+{"at":"2026-12-22T00:11:03.334Z","what":"Fixture","label":"million","count":1000000,"input":"b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:11:04.982Z","what":"Fixture","label":"reverse","count":1000000,"input":"6d9181cf7f670c7ac63166c9cc92cd4bf876d4153cb9947dc320f76466bffbfa","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:11:05.084Z","what":"Fixture","label":"hidden","count":30337,"input":"c2097aba5135eedcad34fc1c25a3b0a93b778ec81ffa819b0b0deabe8f2f4c15","digest":"4554eab1df9150bac21cef94488c62492a3ed4f253af3f7e92d5f92495beb9cb","variants":3}
+{"at":"2026-12-22T00:11:05.691Z","what":"T12","valid":24,"invalid":10,"corruptBinaryRejected":true,"offsets":[-1,1]}
+{"at":"2026-12-22T00:11:07.136Z","what":"Guest hook confirmed","machine":"mch_dad888cf8c3eb0c9b16e","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:11:07.136Z","what":"Probe fork","machine":"mch_dad888cf8c3eb0c9b16e","disk":"dsk_6742f7f9cd164c7c1282","point":"pnt_158492e5973ebef7c1e1","network":"net_577293b0d4b5033c1b55","deny":true}
+{"at":"2026-12-22T00:11:07.340Z","what":"Runner timeout","attempt":1,"retry":2}
+{"at":"2026-12-22T00:11:08.731Z","what":"Guest hook confirmed","machine":"mch_9817633094cb903bf81c","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:11:08.731Z","what":"Probe fork","machine":"mch_9817633094cb903bf81c","disk":"dsk_56bc0bf99bdc17d5696f","point":"pnt_158492e5973ebef7c1e1","network":"net_8aea58090b6290e54580","deny":true}
+{"at":"2026-12-22T00:11:10.198Z","what":"T07","attempts":["mch_dad888cf8c3eb0c9b16e","mch_9817633094cb903bf81c"],"overlap":0,"retries":1}
+{"at":"2026-12-22T00:11:11.408Z","what":"Guest hook confirmed","machine":"mch_8a90eda5ebbb39e594f0","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:11:11.408Z","what":"Probe fork","machine":"mch_8a90eda5ebbb39e594f0","disk":"dsk_4139ef9abe751dc67990","point":"pnt_158492e5973ebef7c1e1","network":"net_2c45a44b696562f45952","deny":true}
+{"at":"2026-12-22T00:11:11.914Z","what":"Inventory empty","session":"fl-433346e3-6604-466a-b03a-37eb93b41014","elapsedMs":50867.961636}
+AssertionError [ERR_ASSERTION]: Recorder process missing
+=== fault4
+{"at":"2026-12-22T00:11:41.514Z","what":"Inventory scope","session":"fl-9e1659db-6ac6-45ae-ab0d-1b0e23bafcf9","image":"docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"}
+{"at":"2026-12-22T00:11:41.523Z","what":"Cluster connected","build":"8d23ae4870007834"}
+{"at":"2026-12-22T00:11:53.085Z","what":"Runner loaded","binary":"1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"}
+{"at":"2026-12-22T00:11:57.227Z","what":"Guest hook confirmed","machine":"mch_29fbb65d47bbaa7f068c","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:11:58.383Z","what":"Cold start ready","machine":"mch_29fbb65d47bbaa7f068c","disk":"dsk_5c876059ee09a9c52762","network":"net_0724fbdc45e843431203","readyMs":16854.392400999997,"marker":"10196295481-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:11:59.759Z","what":"Guest hook confirmed","machine":"mch_29fbb65d47bbaa7f068c","hook":"before-capture","stage":"P0","seq":1}
+{"at":"2026-12-22T00:11:59.759Z","what":"Point ready","stage":"P0","point":"pnt_99d1ad62473b8b29e020","captureMs":1227.380728}
+{"at":"2026-12-22T00:12:01.313Z","what":"Guest hook confirmed","machine":"mch_50c36ea1b4b01008c792","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:01.314Z","what":"Probe fork","machine":"mch_50c36ea1b4b01008c792","disk":"dsk_2c11a67a66ce0558c441","point":"pnt_99d1ad62473b8b29e020","network":"net_561854797dc95aa2b466","deny":false}
+{"at":"2026-12-22T00:12:02.744Z","what":"Guest hook confirmed","machine":"mch_53f6feb9550e8f304fe1","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:02.745Z","what":"Probe fork","machine":"mch_53f6feb9550e8f304fe1","disk":"dsk_4c936f6e5a043a3ba8ec","point":"pnt_99d1ad62473b8b29e020","network":"net_e018ee99e852da496c22","deny":true}
+{"at":"2026-12-22T00:12:04.575Z","what":"Guest hook confirmed","machine":"mch_5c7140266fafbec38f72","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:04.575Z","what":"Probe fork","machine":"mch_5c7140266fafbec38f72","disk":"dsk_4dc8ce9baac7422ebc8b","point":"pnt_99d1ad62473b8b29e020","network":"net_561854797dc95aa2b466","deny":false}
+{"at":"2026-12-22T00:12:04.705Z","what":"T02","shared":"10196295481-1","distinctDisks":true,"sentinelIsolated":true}
+{"at":"2026-12-22T00:12:14.984Z","what":"Control unreachable","machine":"mch_53f6feb9550e8f304fe1","exit":1,"error":"wget: download timed out\n"}
+{"at":"2026-12-22T00:12:14.984Z","what":"Network controls","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:12:14.985Z","what":"T03","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:12:15.438Z","what":"Schema rejected","beforeStart":true}
+{"at":"2026-12-22T00:12:16.088Z","what":"Fixture","label":"empty","count":0,"input":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","digest":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","variants":3}
+{"at":"2026-12-22T00:12:16.205Z","what":"Fixture","label":"single","count":1,"input":"6edf941f10a1e0f132c013f8360a57e28f59f25297ddd1a0531a3a8ab1ce7934","digest":"dc9df1d06b1fa84dffd1991076e6988ae54de0cf20aa5403ea2a1d8136d8d3e1","variants":3}
+{"at":"2026-12-22T00:12:16.504Z","what":"Fixture","label":"overflow","count":50000,"input":"11c9b568f3123461ca399ce7fadd62f4a61b9dcff1a72622358d2c4b66404722","digest":"9f9adcdf16f165f1493d5dfd27f43e1eb60a2412b680c0d38dadb3c1435df269","variants":3}
+{"at":"2026-12-22T00:12:16.793Z","what":"Fixture","label":"sparse","count":3,"input":"e0b22c9c114648504f5de72e907ed25c7f5d8b8170be044cc052ee131435afc1","digest":"7dd2c9436145f4583284f2c3796b4159bb7c4077e15743bf8fde442922bc5dfb","variants":3}
+{"at":"2026-12-22T00:12:17.439Z","what":"Fixture","label":"tail","count":1001,"input":"8cbf27f4273b0bec75c0f0c93dc6f685b50303fddf2bf7bf0101a6690c4cba49","digest":"23816c580e480fe111ccd0fe4a9d31796831dd5035ac5d11b24aac7396a10c7e","variants":3}
+{"at":"2026-12-22T00:12:21.851Z","what":"Fixture","label":"million","count":1000000,"input":"b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:12:25.302Z","what":"Fixture","label":"reverse","count":1000000,"input":"6d9181cf7f670c7ac63166c9cc92cd4bf876d4153cb9947dc320f76466bffbfa","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:12:25.558Z","what":"Fixture","label":"hidden","count":30337,"input":"c527508ca56d841965ddc1b31e6a3e5edd20373d4762261fd6cf5191be4cd7c5","digest":"4a2f49ac900cf8a6b924af809e787b0a869670c47ab0f92c3d1d7dc4100b6492","variants":3}
+{"at":"2026-12-22T00:12:26.717Z","what":"T12","valid":24,"invalid":10,"corruptBinaryRejected":true,"offsets":[-1,1]}
+{"at":"2026-12-22T00:12:29.240Z","what":"Guest hook confirmed","machine":"mch_90c241dace59614acfe5","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:29.240Z","what":"Probe fork","machine":"mch_90c241dace59614acfe5","disk":"dsk_87e96c8e4dfc7ef65363","point":"pnt_99d1ad62473b8b29e020","network":"net_7906d617c7950a810493","deny":true}
+{"at":"2026-12-22T00:12:29.591Z","what":"Runner timeout","attempt":1,"retry":2}
+{"at":"2026-12-22T00:12:32.325Z","what":"Guest hook confirmed","machine":"mch_7a95839766b4d9996b0f","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:32.325Z","what":"Probe fork","machine":"mch_7a95839766b4d9996b0f","disk":"dsk_c3f070dc02e8dbee19a5","point":"pnt_99d1ad62473b8b29e020","network":"net_f7005cceb2af2883fe81","deny":true}
+{"at":"2026-12-22T00:12:34.970Z","what":"T07","attempts":["mch_90c241dace59614acfe5","mch_7a95839766b4d9996b0f"],"overlap":0,"retries":1}
+{"at":"2026-12-22T00:12:38.167Z","what":"Guest hook confirmed","machine":"mch_cf137cc14acf53eac61d","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:38.167Z","what":"Probe fork","machine":"mch_cf137cc14acf53eac61d","disk":"dsk_8ac48200368eab35de5b","point":"pnt_99d1ad62473b8b29e020","network":"net_4fa2f03a97a63aea463e","deny":true}
+{"at":"2026-12-22T00:12:38.540Z","what":"Inventory empty","session":"fl-9e1659db-6ac6-45ae-ab0d-1b0e23bafcf9","elapsedMs":57334.254917}
+TypeError: Cannot read properties of undefined (reading 'some')
+=== fault5
+{"at":"2026-12-22T00:12:16.748Z","what":"Inventory scope","session":"fl-149e7869-66b7-4b2d-aea8-8ef9237ed34a","image":"docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"}
+{"at":"2026-12-22T00:12:16.759Z","what":"Cluster connected","build":"8d23ae4870007834"}
+{"at":"2026-12-22T00:12:32.486Z","what":"Runner loaded","binary":"1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"}
+{"at":"2026-12-22T00:12:39.246Z","what":"Guest hook confirmed","machine":"mch_a98b0ae97123e1837edc","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:12:40.401Z","what":"Cold start ready","machine":"mch_a98b0ae97123e1837edc","disk":"dsk_d794c1823f8e048794f0","network":"net_f8ef4638f9f1ab67a9b7","readyMs":23636.770506,"marker":"13773736752-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:12:42.268Z","what":"Guest hook confirmed","machine":"mch_a98b0ae97123e1837edc","hook":"before-capture","stage":"P0","seq":1}
+{"at":"2026-12-22T00:12:42.268Z","what":"Point ready","stage":"P0","point":"pnt_db651447a289dac3c1b3","captureMs":1429.574916999998}
+{"at":"2026-12-22T00:12:44.649Z","what":"Guest hook confirmed","machine":"mch_5a34967880288eb8f348","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:44.650Z","what":"Probe fork","machine":"mch_5a34967880288eb8f348","disk":"dsk_21d3148ce589ab856e05","point":"pnt_db651447a289dac3c1b3","network":"net_602e077035199313260e","deny":false}
+{"at":"2026-12-22T00:12:46.751Z","what":"Guest hook confirmed","machine":"mch_5b3eaf1e3003a533a282","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:46.751Z","what":"Probe fork","machine":"mch_5b3eaf1e3003a533a282","disk":"dsk_cf2ce886b9c2a8699da1","point":"pnt_db651447a289dac3c1b3","network":"net_abc006a2790d2f07b197","deny":true}
+{"at":"2026-12-22T00:12:48.821Z","what":"Guest hook confirmed","machine":"mch_a993acfed8dbc2627955","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:12:48.821Z","what":"Probe fork","machine":"mch_a993acfed8dbc2627955","disk":"dsk_2e5ff3a1614d9e05e5f1","point":"pnt_db651447a289dac3c1b3","network":"net_602e077035199313260e","deny":false}
+{"at":"2026-12-22T00:12:49.096Z","what":"T02","shared":"13773736752-1","distinctDisks":true,"sentinelIsolated":true}
+{"at":"2026-12-22T00:12:59.767Z","what":"Control unreachable","machine":"mch_5b3eaf1e3003a533a282","exit":1,"error":"wget: download timed out\n"}
+{"at":"2026-12-22T00:12:59.767Z","what":"Network controls","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:12:59.772Z","what":"T03","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:13:00.446Z","what":"Schema rejected","beforeStart":true}
+{"at":"2026-12-22T00:13:01.541Z","what":"Fixture","label":"empty","count":0,"input":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","digest":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","variants":3}
+{"at":"2026-12-22T00:13:01.624Z","what":"Fixture","label":"single","count":1,"input":"6edf941f10a1e0f132c013f8360a57e28f59f25297ddd1a0531a3a8ab1ce7934","digest":"dc9df1d06b1fa84dffd1991076e6988ae54de0cf20aa5403ea2a1d8136d8d3e1","variants":3}
+{"at":"2026-12-22T00:13:01.784Z","what":"Fixture","label":"overflow","count":50000,"input":"11c9b568f3123461ca399ce7fadd62f4a61b9dcff1a72622358d2c4b66404722","digest":"9f9adcdf16f165f1493d5dfd27f43e1eb60a2412b680c0d38dadb3c1435df269","variants":3}
+{"at":"2026-12-22T00:13:01.840Z","what":"Fixture","label":"sparse","count":3,"input":"e0b22c9c114648504f5de72e907ed25c7f5d8b8170be044cc052ee131435afc1","digest":"7dd2c9436145f4583284f2c3796b4159bb7c4077e15743bf8fde442922bc5dfb","variants":3}
+{"at":"2026-12-22T00:13:01.911Z","what":"Fixture","label":"tail","count":1001,"input":"8cbf27f4273b0bec75c0f0c93dc6f685b50303fddf2bf7bf0101a6690c4cba49","digest":"23816c580e480fe111ccd0fe4a9d31796831dd5035ac5d11b24aac7396a10c7e","variants":3}
+{"at":"2026-12-22T00:13:03.596Z","what":"Fixture","label":"million","count":1000000,"input":"b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:13:05.126Z","what":"Fixture","label":"reverse","count":1000000,"input":"6d9181cf7f670c7ac63166c9cc92cd4bf876d4153cb9947dc320f76466bffbfa","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:13:05.241Z","what":"Fixture","label":"hidden","count":30337,"input":"18e28e9ae17fd8e8650c02165f522896af2e4822d7ae452c22a111a8e6a75a1c","digest":"332f35e7d510d724789dce992f63994fbac73ef9fb4050a4d792b96e64f4180f","variants":3}
+{"at":"2026-12-22T00:13:05.957Z","what":"T12","valid":24,"invalid":10,"corruptBinaryRejected":true,"offsets":[-1,1]}
+{"at":"2026-12-22T00:13:07.578Z","what":"Guest hook confirmed","machine":"mch_6d082b44166e1aca327c","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:13:07.578Z","what":"Probe fork","machine":"mch_6d082b44166e1aca327c","disk":"dsk_294263eca46ffc2efc61","point":"pnt_db651447a289dac3c1b3","network":"net_2c345d005f212f708c63","deny":true}
+{"at":"2026-12-22T00:13:07.799Z","what":"Runner timeout","attempt":1,"retry":2}
+{"at":"2026-12-22T00:13:09.227Z","what":"Guest hook confirmed","machine":"mch_0c40214b392a92df7208","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:13:09.227Z","what":"Probe fork","machine":"mch_0c40214b392a92df7208","disk":"dsk_cead5c3e4b3ce0319f99","point":"pnt_db651447a289dac3c1b3","network":"net_790a98a3797333d41b8f","deny":true}
+{"at":"2026-12-22T00:13:10.576Z","what":"T07","attempts":["mch_6d082b44166e1aca327c","mch_0c40214b392a92df7208"],"overlap":0,"retries":1}
+{"at":"2026-12-22T00:13:11.660Z","what":"Guest hook confirmed","machine":"mch_34028d09419b463ab62e","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:13:11.660Z","what":"Probe fork","machine":"mch_34028d09419b463ab62e","disk":"dsk_2efa894cf0b4cb007973","point":"pnt_db651447a289dac3c1b3","network":"net_de3dfcce7b571defc658","deny":true}
+{"at":"2026-12-22T00:13:11.665Z","what":"Recorder removed","machine":"mch_34028d09419b463ab62e"}
+{"at":"2026-12-22T00:13:12.304Z","what":"Recorder confirmation refused","code":"no-such-service"}
+{"at":"2026-12-22T00:13:12.588Z","what":"Inventory empty","session":"fl-149e7869-66b7-4b2d-aea8-8ef9237ed34a","elapsedMs":56192.436029000004}
+VirtaxError: the machine has no such guest service
+=== fault6
+{"at":"2026-12-22T00:13:35.634Z","what":"Inventory scope","session":"fl-9d70a0fc-9e4b-44fb-96c2-311c5e84c545","image":"docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"}
+{"at":"2026-12-22T00:13:35.644Z","what":"Cluster connected","build":"8d23ae4870007834"}
+{"at":"2026-12-22T00:13:47.840Z","what":"Runner loaded","binary":"1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"}
+{"at":"2026-12-22T00:13:52.186Z","what":"Guest hook confirmed","machine":"mch_29bcc4a9165bfc5d2cbc","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:13:54.057Z","what":"Cold start ready","machine":"mch_29bcc4a9165bfc5d2cbc","disk":"dsk_bf74d6a73655d2158317","network":"net_28ffc6d409f314f416c1","readyMs":18407.004408,"marker":"10030172202-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:13:56.150Z","what":"Guest hook confirmed","machine":"mch_29bcc4a9165bfc5d2cbc","hook":"before-capture","stage":"P0","seq":1}
+{"at":"2026-12-22T00:13:56.150Z","what":"Point ready","stage":"P0","point":"pnt_dfc4c4c49e59044c6577","captureMs":1527.0618780000004}
+{"at":"2026-12-22T00:13:58.631Z","what":"Guest hook confirmed","machine":"mch_8d7047a521b904293b20","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:13:58.634Z","what":"Probe fork","machine":"mch_8d7047a521b904293b20","disk":"dsk_c4a2f221a64f4d72f1e0","point":"pnt_dfc4c4c49e59044c6577","network":"net_811a1ab10cd9354e6ebf","deny":false}
+{"at":"2026-12-22T00:14:01.164Z","what":"Guest hook confirmed","machine":"mch_c8d37c4c6294af167b94","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:14:01.165Z","what":"Probe fork","machine":"mch_c8d37c4c6294af167b94","disk":"dsk_7f33019143821cc70774","point":"pnt_dfc4c4c49e59044c6577","network":"net_f3951d0c616118a61265","deny":true}
+{"at":"2026-12-22T00:14:03.934Z","what":"Guest hook confirmed","machine":"mch_b7fe0651e5a79db3af42","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:14:03.934Z","what":"Probe fork","machine":"mch_b7fe0651e5a79db3af42","disk":"dsk_0a5fad53da354d24e956","point":"pnt_dfc4c4c49e59044c6577","network":"net_811a1ab10cd9354e6ebf","deny":false}
+{"at":"2026-12-22T00:14:04.096Z","what":"T02","shared":"10030172202-1","distinctDisks":true,"sentinelIsolated":true}
+{"at":"2026-12-22T00:14:15.690Z","what":"Control unreachable","machine":"mch_c8d37c4c6294af167b94","exit":1,"error":"wget: download timed out\n"}
+{"at":"2026-12-22T00:14:15.691Z","what":"Network controls","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:14:15.693Z","what":"T03","same":true,"other":false,"reverse":false,"allowed":true,"denied":false}
+{"at":"2026-12-22T00:14:16.085Z","what":"Schema rejected","beforeStart":true}
+{"at":"2026-12-22T00:14:16.750Z","what":"Fixture","label":"empty","count":0,"input":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","digest":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","variants":3}
+{"at":"2026-12-22T00:14:16.818Z","what":"Fixture","label":"single","count":1,"input":"6edf941f10a1e0f132c013f8360a57e28f59f25297ddd1a0531a3a8ab1ce7934","digest":"dc9df1d06b1fa84dffd1991076e6988ae54de0cf20aa5403ea2a1d8136d8d3e1","variants":3}
+{"at":"2026-12-22T00:14:16.964Z","what":"Fixture","label":"overflow","count":50000,"input":"11c9b568f3123461ca399ce7fadd62f4a61b9dcff1a72622358d2c4b66404722","digest":"9f9adcdf16f165f1493d5dfd27f43e1eb60a2412b680c0d38dadb3c1435df269","variants":3}
+{"at":"2026-12-22T00:14:17.032Z","what":"Fixture","label":"sparse","count":3,"input":"e0b22c9c114648504f5de72e907ed25c7f5d8b8170be044cc052ee131435afc1","digest":"7dd2c9436145f4583284f2c3796b4159bb7c4077e15743bf8fde442922bc5dfb","variants":3}
+{"at":"2026-12-22T00:14:17.119Z","what":"Fixture","label":"tail","count":1001,"input":"8cbf27f4273b0bec75c0f0c93dc6f685b50303fddf2bf7bf0101a6690c4cba49","digest":"23816c580e480fe111ccd0fe4a9d31796831dd5035ac5d11b24aac7396a10c7e","variants":3}
+{"at":"2026-12-22T00:14:18.761Z","what":"Fixture","label":"million","count":1000000,"input":"b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:14:20.173Z","what":"Fixture","label":"reverse","count":1000000,"input":"6d9181cf7f670c7ac63166c9cc92cd4bf876d4153cb9947dc320f76466bffbfa","digest":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3","variants":3}
+{"at":"2026-12-22T00:14:20.307Z","what":"Fixture","label":"hidden","count":30337,"input":"23bd7063b17abf8bd8bcac97d5040fd8384bc62f6ac77c10bb7926d110ec63de","digest":"d36c3be6384dca8b922257c843406bf26874e22201be437109e6271c22517408","variants":3}
+{"at":"2026-12-22T00:14:20.920Z","what":"T12","valid":24,"invalid":10,"corruptBinaryRejected":true,"offsets":[-1,1]}
+{"at":"2026-12-22T00:14:22.690Z","what":"Guest hook confirmed","machine":"mch_725693806954d1832620","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:14:22.690Z","what":"Probe fork","machine":"mch_725693806954d1832620","disk":"dsk_6d28b6ec00230c5a74a2","point":"pnt_dfc4c4c49e59044c6577","network":"net_6b715efb4296ee27fafd","deny":true}
+{"at":"2026-12-22T00:14:22.905Z","what":"Runner timeout","attempt":1,"retry":2}
+{"at":"2026-12-22T00:14:24.398Z","what":"Guest hook confirmed","machine":"mch_f9e5b2b006efa53df870","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:14:24.398Z","what":"Probe fork","machine":"mch_f9e5b2b006efa53df870","disk":"dsk_e5506fd62aa76ab0d0f3","point":"pnt_dfc4c4c49e59044c6577","network":"net_f89bb55216784108e783","deny":true}
+{"at":"2026-12-22T00:14:25.671Z","what":"T07","attempts":["mch_725693806954d1832620","mch_f9e5b2b006efa53df870"],"overlap":0,"retries":1}
+{"at":"2026-12-22T00:14:26.989Z","what":"Guest hook confirmed","machine":"mch_43303e4797cf55f15d95","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:14:26.989Z","what":"Probe fork","machine":"mch_43303e4797cf55f15d95","disk":"dsk_da2315bebd337fa6134b","point":"pnt_dfc4c4c49e59044c6577","network":"net_0ca81e9d7c23130f2b7d","deny":true}
+{"at":"2026-12-22T00:14:26.995Z","what":"Recorder removed","machine":"mch_43303e4797cf55f15d95"}
+{"at":"2026-12-22T00:14:27.330Z","what":"Recorder confirmation refused","code":"no-such-service"}
+{"at":"2026-12-22T00:14:31.113Z","what":"Guest hook confirmed","machine":"mch_43303e4797cf55f15d95","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:14:32.909Z","what":"Guest hook confirmed","machine":"mch_1f5afb98d850ce20afec","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:14:32.909Z","what":"Probe fork","machine":"mch_1f5afb98d850ce20afec","disk":"dsk_ceedf2cdbaceb8b1a638","point":"pnt_dfc4c4c49e59044c6577","network":"net_a2559c4c2f159ae95326","deny":true}
+{"at":"2026-12-22T00:14:33.909Z","what":"T17","suppressed":true,"started":false,"recovered":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"}
+{"at":"2026-12-22T00:14:34.001Z","what":"Expired Point refused","point":"pnt_dfc4c4c49e59044c6577"}
+{"at":"2026-12-22T00:14:34.012Z","what":"Point unavailable","reason":"no-such-point"}
+{"at":"2026-12-22T00:14:34.012Z","what":"T14","removed":"pnt_dfc4c4c49e59044c6577","schemaMismatchRejected":true,"shiftRejected":2}
+{"at":"2026-12-22T00:14:34.046Z","what":"Inventory empty","session":"fl-9d70a0fc-9e4b-44fb-96c2-311c5e84c545","elapsedMs":58702.873489000005}
+=== recovery
+{"at":"2026-12-22T00:09:57.611Z","what":"Preflight refused","condition":"VIRTAX_MAX_CENTS_PER_HOUR","reason":"No authorized Virtax cluster"}
+{"at":"2026-12-22T00:09:58.286Z","what":"Preflight refused","condition":"VIRTAX_RUN_CAP_CENTS","reason":"Insufficient cost reserve"}
+{"at":"2026-12-22T00:09:58.320Z","what":"T15","unchanged":[0,0,0,0]}
+{"at":"2026-12-22T00:10:31.463Z","what":"T08","scope":"application session","id":"9ed9e766-1000-46be-bf98-ecf75fce48fa","read":404,"cancel":404,"projectInjection":422,"invalidEdits":[422,422]}
+{"at":"2026-12-22T00:10:32.762Z","what":"Double cancellation","id":"9ed9e766-1000-46be-bf98-ecf75fce48fa","afterRestart":[0,0,0,0]}
+{"at":"2026-12-22T00:10:59.032Z","what":"Abrupt exit","id":"a9d9e67c-4e54-434e-908f-2ae1485990a2","stranded":[1,1,1,2]}
+{"at":"2026-12-22T00:11:00.742Z","what":"T09","id":"a9d9e67c-4e54-434e-908f-2ae1485990a2","afterRestart":[0,0,0,0],"ledger":[{"id":"9ed9e766-1000-46be-bf98-ecf75fce48fa","cost":50,"settled":50},{"id":"a9d9e67c-4e54-434e-908f-2ae1485990a2","cost":50,"settled":50}]}
+=== quality
+✔ concurrent reservations cannot spend the same balance (47.487126ms)
+✔ input rejects injected fields, zero, out-of-bounds, overflow and fractional edits (1.757216ms)
+✔ exhaustive partition count for all 500,000 positions (68.346741ms)
+✔ native fork with isolated investigator 500000 (348.417307ms)
+✔ native fork with isolated investigator 731042 (467.915996ms)
+✔ native fork with isolated investigator 999999 (507.22839ms)
+✔ wrong data and off-by-one resume are rejected (313.147386ms)
+✔ cancelled work releases storage (6.851115ms)
+✔ benchmark reserves validation, generates dense child and verifies independent evidence (3624.889438ms)
+✔ cost ceiling and confidence are independent (0.713808ms)
+✔ archive: distinct VM, disk, network, Point and recorder lineage (11.830964ms)
+✔ archive: refuse an altered verdict, even with a fresh digest (5.335078ms)
+✔ T11 rejects foreign operators, out-of-range keys and shell strings before dispatch (0.642628ms)
+✔ T04 rejects a changed byte from the real output (316.385759ms)
+✔ T07 a second timeout terminates the job without a third attempt (217.426545ms)
+✖ T15 overrun holds the allocation and stops new jobs (33.000167ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6133.993209
+✖ failing tests:
+✖ T15 overrun holds the allocation and stops new jobs (33.000167ms)
+  error: duplicate key value violates unique constraint "pg_type_typname_nsp_index"
+=== quality2
+PASS concurrent initialization, 6 pools and 4 tables
+✔ concurrent reservations cannot spend the same balance (58.651243ms)
+✔ input rejects injected fields, zero, out-of-bounds, overflow and fractional edits (2.821803ms)
+✔ exhaustive partition count for all 500,000 positions (70.361038ms)
+✔ native fork with isolated investigator 500000 (365.279076ms)
+✔ native fork with isolated investigator 731042 (321.880178ms)
+✔ native fork with isolated investigator 999999 (350.82759ms)
+✔ wrong data and off-by-one resume are rejected (181.570721ms)
+✔ cancelled work releases storage (2.522444ms)
+✔ benchmark reserves validation, generates dense child and verifies independent evidence (2824.226534ms)
+✔ cost ceiling and confidence are independent (0.403378ms)
+✔ archive: distinct VM, disk, network, Point and recorder lineage (9.240599ms)
+✔ archive: refuse an altered verdict, even with a fresh digest (4.456661ms)
+✔ T11 rejects foreign operators, out-of-range keys and shell strings before dispatch (0.316258ms)
+✔ T04 rejects a changed byte from the real output (217.531547ms)
+✔ T07 a second timeout terminates the job without a third attempt (122.626446ms)
+✔ T15 overrun holds the allocation and stops new jobs (43.783659ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4622.968665
+Matched saved trace and four output digests using fresh local processes 731042 37
+OK   Node >=24
+OK   Native engine
+OK   UI export
+OK   PostgreSQL
+OK   Redis
+OK   Saved Virtax challenge
+OK   Saved Virtax benchmark
+=== pipeline
+fault_exit=1
+build_exit=1
+recovery_exit=0

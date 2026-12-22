@@ -1,0 +1,19 @@
+{
+  "complete": false,
+  "cost_micro": 2125,
+  "currency": "usd",
+  "disk_gib_hours": 0.3325769329071045,
+  "ram_gib_hours": 0.09438912709554037,
+  "rates": {
+    "disk_gib_hour_micro": 96,
+    "ram_gib_hour_micro": 14000,
+    "vcpu_hour_micro": 47000
+  },
+  "running_seconds": 143,
+  "status": "deleted",
+  "vcpu": 4,
+  "memory_bytes": 17179869184,
+  "vcpu_hours": 0.01638888888888889,
+  "period_start": 1797921900,
+  "period_end": 1797922800
+}

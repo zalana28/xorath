@@ -1,0 +1,35 @@
+{
+  "start": "2026-12-22T06:49:35.266673+00:00",
+  "region": "fra",
+  "users": 1,
+  "ttl_seconds": 120,
+  "tests": [
+    {
+      "fixture_sha256": "24c4912dc1a87831864bd5e86155831aba0abfa3e57b1d8ce80b547c471df14f",
+      "owner_before": "running",
+      "foreign_id": {
+        "exit": 1,
+        "reason": "no machine"
+      },
+      "foreign_name": {
+        "exit": 1,
+        "reason": "no machine"
+      },
+      "owner_after": "running"
+    },
+    {
+      "fixture_sha256": "26d9de52ce82785e20826d52fa109d7dbfe10ab6024c1d658c723ae14efa3f09",
+      "owner_before": "running",
+      "foreign_id": {
+        "exit": 1,
+        "reason": "no machine"
+      },
+      "foreign_name": {
+        "exit": 1,
+        "reason": "no machine"
+      },
+      "owner_after": "running"
+    }
+  ],
+  "finish": "2026-12-22T06:49:47.705769+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "start": "2026-12-22T00:35:05.360207+00:00",
+  "fixture_sha256": "622d9f01aa585c3f67d423a8b615de8aa85cc3c6d713c0bdec00fa0271cd8b67",
+  "region": "fra",
+  "owner_before": "running",
+  "as": "member",
+  "tests": [
+    {
+      "scope": "owner",
+      "list_ok": true,
+      "listed": true,
+      "time": "2026-12-22T00:35:16.021727+00:00",
+      "direct_read": "running",
+      "revoked": true
+    },
+    {
+      "scope": "other",
+      "list_ok": true,
+      "listed": false,
+      "time": "2026-12-22T00:35:27.296298+00:00",
+      "deny_by_id": {
+        "exit": 1,
+        "reason": "no machine"
+      },
+      "deny_by_name": {
+        "exit": 1,
+        "reason": "no machine"
+      },
+      "revoked": true
+    }
+  ],
+  "different_orgs": true,
+  "owner_after": "running",
+  "original_context": true,
+  "finish": "2026-12-22T00:35:37.805944+00:00"
+}

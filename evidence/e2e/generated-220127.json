@@ -1,0 +1,933 @@
+{
+  "record": {
+    "version": "forkline-e2e-1",
+    "id": "304dcfdc-91c2-422b-9220-b921da4dec3b",
+    "platform": "virtax",
+    "dataset": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+    "controller": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-48-generic",
+      "model": "AMD EPYC",
+      "logical": 6,
+      "node": "v24.22.3",
+      "runnerSource": "de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab",
+      "lock": "2a0cb8be946b705c62d3d90189a3e9f94e943ee7c93ef5e6687b9859635b1a1d"
+    },
+    "events": [
+      {
+        "at": "2026-12-22T00:43:34.895Z",
+        "what": "Inventory scope",
+        "session": "fl-304dcfdc-91c2-422b-9220-b921da4dec3b",
+        "image": "docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"
+      },
+      {
+        "at": "2026-12-22T00:43:35.074Z",
+        "what": "Cluster connected",
+        "build": "8d23ae4870007834"
+      },
+      {
+        "at": "2026-12-22T00:43:58.435Z",
+        "what": "Runner loaded",
+        "binary": "1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"
+      },
+      {
+        "at": "2026-12-22T00:44:01.713Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_e6e9e671ffb13940a821",
+        "hook": "init",
+        "stage": "boot",
+        "seq": 0
+      },
+      {
+        "at": "2026-12-22T00:44:02.902Z",
+        "what": "Cold start ready",
+        "machine": "mch_e6e9e671ffb13940a821",
+        "disk": "dsk_10f82eb7c1ca04a39a9e",
+        "network": "net_6a26fee5994c6262fb1a",
+        "readyMs": 27824.50392,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:03.832Z",
+        "what": "Input staged",
+        "medium": "validated-source",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "bytes": 16667840,
+        "stageMs": 9.624179000002187
+      },
+      {
+        "at": "2026-12-22T00:44:04.853Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_e6e9e671ffb13940a821",
+        "hook": "before-capture",
+        "stage": "P0",
+        "seq": 1
+      },
+      {
+        "at": "2026-12-22T00:44:04.853Z",
+        "what": "Point ready",
+        "stage": "P0",
+        "point": "pnt_5bcc75d3b893609a0d85",
+        "captureMs": 1020.5486920000003
+      },
+      {
+        "at": "2026-12-22T00:44:05.040Z",
+        "what": "E2E start",
+        "arm": "RAM",
+        "round": 1
+      },
+      {
+        "at": "2026-12-22T00:44:06.396Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_dba0f3334ab7042fc011",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:06.397Z",
+        "what": "Fork ready",
+        "machine": "mch_dba0f3334ab7042fc011",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_15cfdaecf8be44d0bb81",
+        "network": "net_d69b8bd7806296161513",
+        "readyMs": 1356.1667830000006,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:08.722Z",
+        "what": "Trial retired",
+        "machine": "mch_dba0f3334ab7042fc011",
+        "storage": "ram",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 198.02355800000078,
+        "collectMs": 41.06111499999679,
+        "retireMs": 254.62322800000402
+      },
+      {
+        "at": "2026-12-22T00:44:08.723Z",
+        "what": "E2E verified",
+        "round": 1,
+        "arm": "RAM",
+        "storage": "ram",
+        "ms": 49.2046,
+        "preflightMs": 1831.7819720000007,
+        "wallMs": 3682.5686390000046,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:08.723Z",
+        "what": "E2E start",
+        "arm": "M1",
+        "round": 1
+      },
+      {
+        "at": "2026-12-22T00:44:10.362Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_2d89078bc9f8a091185a",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:10.363Z",
+        "what": "Fork ready",
+        "machine": "mch_2d89078bc9f8a091185a",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_fde248086e49c899a94f",
+        "network": "net_90ae219381932b3358cd",
+        "readyMs": 1639.469247000001,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:12.279Z",
+        "what": "Trial retired",
+        "machine": "mch_2d89078bc9f8a091185a",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 241.06550000000425,
+        "collectMs": 42.34840799999802,
+        "retireMs": 192.97795900000347
+      },
+      {
+        "at": "2026-12-22T00:44:12.279Z",
+        "what": "E2E verified",
+        "round": 1,
+        "arm": "M1",
+        "storage": "disk",
+        "ms": 40.3769,
+        "preflightMs": 1439.2236889999986,
+        "wallMs": 3555.732772999996,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:12.279Z",
+        "what": "E2E start",
+        "arm": "A",
+        "round": 1
+      },
+      {
+        "at": "2026-12-22T00:44:13.779Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_671ed73067ffb766348b",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:13.779Z",
+        "what": "Fork ready",
+        "machine": "mch_671ed73067ffb766348b",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_810a8b3b0cd30efbee8c",
+        "network": "net_45d3d464806d63aa093f",
+        "readyMs": 1500.3317779999998,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:15.688Z",
+        "what": "Trial retired",
+        "machine": "mch_671ed73067ffb766348b",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 224.7698090000049,
+        "collectMs": 34.862685000000056,
+        "retireMs": 203.34990200000175
+      },
+      {
+        "at": "2026-12-22T00:44:15.689Z",
+        "what": "E2E verified",
+        "round": 1,
+        "arm": "A",
+        "storage": "disk",
+        "ms": 59.1841,
+        "preflightMs": 1445.833381999997,
+        "wallMs": 3409.405125999998,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:15.689Z",
+        "what": "E2E start",
+        "arm": "A",
+        "round": 2
+      },
+      {
+        "at": "2026-12-22T00:44:17.048Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_3d44b1bdf4a6e1433ea9",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:17.048Z",
+        "what": "Fork ready",
+        "machine": "mch_3d44b1bdf4a6e1433ea9",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_ad64156351d2f2c71604",
+        "network": "net_224bd47510aa9ded91bd",
+        "readyMs": 1359.6735960000005,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:18.608Z",
+        "what": "Trial retired",
+        "machine": "mch_3d44b1bdf4a6e1433ea9",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 231.62515300000086,
+        "collectMs": 35.22707300000184,
+        "retireMs": 192.42978700000094
+      },
+      {
+        "at": "2026-12-22T00:44:18.608Z",
+        "what": "E2E verified",
+        "round": 2,
+        "arm": "A",
+        "storage": "disk",
+        "ms": 52.0007,
+        "preflightMs": 1100.3576819999944,
+        "wallMs": 2919.6496740000002,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:18.608Z",
+        "what": "E2E start",
+        "arm": "M1",
+        "round": 2
+      },
+      {
+        "at": "2026-12-22T00:44:19.907Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_4f4e32fbaae2297ea099",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:19.907Z",
+        "what": "Fork ready",
+        "machine": "mch_4f4e32fbaae2297ea099",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_9edb6a5b296caab7f5e5",
+        "network": "net_b9a5339d782a09a02a8a",
+        "readyMs": 1299.133124,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:21.468Z",
+        "what": "Trial retired",
+        "machine": "mch_4f4e32fbaae2297ea099",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 199.2560650000014,
+        "collectMs": 17.67949999999837,
+        "retireMs": 154.69936600000074
+      },
+      {
+        "at": "2026-12-22T00:44:21.468Z",
+        "what": "E2E verified",
+        "round": 2,
+        "arm": "M1",
+        "storage": "disk",
+        "ms": 43.3099,
+        "preflightMs": 1188.831683999997,
+        "wallMs": 2859.8855110000004,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:21.468Z",
+        "what": "E2E start",
+        "arm": "RAM",
+        "round": 2
+      },
+      {
+        "at": "2026-12-22T00:44:22.985Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_76359e18af8dee2d28c7",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:22.985Z",
+        "what": "Fork ready",
+        "machine": "mch_76359e18af8dee2d28c7",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_b193b342109f83c16ce8",
+        "network": "net_1d4c4d70df43346e8c42",
+        "readyMs": 1517.1679579999982,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:25.287Z",
+        "what": "Trial retired",
+        "machine": "mch_76359e18af8dee2d28c7",
+        "storage": "ram",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 216.09938500000135,
+        "collectMs": 41.96405699999741,
+        "retireMs": 184.1692650000041
+      },
+      {
+        "at": "2026-12-22T00:44:25.287Z",
+        "what": "E2E verified",
+        "round": 2,
+        "arm": "RAM",
+        "storage": "ram",
+        "ms": 57.4105,
+        "preflightMs": 1858.7171200000012,
+        "wallMs": 3818.436204999998,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:25.287Z",
+        "what": "E2E start",
+        "arm": "RAM",
+        "round": 3
+      },
+      {
+        "at": "2026-12-22T00:44:26.740Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_9112a80c8ad55784aecd",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:26.740Z",
+        "what": "Fork ready",
+        "machine": "mch_9112a80c8ad55784aecd",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_880a12e35291bdd79f5f",
+        "network": "net_9d1a8383899ab376534d",
+        "readyMs": 1453.3395689999961,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:28.998Z",
+        "what": "Trial retired",
+        "machine": "mch_9112a80c8ad55784aecd",
+        "storage": "ram",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 213.57014199999685,
+        "collectMs": 24.61146999999619,
+        "retireMs": 201.63037100000656
+      },
+      {
+        "at": "2026-12-22T00:44:28.999Z",
+        "what": "E2E verified",
+        "round": 3,
+        "arm": "RAM",
+        "storage": "ram",
+        "ms": 41.5631,
+        "preflightMs": 1818.003985000003,
+        "wallMs": 3711.7551590000003,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:28.999Z",
+        "what": "E2E start",
+        "arm": "M1",
+        "round": 3
+      },
+      {
+        "at": "2026-12-22T00:44:30.548Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_3a2c18e8caf1491ab88b",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:30.549Z",
+        "what": "Fork ready",
+        "machine": "mch_3a2c18e8caf1491ab88b",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_befb9dd29f93a9e4d0cf",
+        "network": "net_c358dad065a0956c97d3",
+        "readyMs": 1549.9249019999988,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:32.463Z",
+        "what": "Trial retired",
+        "machine": "mch_3a2c18e8caf1491ab88b",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 279.79104799999914,
+        "collectMs": 24.77932999999757,
+        "retireMs": 195.13166099999944
+      },
+      {
+        "at": "2026-12-22T00:44:32.464Z",
+        "what": "E2E verified",
+        "round": 3,
+        "arm": "M1",
+        "storage": "disk",
+        "ms": 39.5855,
+        "preflightMs": 1414.7051560000036,
+        "wallMs": 3465.6499760000006,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:32.464Z",
+        "what": "E2E start",
+        "arm": "A",
+        "round": 3
+      },
+      {
+        "at": "2026-12-22T00:44:33.823Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_424f7017c89de467d824",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:33.823Z",
+        "what": "Fork ready",
+        "machine": "mch_424f7017c89de467d824",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_0e050556f9678b1e7a06",
+        "network": "net_a225f8f82b6892a80e72",
+        "readyMs": 1358.8437659999981,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:35.728Z",
+        "what": "Trial retired",
+        "machine": "mch_424f7017c89de467d824",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 231.97399099999893,
+        "collectMs": 29.125136999995448,
+        "retireMs": 192.54754800000228
+      },
+      {
+        "at": "2026-12-22T00:44:35.728Z",
+        "what": "E2E verified",
+        "round": 3,
+        "arm": "A",
+        "storage": "disk",
+        "ms": 60.5228,
+        "preflightMs": 1450.8774890000059,
+        "wallMs": 3263.716321,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:35.728Z",
+        "what": "E2E start",
+        "arm": "A",
+        "round": 4
+      },
+      {
+        "at": "2026-12-22T00:44:37.037Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_2c2033c2985fa7efe75f",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:37.037Z",
+        "what": "Fork ready",
+        "machine": "mch_2c2033c2985fa7efe75f",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_a0da3bb1404a9d1c8a14",
+        "network": "net_7d0f8d67e5b0400bd81e",
+        "readyMs": 1308.7508510000043,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:38.875Z",
+        "what": "Trial retired",
+        "machine": "mch_2c2033c2985fa7efe75f",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 197.67505600000004,
+        "collectMs": 26.711229000000458,
+        "retireMs": 176.42137099999673
+      },
+      {
+        "at": "2026-12-22T00:44:38.876Z",
+        "what": "E2E verified",
+        "round": 4,
+        "arm": "A",
+        "storage": "disk",
+        "ms": 64.8533,
+        "preflightMs": 1437.5286360000027,
+        "wallMs": 3147.400453000002,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:38.876Z",
+        "what": "E2E start",
+        "arm": "M1",
+        "round": 4
+      },
+      {
+        "at": "2026-12-22T00:44:40.064Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_ba6617af90d2f8c07d93",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:40.064Z",
+        "what": "Fork ready",
+        "machine": "mch_ba6617af90d2f8c07d93",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_ceadf60ba7dd94a123c9",
+        "network": "net_392269351aa4ac875be4",
+        "readyMs": 1188.156342000002,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:41.667Z",
+        "what": "Trial retired",
+        "machine": "mch_ba6617af90d2f8c07d93",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 242.04583399998955,
+        "collectMs": 22.1497159999999,
+        "retireMs": 198.43296900000132
+      },
+      {
+        "at": "2026-12-22T00:44:41.667Z",
+        "what": "E2E verified",
+        "round": 4,
+        "arm": "M1",
+        "storage": "disk",
+        "ms": 49.2506,
+        "preflightMs": 1139.8546640000059,
+        "wallMs": 2791.0886649999957,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:41.667Z",
+        "what": "E2E start",
+        "arm": "RAM",
+        "round": 4
+      },
+      {
+        "at": "2026-12-22T00:44:43.018Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_6b1d2a92231ea4f50dcc",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:43.019Z",
+        "what": "Fork ready",
+        "machine": "mch_6b1d2a92231ea4f50dcc",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_626950d9053a4f9835df",
+        "network": "net_7f80e5da1da097aa9ed9",
+        "readyMs": 1351.2847970000003,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:45.163Z",
+        "what": "Trial retired",
+        "machine": "mch_6b1d2a92231ea4f50dcc",
+        "storage": "ram",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 207.32279799999378,
+        "collectMs": 20.85223400000541,
+        "retireMs": 199.06475099999807
+      },
+      {
+        "at": "2026-12-22T00:44:45.163Z",
+        "what": "E2E verified",
+        "round": 4,
+        "arm": "RAM",
+        "storage": "ram",
+        "ms": 41.6474,
+        "preflightMs": 1716.846286,
+        "wallMs": 3495.746137000009,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:45.163Z",
+        "what": "E2E start",
+        "arm": "RAM",
+        "round": 5
+      },
+      {
+        "at": "2026-12-22T00:44:46.819Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_7fc68a7f0a8a0ea5bb1f",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:46.819Z",
+        "what": "Fork ready",
+        "machine": "mch_7fc68a7f0a8a0ea5bb1f",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_0d4af9b21c82980b4437",
+        "network": "net_26b8fbd5f89ce0880056",
+        "readyMs": 1656.0665750000044,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:48.920Z",
+        "what": "Trial retired",
+        "machine": "mch_7fc68a7f0a8a0ea5bb1f",
+        "storage": "ram",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 194.36254200000258,
+        "collectMs": 30.19281300000148,
+        "retireMs": 195.00276299999678
+      },
+      {
+        "at": "2026-12-22T00:44:48.920Z",
+        "what": "E2E verified",
+        "round": 5,
+        "arm": "RAM",
+        "storage": "ram",
+        "ms": 43.1162,
+        "preflightMs": 1680.8468120000034,
+        "wallMs": 3756.870616,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:48.920Z",
+        "what": "E2E start",
+        "arm": "M1",
+        "round": 5
+      },
+      {
+        "at": "2026-12-22T00:44:50.478Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_38823c04d597b09d2773",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:50.478Z",
+        "what": "Fork ready",
+        "machine": "mch_38823c04d597b09d2773",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_84641adf2c389ed162a0",
+        "network": "net_1934cff0ab4547e6d78b",
+        "readyMs": 1557.9509740000067,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:52.393Z",
+        "what": "Trial retired",
+        "machine": "mch_38823c04d597b09d2773",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 209.2493100000138,
+        "collectMs": 28.019456999987597,
+        "retireMs": 193.11308900000586
+      },
+      {
+        "at": "2026-12-22T00:44:52.393Z",
+        "what": "E2E verified",
+        "round": 5,
+        "arm": "M1",
+        "storage": "disk",
+        "ms": 44.0527,
+        "preflightMs": 1484.222168999986,
+        "wallMs": 3472.8592100000096,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:52.393Z",
+        "what": "E2E start",
+        "arm": "A",
+        "round": 5
+      },
+      {
+        "at": "2026-12-22T00:44:53.781Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_e6b823da24a5196e6226",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:44:53.781Z",
+        "what": "Fork ready",
+        "machine": "mch_e6b823da24a5196e6226",
+        "from": "pnt_5bcc75d3b893609a0d85",
+        "disk": "dsk_a710a35f280cbaf837ec",
+        "network": "net_c89d92bb35abc5aca357",
+        "readyMs": 1388.2172170000122,
+        "marker": "6421257728-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:44:55.377Z",
+        "what": "Trial retired",
+        "machine": "mch_e6b823da24a5196e6226",
+        "storage": "disk",
+        "sha256": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+        "dispatchMs": 207.1308010000066,
+        "collectMs": 33.8127999999997,
+        "retireMs": 211.5514339999936
+      },
+      {
+        "at": "2026-12-22T00:44:55.377Z",
+        "what": "E2E verified",
+        "round": 5,
+        "arm": "A",
+        "storage": "disk",
+        "ms": 52.7117,
+        "preflightMs": 1143.0812120000046,
+        "wallMs": 2984.1143759999977,
+        "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+      },
+      {
+        "at": "2026-12-22T00:44:55.392Z",
+        "what": "Inventory empty",
+        "session": "fl-304dcfdc-91c2-422b-9220-b921da4dec3b",
+        "elapsedMs": 80500.120314
+      },
+      {
+        "at": "2026-12-22T00:44:55.392Z",
+        "what": "Execution resources released"
+      }
+    ],
+    "result": {
+      "kind": "e2e",
+      "source": "guest-generator",
+      "seed": 220127,
+      "rows": [
+        {
+          "round": 1,
+          "arm": "RAM",
+          "storage": "ram",
+          "ms": 49.2046,
+          "preflightMs": 1831.7819720000007,
+          "wallMs": 3682.5686390000046,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 1,
+          "arm": "M1",
+          "storage": "disk",
+          "ms": 40.3769,
+          "preflightMs": 1439.2236889999986,
+          "wallMs": 3555.732772999996,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 1,
+          "arm": "A",
+          "storage": "disk",
+          "ms": 59.1841,
+          "preflightMs": 1445.833381999997,
+          "wallMs": 3409.405125999998,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 2,
+          "arm": "A",
+          "storage": "disk",
+          "ms": 52.0007,
+          "preflightMs": 1100.3576819999944,
+          "wallMs": 2919.6496740000002,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 2,
+          "arm": "M1",
+          "storage": "disk",
+          "ms": 43.3099,
+          "preflightMs": 1188.831683999997,
+          "wallMs": 2859.8855110000004,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 2,
+          "arm": "RAM",
+          "storage": "ram",
+          "ms": 57.4105,
+          "preflightMs": 1858.7171200000012,
+          "wallMs": 3818.436204999998,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 3,
+          "arm": "RAM",
+          "storage": "ram",
+          "ms": 41.5631,
+          "preflightMs": 1818.003985000003,
+          "wallMs": 3711.7551590000003,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 3,
+          "arm": "M1",
+          "storage": "disk",
+          "ms": 39.5855,
+          "preflightMs": 1414.7051560000036,
+          "wallMs": 3465.6499760000006,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 3,
+          "arm": "A",
+          "storage": "disk",
+          "ms": 60.5228,
+          "preflightMs": 1450.8774890000059,
+          "wallMs": 3263.716321,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 4,
+          "arm": "A",
+          "storage": "disk",
+          "ms": 64.8533,
+          "preflightMs": 1437.5286360000027,
+          "wallMs": 3147.400453000002,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 4,
+          "arm": "M1",
+          "storage": "disk",
+          "ms": 49.2506,
+          "preflightMs": 1139.8546640000059,
+          "wallMs": 2791.0886649999957,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 4,
+          "arm": "RAM",
+          "storage": "ram",
+          "ms": 41.6474,
+          "preflightMs": 1716.846286,
+          "wallMs": 3495.746137000009,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 5,
+          "arm": "RAM",
+          "storage": "ram",
+          "ms": 43.1162,
+          "preflightMs": 1680.8468120000034,
+          "wallMs": 3756.870616,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 5,
+          "arm": "M1",
+          "storage": "disk",
+          "ms": 44.0527,
+          "preflightMs": 1484.222168999986,
+          "wallMs": 3472.8592100000096,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "round": 5,
+          "arm": "A",
+          "storage": "disk",
+          "ms": 52.7117,
+          "preflightMs": 1143.0812120000046,
+          "wallMs": 2984.1143759999977,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        }
+      ],
+      "setupMs": 30299.571282,
+      "totalMs": 80653.514022,
+      "cleanupMs": -96.88333799999964,
+      "vsM1": {
+        "gain": -8.178028213242472,
+        "wins": 0,
+        "confirmed": false
+      },
+      "vsA": {
+        "gain": -13.727873195263541,
+        "wins": 0,
+        "confirmed": false
+      }
+    }
+  },
+  "sha256": "9e60465f4b44b6dd8fa6d4988d4562899a0e0f1e76d2ee112cae9b157bf1df9f"
+}

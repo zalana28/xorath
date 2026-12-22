@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-labelledby="title desc">
+<title id="title">XØRATH 3.1 · Championship Edition</title>
+<desc id="desc">Forkline splits a running Virtax process into four branches from a single Point at row 500,000.</desc>
+<defs>
+<linearGradient id="bg"><stop stop-color="#0a111d"/><stop offset="1" stop-color="#101f2e"/></linearGradient>
+<pattern id="mesh" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#365068"/></pattern>
+</defs>
+<rect width="1280" height="330" rx="20" fill="url(#bg)"/>
+<rect x="548" y="18" width="705" height="297" fill="url(#mesh)" opacity=".66"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<path d="M60 61H92M60 61C79 61 73 49 92 49M60 61C79 61 73 73 92 73" fill="none" stroke="#70f1cc" stroke-width="4" stroke-linecap="round"/>
+<text x="108" y="69" fill="#e5eefb" font-size="25" font-weight="bold">Forkline</text>
+<text x="55" y="187" font-weight="bold" font-size="99" letter-spacing="-5" fill="#f3f8ff">XØRATH</text>
+<text x="475" y="124" font-weight="bold" font-size="34" fill="#73f1cc">3.1</text>
+<text x="60" y="243" font-size="29" fill="#c0d1e4">Championship Edition</text>
+<text x="60" y="286" font-size="18" letter-spacing="3" fill="#73f1cc">VIRTAX HACKATHON</text>
+
+<path d="M580 165 C630 129 673 201 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 132 673 198 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 135 673 195 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 138 673 192 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 141 673 189 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 144 673 186 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 147 673 183 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 150 673 180 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 153 673 177 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 156 673 174 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 159 673 171 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 162 673 168 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 165 673 165 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 168 673 162 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 171 673 159 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 174 673 156 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 177 673 153 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 180 673 150 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 183 673 147 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 186 673 144 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 189 673 141 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 192 673 138 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 195 673 135 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 198 673 132 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<path d="M580 165 C630 201 673 129 728 165" fill="none" stroke="#a4bddb" opacity=".53"/>
+<g stroke="#73f1cc" fill="none" stroke-width="1.25" opacity=".84">
+<path d="M736 165 C852 137 862 107 1048 51"/>
+<path d="M736 165 C852 139 862 103 1048 51"/>
+<path d="M736 165 C852 141 862 99 1048 51"/>
+<path d="M736 165 C852 143 862 95 1048 51"/>
+<path d="M736 165 C852 145 862 91 1048 51"/>
+<path d="M736 165 C852 147 862 87 1048 51"/>
+<path d="M736 165 C852 149 862 83 1048 51"/>
+<path d="M736 165 C852 151 862 79 1048 51"/>
+<path d="M736 165 C852 153 862 75 1048 51"/>
+<path d="M736 165 C852 155 862 71 1048 51"/>
+<path d="M736 165 C852 157 862 67 1048 51"/>
+<path d="M736 165 C852 159 862 63 1048 51"/>
+<path d="M736 165 C852 161 862 59 1048 51"/>
+<path d="M736 165 C852 163 862 55 1048 51"/>
+<path d="M736 165 C852 165 862 51 1048 51"/>
+<path d="M736 165 C852 167 862 47 1048 51"/>
+<path d="M736 165 C852 169 862 43 1048 51"/>
+<path d="M736 165 C852 171 862 39 1048 51"/>
+<path d="M736 165 C852 173 862 35 1048 51"/>
+<path d="M736 165 C852 175 862 31 1048 51"/>
+<path d="M736 165 C852 177 862 27 1048 51"/>
+<path d="M736 165 C852 179 862 23 1048 51"/>
+<path d="M736 165 C852 181 862 19 1048 51"/>
+<path d="M736 165 C852 183 862 15 1048 51"/>
+<path d="M736 165 C852 185 862 11 1048 51"/>
+<path d="M736 165 C852 187 862 7 1048 51"/>
+<path d="M736 165 C852 189 862 3 1048 51"/>
+<path d="M736 165 C852 191 862 -1 1048 51"/>
+<path d="M736 165 C852 193 862 -5 1048 51"/>
+</g><rect x="1031" y="31" width="40" height="40" rx="10" fill="#122435" stroke="#73f1cc"/><text x="1051" y="59" text-anchor="middle" fill="#73f1cc" font-weight="bold" font-size="22">H</text><text x="1089" y="59" font-size="21" fill="#e2ebfc">Hash table</text>
+<g stroke="#b9a9ff" fill="none" stroke-width="1.25" opacity=".84">
+<path d="M736 165 C852 137 862 183 1048 127"/>
+<path d="M736 165 C852 139 862 179 1048 127"/>
+<path d="M736 165 C852 141 862 175 1048 127"/>
+<path d="M736 165 C852 143 862 171 1048 127"/>
+<path d="M736 165 C852 145 862 167 1048 127"/>
+<path d="M736 165 C852 147 862 163 1048 127"/>
+<path d="M736 165 C852 149 862 159 1048 127"/>
+<path d="M736 165 C852 151 862 155 1048 127"/>
+<path d="M736 165 C852 153 862 151 1048 127"/>
+<path d="M736 165 C852 155 862 147 1048 127"/>
+<path d="M736 165 C852 157 862 143 1048 127"/>
+<path d="M736 165 C852 159 862 139 1048 127"/>
+<path d="M736 165 C852 161 862 135 1048 127"/>
+<path d="M736 165 C852 163 862 131 1048 127"/>
+<path d="M736 165 C852 165 862 127 1048 127"/>
+<path d="M736 165 C852 167 862 123 1048 127"/>
+<path d="M736 165 C852 169 862 119 1048 127"/>
+<path d="M736 165 C852 171 862 115 1048 127"/>
+<path d="M736 165 C852 173 862 111 1048 127"/>
+<path d="M736 165 C852 175 862 107 1048 127"/>
+<path d="M736 165 C852 177 862 103 1048 127"/>
+<path d="M736 165 C852 179 862 99 1048 127"/>
+<path d="M736 165 C852 181 862 95 1048 127"/>
+<path d="M736 165 C852 183 862 91 1048 127"/>
+<path d="M736 165 C852 185 862 87 1048 127"/>
+<path d="M736 165 C852 187 862 83 1048 127"/>
+<path d="M736 165 C852 189 862 79 1048 127"/>
+<path d="M736 165 C852 191 862 75 1048 127"/>
+<path d="M736 165 C852 193 862 71 1048 127"/>
+</g><rect x="1031" y="107" width="40" height="40" rx="10" fill="#122435" stroke="#b9a9ff"/><text x="1051" y="135" text-anchor="middle" fill="#b9a9ff" font-weight="bold" font-size="22">D</text><text x="1089" y="135" font-size="21" fill="#e2ebfc">Dense array</text>
+<g stroke="#ffbe72" fill="none" stroke-width="1.25" opacity=".84">
+<path d="M736 165 C852 137 862 259 1048 203"/>
+<path d="M736 165 C852 139 862 255 1048 203"/>
+<path d="M736 165 C852 141 862 251 1048 203"/>
+<path d="M736 165 C852 143 862 247 1048 203"/>
+<path d="M736 165 C852 145 862 243 1048 203"/>
+<path d="M736 165 C852 147 862 239 1048 203"/>
+<path d="M736 165 C852 149 862 235 1048 203"/>
+<path d="M736 165 C852 151 862 231 1048 203"/>
+<path d="M736 165 C852 153 862 227 1048 203"/>
+<path d="M736 165 C852 155 862 223 1048 203"/>
+<path d="M736 165 C852 157 862 219 1048 203"/>
+<path d="M736 165 C852 159 862 215 1048 203"/>
+<path d="M736 165 C852 161 862 211 1048 203"/>
+<path d="M736 165 C852 163 862 207 1048 203"/>
+<path d="M736 165 C852 165 862 203 1048 203"/>
+<path d="M736 165 C852 167 862 199 1048 203"/>
+<path d="M736 165 C852 169 862 195 1048 203"/>
+<path d="M736 165 C852 171 862 191 1048 203"/>
+<path d="M736 165 C852 173 862 187 1048 203"/>
+<path d="M736 165 C852 175 862 183 1048 203"/>
+<path d="M736 165 C852 177 862 179 1048 203"/>
+<path d="M736 165 C852 179 862 175 1048 203"/>
+<path d="M736 165 C852 181 862 171 1048 203"/>
+<path d="M736 165 C852 183 862 167 1048 203"/>
+<path d="M736 165 C852 185 862 163 1048 203"/>
+<path d="M736 165 C852 187 862 159 1048 203"/>
+<path d="M736 165 C852 189 862 155 1048 203"/>
+<path d="M736 165 C852 191 862 151 1048 203"/>
+<path d="M736 165 C852 193 862 147 1048 203"/>
+</g><rect x="1031" y="183" width="40" height="40" rx="10" fill="#122435" stroke="#ffbe72"/><text x="1051" y="211" text-anchor="middle" fill="#ffbe72" font-weight="bold" font-size="22">J</text><text x="1089" y="211" font-size="21" fill="#e2ebfc">Private edit</text>
+<g stroke="#89ccff" fill="none" stroke-width="1.25" opacity=".84">
+<path d="M736 165 C852 137 862 335 1048 279"/>
+<path d="M736 165 C852 139 862 331 1048 279"/>
+<path d="M736 165 C852 141 862 327 1048 279"/>
+<path d="M736 165 C852 143 862 323 1048 279"/>
+<path d="M736 165 C852 145 862 319 1048 279"/>
+<path d="M736 165 C852 147 862 315 1048 279"/>
+<path d="M736 165 C852 149 862 311 1048 279"/>
+<path d="M736 165 C852 151 862 307 1048 279"/>
+<path d="M736 165 C852 153 862 303 1048 279"/>
+<path d="M736 165 C852 155 862 299 1048 279"/>
+<path d="M736 165 C852 157 862 295 1048 279"/>
+<path d="M736 165 C852 159 862 291 1048 279"/>
+<path d="M736 165 C852 161 862 287 1048 279"/>
+<path d="M736 165 C852 163 862 283 1048 279"/>
+<path d="M736 165 C852 165 862 279 1048 279"/>
+<path d="M736 165 C852 167 862 275 1048 279"/>
+<path d="M736 165 C852 169 862 271 1048 279"/>
+<path d="M736 165 C852 171 862 267 1048 279"/>
+<path d="M736 165 C852 173 862 263 1048 279"/>
+<path d="M736 165 C852 175 862 259 1048 279"/>
+<path d="M736 165 C852 177 862 255 1048 279"/>
+<path d="M736 165 C852 179 862 251 1048 279"/>
+<path d="M736 165 C852 181 862 247 1048 279"/>
+<path d="M736 165 C852 183 862 243 1048 279"/>
+<path d="M736 165 C852 185 862 239 1048 279"/>
+<path d="M736 165 C852 187 862 235 1048 279"/>
+<path d="M736 165 C852 189 862 231 1048 279"/>
+<path d="M736 165 C852 191 862 227 1048 279"/>
+<path d="M736 165 C852 193 862 223 1048 279"/>
+</g><rect x="1031" y="259" width="40" height="40" rx="10" fill="#122435" stroke="#89ccff"/><text x="1051" y="287" text-anchor="middle" fill="#89ccff" font-weight="bold" font-size="22">R</text><text x="1089" y="287" font-size="21" fill="#e2ebfc">Clean replay</text>
+<circle cx="736" cy="165" r="35" fill="#142538" stroke="#7792b0" stroke-width="2"/><text x="736" y="172" text-anchor="middle" fill="#ebf4ff" font-size="21" font-weight="bold">P50</text>
+<text x="730" y="228" text-anchor="middle" font-size="17" fill="#b9cbdf">Row 500,000</text></g></svg>

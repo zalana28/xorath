@@ -1,0 +1,95 @@
+✓ Running next.config.mjs took 15ms
+✓ Compiled successfully in 2.7s
+✓ Generating static pages using 5 workers (4/4) in 340ms
+> tsc --noEmit
+PASS concurrent initialization, 6 pools and 4 tables
+✔ concurrent reservations cannot spend the same balance (73.817ms)
+✔ input rejects injected fields, zero, out-of-bounds, overflow and fractional edits (2.211306ms)
+✔ exhaustive partition count for all 500,000 positions (101.894972ms)
+✔ native fork with isolated investigator 500000 (476.08906ms)
+✔ native fork with isolated investigator 731042 (480.9573ms)
+✔ native fork with isolated investigator 999999 (519.602681ms)
+✔ wrong data and off-by-one resume are rejected (286.787015ms)
+✔ cancelled work releases storage (10.999908ms)
+✔ benchmark reserves validation, generates dense child and verifies independent evidence (3590.626926ms)
+✔ cost ceiling and confidence are independent (0.502809ms)
+✔ archive: distinct VM, disk, network, Point and recorder lineage (9.208891ms)
+✔ archive: refuse an altered verdict, even with a fresh digest (3.705092ms)
+✔ T11 rejects foreign operators, out-of-range keys and shell strings before dispatch (0.442739ms)
+✔ T04 rejects a changed byte from the real output (208.779583ms)
+✔ T07 a second timeout terminates the job without a third attempt (187.804278ms)
+✔ T15 overrun holds the allocation and stops new jobs (72.105933ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6296.282352
+OK   Node >=24
+OK   Native engine
+OK   UI export
+OK   PostgreSQL
+OK   Redis
+OK   Saved Virtax challenge
+OK   Saved Virtax benchmark
+Verified: 48ee67d4-85aa-4ded-a67f-1f47679bfeb3 challenge virtax 764ec182bc775742efd9b11577d21c654fe12eb9a33c068348deddb6ddf835c3
+Verified: 146b76b5-eeec-4eca-a740-d53d7f9e6a2a challenge virtax 4040faa2daae865f13e90e79d6bbc45bcdb6fd5d69f492deee7d62c9244de729
+Verified: 6a640a27-7d60-4743-b6b5-68015468e7c1 benchmark virtax d5d9d5845b8948d8143413be692bb70606efa48f11de181103dfe7cedf3282b2
+Verified: a2b16387-2189-4f61-b612-d0de08634635 benchmark virtax 0fb6cd09a94672926cb7c597d9699d725d2f09353df4a3dc697c2bbc5382498b
+Verified: aed21696-ed3c-4a0e-889c-730371801b65 benchmark virtax 470c4ea0ca0baa316f24c4d1e31123f85d2375b4bfef7736b38e8df3f80a1333
+Verified: 3ce0aa2b-c5b4-41df-8b70-d90eb3f21549 benchmark virtax b935e5df21738bc05475ae5d42f09b52400c7bac63274f6afe8c2caa4e111488
+Verified: 71e232bf-842b-463b-a97f-fa3da298b0a4 benchmark virtax 267123978fe20863e70cf53cb99794fb667483a80f1a2193cf4914e6cdd9e5a6
+Verified: 5ecdfb4e-eeb4-4343-ab38-60b33277fc10 challenge virtax 5a58bdae87980a587400ede38b96b7b908e1a80c10436f001014c7c98403e80b
+Verified: 9a3b3365-bc86-44aa-8129-532326bb527f challenge virtax 3344c2ff2442c461633fc0cd9f583a1d747479faae34878e016e5f229d74b32a
+Matched saved trace and four output digests using fresh local processes 500000 -1
+Matched saved trace and four output digests using fresh local processes 999999 1
+Matched saved trace and four output digests using fresh local processes 731042 37
+Matched saved trace and four output digests using fresh local processes 593630 -37
+edit 500000 | -1 cents | 19 probes | 4 hashes matched
+edit 999999 | +1 cents | 18 probes | 4 hashes matched
+runs-220127.csv | 46 trials | parent D | candidate M3 | 3/5 wins | median 3.325% | confirmed False
+runs-731042.csv | 46 trials | parent C | candidate M3 | 1/5 wins | median -17.820% | confirmed False
+runs-pilot.csv | 42 trials | parent A | candidate M3 | 4/5 wins | median 7.015% | confirmed True
+Full trial | 4/5 wins | median 3.517%
+runs-verified-repeat.csv | 42 trials | parent A | candidate M1 | 5/5 wins | median 28.863% | confirmed True
+Full trial | 1/5 wins | median -4.742%
+runs-verified.csv | 42 trials | parent A | candidate M1 | 5/5 wins | median 23.637% | confirmed True
+edit 731042 | +37 cents | 19 probes | 4 hashes matched
+edit 593630 | -37 cents | 19 probes | 4 hashes matched
+runs.csv | 34 trials | parent A | candidate M1 | 4/5 wins | median 4.802% | confirmed False
+edit 731042 | +37 cents | 19 probes | 4 hashes matched
+edit 500000 | +1 cents | 19 probes | 4 hashes matched
+edit 999999 | -1 cents | 18 probes | 4 hashes matched
+edit 731042 | +37 cents | 19 probes | 4 hashes matched
+Metered 0.118126 USD | API 0.118128 | complete False
+Internal reservations reconciled · 5 jobs · no outstanding holds
+PASS release evidence checks. See docs/RESULTS.md for interpretation and limits.
+PASS changed trial rejected by independent CSV comparison
+PASS changed answer rejected by TypeScript verifier
+
+> forkline@3.0.0 browser
+> node scripts/browser.mjs && node scripts/browser-api.mjs
+
+Verified: 1fc36952-a25c-4b85-89de-4b3cf2d235fe challenge local b41edf8ff3d2e227d9d753abb636b6ecc8c046a06a2be4ff7a6a9acf1913ae52
+Verified saved challenge selections [
+  'challenge',
+  'challenge-random',
+  'challenge-custom',
+  'challenge-minimum',
+  'challenge-maximum',
+  'challenge-first',
+  'challenge-last',
+  'challenge-repeat'
+]
+Verified saved benchmark selections [
+  'benchmark-verified',
+  'benchmark-verified-repeat',
+  'benchmark-220127',
+  'benchmark-731042',
+  'benchmark-pilot',
+  'benchmark'
+]
+PASS desktop, phone, validation, challenge, 19 probes, export, cancellation, benchmark, history, archive
+PASS access control, idempotency and double cancellation

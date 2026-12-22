@@ -1,0 +1,581 @@
+{
+  "record": {
+    "version": "forkline-3",
+    "id": "146b76b5-eeec-4eca-a740-d53d7f9e6a2a",
+    "platform": "virtax",
+    "dataset": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+    "controller": {
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "7.0.0-48-generic",
+      "model": "AMD EPYC",
+      "logical": 6,
+      "node": "v24.22.3",
+      "runnerSource": "de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab",
+      "lock": "2a0cb8be946b705c62d3d90189a3e9f94e943ee7c93ef5e6687b9859635b1a1d"
+    },
+    "events": [
+      {
+        "at": "2026-12-22T00:21:06.492Z",
+        "what": "Inventory scope",
+        "session": "fl-0025e0cf-3334-4e6a-8fa2-2c4c0f769e48",
+        "image": "docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"
+      },
+      {
+        "at": "2026-12-22T00:21:06.665Z",
+        "what": "Cluster connected",
+        "build": "8d23ae4870007834"
+      },
+      {
+        "at": "2026-12-22T00:21:29.165Z",
+        "what": "Runner loaded",
+        "binary": "1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"
+      },
+      {
+        "at": "2026-12-22T00:21:32.105Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_17a80505e5b64e860d47",
+        "hook": "init",
+        "stage": "boot",
+        "seq": 0
+      },
+      {
+        "at": "2026-12-22T00:21:33.251Z",
+        "what": "Cold start ready",
+        "machine": "mch_17a80505e5b64e860d47",
+        "disk": "dsk_276aedcc0e1cd60b1383",
+        "network": "net_924644471fb656ec708e",
+        "readyMs": 26582.477514000002,
+        "marker": "6943849730-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:21:34.834Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_17a80505e5b64e860d47",
+        "hook": "before-capture",
+        "stage": "P0",
+        "seq": 1
+      },
+      {
+        "at": "2026-12-22T00:21:34.835Z",
+        "what": "Point ready",
+        "stage": "P0",
+        "point": "pnt_9c851eb8a6569e42c3ef",
+        "captureMs": 1048.218714999999
+      },
+      {
+        "at": "2026-12-22T00:21:35.032Z",
+        "what": "Preparing checkpoint",
+        "atRow": 500000
+      },
+      {
+        "at": "2026-12-22T00:21:36.755Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_d1c104567721e5ac36ac",
+        "hook": "after-start-from-point",
+        "stage": "P0",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-22T00:21:36.755Z",
+        "what": "Fork ready",
+        "machine": "mch_d1c104567721e5ac36ac",
+        "from": "pnt_9c851eb8a6569e42c3ef",
+        "disk": "dsk_cfe36c0b9b18303f72d4",
+        "network": "net_d91f9fe5c238376fbe9d",
+        "readyMs": 1722.5173410000025,
+        "marker": "6943849730-1",
+        "schema": "txn-v1/agg-v1"
+      },
+      {
+        "at": "2026-12-22T00:21:37.884Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_d1c104567721e5ac36ac",
+        "hook": "before-capture",
+        "stage": "P50",
+        "seq": 3
+      },
+      {
+        "at": "2026-12-22T00:21:37.884Z",
+        "what": "Point ready",
+        "stage": "P50",
+        "point": "pnt_a86e1f6ca4e537146796",
+        "captureMs": 595.0002879999993
+      },
+      {
+        "at": "2026-12-22T00:21:39.316Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_3978bd15d1b818c22a23",
+        "hook": "after-start-from-point",
+        "stage": "P50",
+        "seq": 4
+      },
+      {
+        "at": "2026-12-22T00:21:39.335Z",
+        "what": "Fork ready",
+        "machine": "mch_3978bd15d1b818c22a23",
+        "from": "pnt_a86e1f6ca4e537146796",
+        "disk": "dsk_cb3b7bf508832874d451",
+        "network": "net_cfb7345fe769eed51039",
+        "readyMs": 1278.477514000002,
+        "marker": "6943849730-1",
+        "schema": "txn-v1/agg-v1",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55"
+      },
+      {
+        "at": "2026-12-22T00:21:41.528Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_c58e36c799b0e2b91b81",
+        "hook": "after-start-from-point",
+        "stage": "P50",
+        "seq": 4
+      },
+      {
+        "at": "2026-12-22T00:21:41.546Z",
+        "what": "Fork ready",
+        "machine": "mch_c58e36c799b0e2b91b81",
+        "from": "pnt_a86e1f6ca4e537146796",
+        "disk": "dsk_3b1d4b4f385a42d40d4f",
+        "network": "net_b014c73f8e50a26d7a1d",
+        "readyMs": 1485.2073440000022,
+        "marker": "6943849730-1",
+        "schema": "txn-v1/agg-v1",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55"
+      },
+      {
+        "at": "2026-12-22T00:21:44.953Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_cdd720c5d274c12719d1",
+        "hook": "after-start-from-point",
+        "stage": "P50",
+        "seq": 4
+      },
+      {
+        "at": "2026-12-22T00:21:44.982Z",
+        "what": "Fork ready",
+        "machine": "mch_cdd720c5d274c12719d1",
+        "from": "pnt_a86e1f6ca4e537146796",
+        "disk": "dsk_f1d4367c6f718a4d224e",
+        "network": "net_785d1d21efe01dad46b3",
+        "readyMs": 1391.9887050000034,
+        "marker": "6943849730-1",
+        "schema": "txn-v1/agg-v1",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55"
+      },
+      {
+        "at": "2026-12-22T00:21:48.098Z",
+        "what": "Guest hook confirmed",
+        "machine": "mch_ad91ba823c79b8f25616",
+        "hook": "after-start-from-point",
+        "stage": "P50",
+        "seq": 4
+      },
+      {
+        "at": "2026-12-22T00:21:48.114Z",
+        "what": "Fork ready",
+        "machine": "mch_ad91ba823c79b8f25616",
+        "from": "pnt_a86e1f6ca4e537146796",
+        "disk": "dsk_8bc9c2ee87856ee097d2",
+        "network": "net_5628c8030cf0d4383b17",
+        "readyMs": 1527.929787000001,
+        "marker": "6943849730-1",
+        "schema": "txn-v1/agg-v1",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55"
+      },
+      {
+        "at": "2026-12-22T00:21:49.017Z",
+        "what": "Branch outputs collected",
+        "branches": [
+          {
+            "id": "H",
+            "ms": 461.165
+          },
+          {
+            "id": "D",
+            "ms": 731.55
+          },
+          {
+            "id": "J",
+            "ms": 670.933
+          },
+          {
+            "id": "R",
+            "ms": 489.696
+          }
+        ],
+        "delta": 1
+      },
+      {
+        "at": "2026-12-22T00:21:49.060Z",
+        "what": "Probe",
+        "step": {
+          "m": 749999,
+          "different": false,
+          "lo": 750000,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.061Z",
+        "what": "Probe",
+        "step": {
+          "m": 874999,
+          "different": false,
+          "lo": 875000,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.061Z",
+        "what": "Probe",
+        "step": {
+          "m": 937499,
+          "different": false,
+          "lo": 937500,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.061Z",
+        "what": "Probe",
+        "step": {
+          "m": 968749,
+          "different": false,
+          "lo": 968750,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.062Z",
+        "what": "Probe",
+        "step": {
+          "m": 984374,
+          "different": false,
+          "lo": 984375,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.062Z",
+        "what": "Probe",
+        "step": {
+          "m": 992187,
+          "different": false,
+          "lo": 992188,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.062Z",
+        "what": "Probe",
+        "step": {
+          "m": 996093,
+          "different": false,
+          "lo": 996094,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.062Z",
+        "what": "Probe",
+        "step": {
+          "m": 998046,
+          "different": false,
+          "lo": 998047,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.063Z",
+        "what": "Probe",
+        "step": {
+          "m": 999023,
+          "different": false,
+          "lo": 999024,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.063Z",
+        "what": "Probe",
+        "step": {
+          "m": 999511,
+          "different": false,
+          "lo": 999512,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.063Z",
+        "what": "Probe",
+        "step": {
+          "m": 999755,
+          "different": false,
+          "lo": 999756,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.063Z",
+        "what": "Probe",
+        "step": {
+          "m": 999877,
+          "different": false,
+          "lo": 999878,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.064Z",
+        "what": "Probe",
+        "step": {
+          "m": 999938,
+          "different": false,
+          "lo": 999939,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.064Z",
+        "what": "Probe",
+        "step": {
+          "m": 999969,
+          "different": false,
+          "lo": 999970,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.064Z",
+        "what": "Probe",
+        "step": {
+          "m": 999984,
+          "different": false,
+          "lo": 999985,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.064Z",
+        "what": "Probe",
+        "step": {
+          "m": 999992,
+          "different": false,
+          "lo": 999993,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.064Z",
+        "what": "Probe",
+        "step": {
+          "m": 999996,
+          "different": false,
+          "lo": 999997,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.064Z",
+        "what": "Probe",
+        "step": {
+          "m": 999998,
+          "different": false,
+          "lo": 999999,
+          "hi": 999999
+        }
+      },
+      {
+        "at": "2026-12-22T00:21:49.065Z",
+        "what": "Answer locked",
+        "count": 18
+      },
+      {
+        "at": "2026-12-22T00:21:49.065Z",
+        "what": "Choice revealed and checked"
+      },
+      {
+        "at": "2026-12-22T00:21:49.113Z",
+        "what": "Inventory empty",
+        "session": "fl-0025e0cf-3334-4e6a-8fa2-2c4c0f769e48",
+        "elapsedMs": 42624.685192
+      },
+      {
+        "at": "2026-12-22T00:21:49.114Z",
+        "what": "Execution resources released"
+      }
+    ],
+    "result": {
+      "kind": "challenge",
+      "platform": "virtax",
+      "answers": {
+        "steps": [
+          {
+            "m": 749999,
+            "different": false,
+            "lo": 750000,
+            "hi": 999999
+          },
+          {
+            "m": 874999,
+            "different": false,
+            "lo": 875000,
+            "hi": 999999
+          },
+          {
+            "m": 937499,
+            "different": false,
+            "lo": 937500,
+            "hi": 999999
+          },
+          {
+            "m": 968749,
+            "different": false,
+            "lo": 968750,
+            "hi": 999999
+          },
+          {
+            "m": 984374,
+            "different": false,
+            "lo": 984375,
+            "hi": 999999
+          },
+          {
+            "m": 992187,
+            "different": false,
+            "lo": 992188,
+            "hi": 999999
+          },
+          {
+            "m": 996093,
+            "different": false,
+            "lo": 996094,
+            "hi": 999999
+          },
+          {
+            "m": 998046,
+            "different": false,
+            "lo": 998047,
+            "hi": 999999
+          },
+          {
+            "m": 999023,
+            "different": false,
+            "lo": 999024,
+            "hi": 999999
+          },
+          {
+            "m": 999511,
+            "different": false,
+            "lo": 999512,
+            "hi": 999999
+          },
+          {
+            "m": 999755,
+            "different": false,
+            "lo": 999756,
+            "hi": 999999
+          },
+          {
+            "m": 999877,
+            "different": false,
+            "lo": 999878,
+            "hi": 999999
+          },
+          {
+            "m": 999938,
+            "different": false,
+            "lo": 999939,
+            "hi": 999999
+          },
+          {
+            "m": 999969,
+            "different": false,
+            "lo": 999970,
+            "hi": 999999
+          },
+          {
+            "m": 999984,
+            "different": false,
+            "lo": 999985,
+            "hi": 999999
+          },
+          {
+            "m": 999992,
+            "different": false,
+            "lo": 999993,
+            "hi": 999999
+          },
+          {
+            "m": 999996,
+            "different": false,
+            "lo": 999997,
+            "hi": 999999
+          },
+          {
+            "m": 999998,
+            "different": false,
+            "lo": 999999,
+            "hi": 999999
+          }
+        ],
+        "index": 999999,
+        "delta": 1
+      },
+      "branches": [
+        {
+          "id": "H",
+          "ms": 461.165,
+          "cpuMs": 466.443,
+          "rssKiB": 1952,
+          "pid": 1,
+          "marker": "6943849730-1",
+          "offset": 8278365,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "id": "D",
+          "ms": 731.55,
+          "cpuMs": 1173.53,
+          "rssKiB": 9760,
+          "pid": 1,
+          "marker": "6943849730-1",
+          "offset": 8278365,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "id": "J",
+          "ms": 670.933,
+          "cpuMs": 1047.7,
+          "rssKiB": 9760,
+          "pid": 1,
+          "marker": "6943849730-1",
+          "offset": 8278365,
+          "checksum": "165c8c6aeb8ed638dba6b2b7ae280a6b4c957d6f826c23e563e8934caa57c97e"
+        },
+        {
+          "id": "R",
+          "ms": 489.696,
+          "cpuMs": 493.707,
+          "rssKiB": 1952,
+          "pid": 1,
+          "marker": "6943849730-1",
+          "offset": 8278365,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        }
+      ],
+      "checkpoint": {
+        "rows": 500000,
+        "marker": "6943849730-1",
+        "checksum": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55"
+      },
+      "branchMs": 13984.818250000004,
+      "group": 980,
+      "before": 92105,
+      "after": 92106,
+      "clean": true
+    }
+  },
+  "sha256": "4040faa2daae865f13e90e79d6bbc45bcdb6fd5d69f492deee7d62c9244de729"
+}

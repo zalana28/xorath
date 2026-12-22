@@ -1,0 +1,18 @@
+de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab  native/engine.cpp
+1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24  .runtime/linux/runner
+forkline-qa-release 92d64986838a 22.3MB
+added 185 packages in 11s
+✓ Running next.config.mjs took 14ms
+✓ Compiled successfully in 4.3s
+✓ Generating static pages using 5 workers (4/4) in 278ms
+> tsc --noEmit
+PASS release evidence checks. See docs/RESULTS.md for interpretation and limits.
+PASS changed trial rejected by file manifest
+PASS changed trial rejected by independent CSV comparison
+PASS changed answer rejected by TypeScript verifier
+Matched saved trace and four output digests using fresh local processes 593630 -37
+Tue Dec 22 00:25:58 UTC 2026
+No machines.
+No points.
+No disks.
+No networks.

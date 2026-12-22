@@ -1,0 +1,69 @@
+Tue Dec 22 06:34:21 UTC 2026
+Linux x86_64
+v24.22.3
+11.19.1
+Python 3.12.3
+psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=9d5b9ad0902a17d6
+2a0cb8be946b705c62d3d90189a3e9f94e943ee7c93ef5e6687b9859635b1a1d  package-lock.json
+de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab  native/engine.cpp
+added 185 packages in 8s
+✓ Running next.config.mjs took 12ms
+✓ Compiled successfully in 3.8s
+✓ Generating static pages using 3 workers (4/4) in 133ms
+> tsc --noEmit
+PASS concurrent initialization, 6 pools and 4 tables
+✔ Batch output keeps input order with two simultaneous tasks (28.023657ms)
+✔ Failure stops admission and waits for active cleanup (21.137462ms)
+✔ Reject invalid concurrency and trial limits before dispatch (8.619386ms)
+✔ Lifecycle clock rejects a mixed time origin even with a fresh digest (4.109292ms)
+✔ Batch rejects overlap in serial groups and rejects a missing digest (2.310292ms)
+✔ concurrent reservations cannot spend the same balance (36.669502ms)
+✔ input rejects injected fields, zero, out-of-bounds, overflow and fractional edits (1.019851ms)
+✔ exhaustive partition count for all 500,000 positions (65.358939ms)
+✔ native fork with isolated investigator 500000 (311.923384ms)
+✔ native fork with isolated investigator 731042 (329.673445ms)
+✔ native fork with isolated investigator 999999 (387.675109ms)
+✔ wrong data and off-by-one resume are rejected (189.509402ms)
+✔ cancelled work releases storage (3.806852ms)
+✔ benchmark reserves validation, generates dense child and verifies independent evidence (2548.476696ms)
+✔ cost ceiling and confidence are independent (0.71601ms)
+✔ archive: distinct VM, disk, network, Point and recorder lineage (13.385488ms)
+✔ archive: refuse an altered verdict, even with a fresh digest (6.130294ms)
+✔ T11 rejects foreign operators, out-of-range keys and shell strings before dispatch (0.75808ms)
+✔ T04 rejects a changed byte from the real output (258.108543ms)
+✔ T07 a second timeout terminates the job without a third attempt (131.016757ms)
+✔ T15 overrun holds the allocation and stops new jobs (25.573745ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4522.199983
+PASS release evidence checks. See docs/RESULTS.md for interpretation and limits.
+PASS evidence digests and original archive checks
+PASS T08 · two orgs · owner and negative controls · unchanged ledger and inventory
+PASS Boxd benchmark host · deleted · USD 0.592324
+Paired groups 1 · 5/5 · median reduction 22.951% · confirmed True
+Paired groups 2 · 5/5 · median reduction 17.829% · confirmed True
+Pooled vs sequential: 125.061s → 87.270s · reduction 30.218%
+Pooled vs separate parallel: 117.642s → 87.270s · reduction 25.817%
+Cold run · 62.434s → 59.729s · reduction 4.333%
+Cold run · 62.627s → 57.913s · reduction 7.528%
+PASS changed trial rejected by file manifest
+PASS changed trial rejected by independent CSV comparison
+PASS changed answer rejected by TypeScript verifier
+PASS modified cold and pooled clocks rejected
+Matched saved trace and four output digests using fresh local processes 593630 -37
+OK   Node >=24
+OK   Native engine
+OK   UI export
+OK   PostgreSQL
+OK   Redis
+OK   Saved Virtax challenge
+OK   Saved Virtax benchmark
+Live Virtax disabled
+Tue Dec 22 06:34:51 UTC 2026
+PASS fresh installation on Boxd

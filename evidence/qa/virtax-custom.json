@@ -1,0 +1,607 @@
+{
+  "record": {
+    "id": "5ecdfb4e-eeb4-4343-ab38-60b33277fc10",
+    "budget": {
+      "executionCap": 4,
+      "reservedCents": 50
+    },
+    "events": [
+      {
+        "at": "2026-12-22T00:12:15.929Z",
+        "kind": "challenge",
+        "what": "Run started",
+        "platform": "virtax"
+      },
+      {
+        "at": "2026-12-22T00:12:15.937Z",
+        "what": "Inventory scope",
+        "image": "docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+        "session": "fl-5ecdfb4e-eeb4-4343-ab38-60b33277fc10"
+      },
+      {
+        "at": "2026-12-22T00:12:15.955Z",
+        "what": "Cluster connected",
+        "build": "8d23ae4870007834"
+      },
+      {
+        "at": "2026-12-22T00:12:31.923Z",
+        "what": "Runner loaded",
+        "binary": "1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"
+      },
+      {
+        "at": "2026-12-22T00:12:39.320Z",
+        "seq": 0,
+        "hook": "init",
+        "what": "Guest hook confirmed",
+        "stage": "boot",
+        "machine": "mch_cfc92b7992d51298d9bd"
+      },
+      {
+        "at": "2026-12-22T00:12:40.467Z",
+        "disk": "dsk_f45c065eb702b477b2cf",
+        "what": "Cold start ready",
+        "marker": "15266820758-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_cfc92b7992d51298d9bd",
+        "network": "net_1be94c8158e00288563e",
+        "readyMs": 24509.139257999996
+      },
+      {
+        "at": "2026-12-22T00:12:43.231Z",
+        "seq": 1,
+        "hook": "before-capture",
+        "what": "Guest hook confirmed",
+        "stage": "P0",
+        "machine": "mch_cfc92b7992d51298d9bd"
+      },
+      {
+        "at": "2026-12-22T00:12:43.231Z",
+        "what": "Point ready",
+        "point": "pnt_77b0068e9c45be464d8f",
+        "stage": "P0",
+        "captureMs": 1713.0695629999973
+      },
+      {
+        "at": "2026-12-22T00:12:43.487Z",
+        "what": "Preparing checkpoint",
+        "atRow": 500000
+      },
+      {
+        "at": "2026-12-22T00:12:45.398Z",
+        "seq": 2,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P0",
+        "machine": "mch_a4398ca13d858cef8b0c"
+      },
+      {
+        "at": "2026-12-22T00:12:45.399Z",
+        "disk": "dsk_3aa322f9bfc16c5e0c6d",
+        "from": "pnt_77b0068e9c45be464d8f",
+        "what": "Fork ready",
+        "marker": "15266820758-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_a4398ca13d858cef8b0c",
+        "network": "net_86c0c6aabb36256cc764",
+        "readyMs": 1910.9446790000075
+      },
+      {
+        "at": "2026-12-22T00:12:47.454Z",
+        "seq": 3,
+        "hook": "before-capture",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_a4398ca13d858cef8b0c"
+      },
+      {
+        "at": "2026-12-22T00:12:47.455Z",
+        "what": "Point ready",
+        "point": "pnt_2704da636f7795dc0893",
+        "stage": "P50",
+        "captureMs": 971.4547160000075
+      },
+      {
+        "at": "2026-12-22T00:12:49.853Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_51131716e1e97836509c"
+      },
+      {
+        "at": "2026-12-22T00:12:49.878Z",
+        "disk": "dsk_61b1bc1f2965021f6dee",
+        "from": "pnt_2704da636f7795dc0893",
+        "what": "Fork ready",
+        "marker": "15266820758-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_51131716e1e97836509c",
+        "network": "net_5863a639c53703c93dd4",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 2157.1850330000016
+      },
+      {
+        "at": "2026-12-22T00:12:52.374Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_7683cbd352542b62083a"
+      },
+      {
+        "at": "2026-12-22T00:12:52.383Z",
+        "disk": "dsk_c52a4f9465f63766c8d1",
+        "from": "pnt_2704da636f7795dc0893",
+        "what": "Fork ready",
+        "marker": "15266820758-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_7683cbd352542b62083a",
+        "network": "net_60c42679d56d3159155d",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 1238.9279570000072
+      },
+      {
+        "at": "2026-12-22T00:12:55.448Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_23ca60fd8c0d9b0d736d"
+      },
+      {
+        "at": "2026-12-22T00:12:55.472Z",
+        "disk": "dsk_49e1bd9cf4087c41c52a",
+        "from": "pnt_2704da636f7795dc0893",
+        "what": "Fork ready",
+        "marker": "15266820758-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_23ca60fd8c0d9b0d736d",
+        "network": "net_728095ac205dc5f2f5fc",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 1421.2189749999961
+      },
+      {
+        "at": "2026-12-22T00:12:59.112Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_df1f1b9f170768df743d"
+      },
+      {
+        "at": "2026-12-22T00:12:59.121Z",
+        "disk": "dsk_11af17d0706f556ebbc2",
+        "from": "pnt_2704da636f7795dc0893",
+        "what": "Fork ready",
+        "marker": "15266820758-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_df1f1b9f170768df743d",
+        "network": "net_e62bab86ba70cf057cec",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 1839.8756580000045
+      },
+      {
+        "at": "2026-12-22T00:13:00.368Z",
+        "what": "Branch outputs collected",
+        "delta": 37,
+        "branches": [
+          {
+            "id": "H",
+            "ms": 712.887
+          },
+          {
+            "id": "D",
+            "ms": 569.743
+          },
+          {
+            "id": "J",
+            "ms": 793.27
+          },
+          {
+            "id": "R",
+            "ms": 708.594
+          }
+        ]
+      },
+      {
+        "at": "2026-12-22T00:13:00.440Z",
+        "step": {
+          "m": 749999,
+          "hi": 749999,
+          "lo": 500000,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:00.596Z",
+        "step": {
+          "m": 624999,
+          "hi": 749999,
+          "lo": 625000,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:00.753Z",
+        "step": {
+          "m": 687499,
+          "hi": 749999,
+          "lo": 687500,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:00.911Z",
+        "step": {
+          "m": 718749,
+          "hi": 749999,
+          "lo": 718750,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:01.068Z",
+        "step": {
+          "m": 734374,
+          "hi": 734374,
+          "lo": 718750,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:01.224Z",
+        "step": {
+          "m": 726562,
+          "hi": 734374,
+          "lo": 726563,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:01.383Z",
+        "step": {
+          "m": 730468,
+          "hi": 734374,
+          "lo": 730469,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:01.539Z",
+        "step": {
+          "m": 732421,
+          "hi": 732421,
+          "lo": 730469,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:01.695Z",
+        "step": {
+          "m": 731445,
+          "hi": 731445,
+          "lo": 730469,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:01.851Z",
+        "step": {
+          "m": 730957,
+          "hi": 731445,
+          "lo": 730958,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:02.009Z",
+        "step": {
+          "m": 731201,
+          "hi": 731201,
+          "lo": 730958,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:02.166Z",
+        "step": {
+          "m": 731079,
+          "hi": 731079,
+          "lo": 730958,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:02.322Z",
+        "step": {
+          "m": 731018,
+          "hi": 731079,
+          "lo": 731019,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:02.483Z",
+        "step": {
+          "m": 731049,
+          "hi": 731049,
+          "lo": 731019,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:02.638Z",
+        "step": {
+          "m": 731034,
+          "hi": 731049,
+          "lo": 731035,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:02.796Z",
+        "step": {
+          "m": 731042,
+          "hi": 731042,
+          "lo": 731035,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:02.953Z",
+        "step": {
+          "m": 731038,
+          "hi": 731042,
+          "lo": 731039,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:03.110Z",
+        "step": {
+          "m": 731040,
+          "hi": 731042,
+          "lo": 731041,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:03.267Z",
+        "step": {
+          "m": 731041,
+          "hi": 731042,
+          "lo": 731042,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:13:03.423Z",
+        "what": "Answer locked",
+        "count": 19
+      },
+      {
+        "at": "2026-12-22T00:13:03.424Z",
+        "what": "Choice revealed and checked"
+      },
+      {
+        "at": "2026-12-22T00:13:03.501Z",
+        "what": "Inventory empty",
+        "session": "fl-5ecdfb4e-eeb4-4343-ab38-60b33277fc10",
+        "elapsedMs": 47571.089634
+      },
+      {
+        "at": "2026-12-22T00:13:03.502Z",
+        "what": "Execution resources released"
+      }
+    ],
+    "result": {
+      "kind": "challenge",
+      "after": 21659,
+      "clean": true,
+      "group": 571,
+      "before": 21622,
+      "answers": {
+        "delta": 37,
+        "index": 731042,
+        "steps": [
+          {
+            "m": 749999,
+            "hi": 749999,
+            "lo": 500000,
+            "different": true
+          },
+          {
+            "m": 624999,
+            "hi": 749999,
+            "lo": 625000,
+            "different": false
+          },
+          {
+            "m": 687499,
+            "hi": 749999,
+            "lo": 687500,
+            "different": false
+          },
+          {
+            "m": 718749,
+            "hi": 749999,
+            "lo": 718750,
+            "different": false
+          },
+          {
+            "m": 734374,
+            "hi": 734374,
+            "lo": 718750,
+            "different": true
+          },
+          {
+            "m": 726562,
+            "hi": 734374,
+            "lo": 726563,
+            "different": false
+          },
+          {
+            "m": 730468,
+            "hi": 734374,
+            "lo": 730469,
+            "different": false
+          },
+          {
+            "m": 732421,
+            "hi": 732421,
+            "lo": 730469,
+            "different": true
+          },
+          {
+            "m": 731445,
+            "hi": 731445,
+            "lo": 730469,
+            "different": true
+          },
+          {
+            "m": 730957,
+            "hi": 731445,
+            "lo": 730958,
+            "different": false
+          },
+          {
+            "m": 731201,
+            "hi": 731201,
+            "lo": 730958,
+            "different": true
+          },
+          {
+            "m": 731079,
+            "hi": 731079,
+            "lo": 730958,
+            "different": true
+          },
+          {
+            "m": 731018,
+            "hi": 731079,
+            "lo": 731019,
+            "different": false
+          },
+          {
+            "m": 731049,
+            "hi": 731049,
+            "lo": 731019,
+            "different": true
+          },
+          {
+            "m": 731034,
+            "hi": 731049,
+            "lo": 731035,
+            "different": false
+          },
+          {
+            "m": 731042,
+            "hi": 731042,
+            "lo": 731035,
+            "different": true
+          },
+          {
+            "m": 731038,
+            "hi": 731042,
+            "lo": 731039,
+            "different": false
+          },
+          {
+            "m": 731040,
+            "hi": 731042,
+            "lo": 731041,
+            "different": false
+          },
+          {
+            "m": 731041,
+            "hi": 731042,
+            "lo": 731042,
+            "different": false
+          }
+        ]
+      },
+      "branchMs": 16880.53318,
+      "branches": [
+        {
+          "id": "H",
+          "ms": 712.887,
+          "pid": 1,
+          "cpuMs": 713.355,
+          "marker": "15266820758-1",
+          "offset": 8278365,
+          "rssKiB": 2080,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "id": "D",
+          "ms": 569.743,
+          "pid": 1,
+          "cpuMs": 982,
+          "marker": "15266820758-1",
+          "offset": 8278365,
+          "rssKiB": 9632,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "id": "J",
+          "ms": 793.27,
+          "pid": 1,
+          "cpuMs": 1204.94,
+          "marker": "15266820758-1",
+          "offset": 8278365,
+          "rssKiB": 9632,
+          "checksum": "6d3574e598399009da6bd990892da90b1cb7fe9a0e29776bafed6cbdac8a912f"
+        },
+        {
+          "id": "R",
+          "ms": 708.594,
+          "pid": 1,
+          "cpuMs": 715.009,
+          "marker": "15266820758-1",
+          "offset": 8278365,
+          "rssKiB": 2080,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        }
+      ],
+      "platform": "virtax",
+      "checkpoint": {
+        "rows": 500000,
+        "marker": "15266820758-1",
+        "checksum": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55"
+      }
+    },
+    "dataset": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+    "version": "forkline-3",
+    "platform": "virtax",
+    "controller": {
+      "arch": "x64",
+      "lock": "2a0cb8be946b705c62d3d90189a3e9f94e943ee7c93ef5e6687b9859635b1a1d",
+      "node": "v24.22.3",
+      "model": "AMD EPYC",
+      "kernel": "7.0.0-48-generic",
+      "logical": 6,
+      "platform": "linux",
+      "runnerSource": "de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab"
+    }
+  },
+  "sha256": "5a58bdae87980a587400ede38b96b7b908e1a80c10436f001014c7c98403e80b"
+}

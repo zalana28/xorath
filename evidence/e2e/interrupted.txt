@@ -1,0 +1,24 @@
+{"at":"2026-12-22T00:38:20.165Z","what":"Inventory scope","session":"fl-5df83ee0-77e5-4650-9be4-77468f7cbc39","image":"docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202"}
+{"at":"2026-12-22T00:38:20.359Z","what":"Cluster connected","build":"8d23ae4870007834"}
+{"at":"2026-12-22T00:38:41.576Z","what":"Runner loaded","binary":"1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"}
+{"at":"2026-12-22T00:38:44.843Z","what":"Guest hook confirmed","machine":"mch_17205b544be2597c49c9","hook":"init","stage":"boot","seq":0}
+{"at":"2026-12-22T00:38:45.851Z","what":"Cold start ready","machine":"mch_17205b544be2597c49c9","disk":"dsk_72ff326c1e46d48cdbee","network":"net_9a3422f134c4a0e333c0","readyMs":25488.279444,"marker":"7161425320-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:38:47.525Z","what":"Input staged","medium":"tmpfs","sha256":"b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4","stageMs":1078.8480259999997}
+{"at":"2026-12-22T00:38:48.815Z","what":"Guest hook confirmed","machine":"mch_17205b544be2597c49c9","hook":"before-capture","stage":"P0","seq":1}
+{"at":"2026-12-22T00:38:48.815Z","what":"Point ready","stage":"P0","point":"pnt_f9d2bcc15ac225b908d4","captureMs":1289.6780590000017}
+{"at":"2026-12-22T00:38:48.997Z","what":"E2E start","arm":"A","round":1}
+{"at":"2026-12-22T00:38:50.308Z","what":"Guest hook confirmed","machine":"mch_75c75c848fd274303762","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:38:50.308Z","what":"Fork ready","machine":"mch_75c75c848fd274303762","from":"pnt_f9d2bcc15ac225b908d4","disk":"dsk_92fdadc95b4f09ec1bb4","network":"net_263f58cede125483a2dd","readyMs":1310.9048870000006,"marker":"7161425320-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:38:51.739Z","what":"Trial retired","machine":"mch_75c75c848fd274303762","storage":"disk","sha256":"b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4","dispatchMs":202.252411999998,"collectMs":14.89849200000026,"retireMs":173.7938060000015}
+{"at":"2026-12-22T00:38:51.739Z","what":"E2E verified","round":1,"arm":"A","storage":"disk","ms":53.4838,"preflightMs":1039.4564800000007,"wallMs":2742.054600000003,"checksum":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"}
+{"at":"2026-12-22T00:38:51.740Z","what":"E2E start","arm":"M1","round":1}
+{"at":"2026-12-22T00:38:53.084Z","what":"Guest hook confirmed","machine":"mch_91fabc64e77851d9ce1b","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:38:53.084Z","what":"Fork ready","machine":"mch_91fabc64e77851d9ce1b","from":"pnt_f9d2bcc15ac225b908d4","disk":"dsk_dcd981271cbbd5ec7c8d","network":"net_d3d2eeff40ddd8e0fb0d","readyMs":1344.6495770000038,"marker":"7161425320-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:38:54.319Z","what":"Trial retired","machine":"mch_91fabc64e77851d9ce1b","storage":"disk","sha256":"b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4","dispatchMs":217.85738400000264,"collectMs":32.11486899999727,"retireMs":172.1713779999991}
+{"at":"2026-12-22T00:38:54.319Z","what":"E2E verified","round":1,"arm":"M1","storage":"disk","ms":34.609,"preflightMs":812.3558510000003,"wallMs":2579.5516279999974,"checksum":"2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"}
+{"at":"2026-12-22T00:38:54.319Z","what":"E2E start","arm":"RAM","round":1}
+{"at":"2026-12-22T00:38:55.598Z","what":"Guest hook confirmed","machine":"mch_6752505d1f9922078568","hook":"after-start-from-point","stage":"P0","seq":2}
+{"at":"2026-12-22T00:38:55.598Z","what":"Fork ready","machine":"mch_6752505d1f9922078568","from":"pnt_f9d2bcc15ac225b908d4","disk":"dsk_69ffbba116e9ce146e31","network":"net_a909ab73ccaeb0173cc8","readyMs":1278.4647050000058,"marker":"7161425320-1","schema":"txn-v1/agg-v1"}
+{"at":"2026-12-22T00:38:57.296Z","what":"Inventory empty","session":"fl-5df83ee0-77e5-4650-9be4-77468f7cbc39","elapsedMs":37134.854026}
+{"at":"2026-12-22T00:38:57.297Z","what":"Execution resources released"}
+VirtaxError: the machine is ending: it ended itself, and its disks are being let go

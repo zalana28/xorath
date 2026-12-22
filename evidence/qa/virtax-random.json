@@ -1,0 +1,607 @@
+{
+  "record": {
+    "id": "9a3b3365-bc86-44aa-8129-532326bb527f",
+    "budget": {
+      "executionCap": 4,
+      "reservedCents": 50
+    },
+    "events": [
+      {
+        "at": "2026-12-22T00:13:17.571Z",
+        "kind": "challenge",
+        "what": "Run started",
+        "platform": "virtax"
+      },
+      {
+        "at": "2026-12-22T00:13:17.575Z",
+        "what": "Inventory scope",
+        "image": "docker.io/library/node@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202",
+        "session": "fl-9a3b3365-bc86-44aa-8129-532326bb527f"
+      },
+      {
+        "at": "2026-12-22T00:13:17.589Z",
+        "what": "Cluster connected",
+        "build": "8d23ae4870007834"
+      },
+      {
+        "at": "2026-12-22T00:13:42.871Z",
+        "what": "Runner loaded",
+        "binary": "1be7f7e518fa21663753b5a9d6c93297cdfc9e0a5ed085c0aa5ee1e5d8e89e24"
+      },
+      {
+        "at": "2026-12-22T00:13:47.124Z",
+        "seq": 0,
+        "hook": "init",
+        "what": "Guest hook confirmed",
+        "stage": "boot",
+        "machine": "mch_4a40865591dd70709295"
+      },
+      {
+        "at": "2026-12-22T00:13:48.767Z",
+        "disk": "dsk_726afd14cada62382693",
+        "what": "Cold start ready",
+        "marker": "10066658354-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_4a40865591dd70709295",
+        "network": "net_48f6aebd1c3072e9558c",
+        "readyMs": 31177.004885000002
+      },
+      {
+        "at": "2026-12-22T00:13:51.377Z",
+        "seq": 1,
+        "hook": "before-capture",
+        "what": "Guest hook confirmed",
+        "stage": "P0",
+        "machine": "mch_4a40865591dd70709295"
+      },
+      {
+        "at": "2026-12-22T00:13:51.377Z",
+        "what": "Point ready",
+        "point": "pnt_690827832cc61d224158",
+        "stage": "P0",
+        "captureMs": 1931.824259999994
+      },
+      {
+        "at": "2026-12-22T00:13:51.594Z",
+        "what": "Preparing checkpoint",
+        "atRow": 500000
+      },
+      {
+        "at": "2026-12-22T00:13:53.738Z",
+        "seq": 2,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P0",
+        "machine": "mch_eba5532dd2e3cc5ebb69"
+      },
+      {
+        "at": "2026-12-22T00:13:53.739Z",
+        "disk": "dsk_5e5903279ad11bd701c0",
+        "from": "pnt_690827832cc61d224158",
+        "what": "Fork ready",
+        "marker": "10066658354-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_eba5532dd2e3cc5ebb69",
+        "network": "net_1d36735845ea30b3ba9f",
+        "readyMs": 2144.312665000005
+      },
+      {
+        "at": "2026-12-22T00:13:55.510Z",
+        "seq": 3,
+        "hook": "before-capture",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_eba5532dd2e3cc5ebb69"
+      },
+      {
+        "at": "2026-12-22T00:13:55.510Z",
+        "what": "Point ready",
+        "point": "pnt_51013e728e5f9f93aa6b",
+        "stage": "P50",
+        "captureMs": 835.7417529999802
+      },
+      {
+        "at": "2026-12-22T00:13:57.734Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_22c247dc49492d7fee16"
+      },
+      {
+        "at": "2026-12-22T00:13:57.768Z",
+        "disk": "dsk_a443eb3dbbe9e37661e8",
+        "from": "pnt_51013e728e5f9f93aa6b",
+        "what": "Fork ready",
+        "marker": "10066658354-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_22c247dc49492d7fee16",
+        "network": "net_f55aae1686464f61f7e0",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 2013.2306119999848
+      },
+      {
+        "at": "2026-12-22T00:14:01.557Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_b860058036d0720780a5"
+      },
+      {
+        "at": "2026-12-22T00:14:01.580Z",
+        "disk": "dsk_e9d0f597ada8249789b9",
+        "from": "pnt_51013e728e5f9f93aa6b",
+        "what": "Fork ready",
+        "marker": "10066658354-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_b860058036d0720780a5",
+        "network": "net_1d61697f1f216036b49d",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 2322.163069000002
+      },
+      {
+        "at": "2026-12-22T00:14:08.103Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_040b0643413620359383"
+      },
+      {
+        "at": "2026-12-22T00:14:08.123Z",
+        "disk": "dsk_3489688a67c5d848be8b",
+        "from": "pnt_51013e728e5f9f93aa6b",
+        "what": "Fork ready",
+        "marker": "10066658354-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_040b0643413620359383",
+        "network": "net_1934c99bef41be8702c1",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 1163.8974039999885
+      },
+      {
+        "at": "2026-12-22T00:14:12.043Z",
+        "seq": 4,
+        "hook": "after-start-from-point",
+        "what": "Guest hook confirmed",
+        "stage": "P50",
+        "machine": "mch_4a4288927d0bcf276d60"
+      },
+      {
+        "at": "2026-12-22T00:14:12.062Z",
+        "disk": "dsk_728c9a06cfd2df8ddc42",
+        "from": "pnt_51013e728e5f9f93aa6b",
+        "what": "Fork ready",
+        "marker": "10066658354-1",
+        "schema": "txn-v1/agg-v1",
+        "machine": "mch_4a4288927d0bcf276d60",
+        "network": "net_07d94f5c7b8a840272e1",
+        "partial": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55",
+        "readyMs": 2030.300683999987
+      },
+      {
+        "at": "2026-12-22T00:14:13.474Z",
+        "what": "Branch outputs collected",
+        "delta": -37,
+        "branches": [
+          {
+            "id": "H",
+            "ms": 856.1
+          },
+          {
+            "id": "D",
+            "ms": 2940.08
+          },
+          {
+            "id": "J",
+            "ms": 588.339
+          },
+          {
+            "id": "R",
+            "ms": 711.703
+          }
+        ]
+      },
+      {
+        "at": "2026-12-22T00:14:13.552Z",
+        "step": {
+          "m": 749999,
+          "hi": 749999,
+          "lo": 500000,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:13.709Z",
+        "step": {
+          "m": 624999,
+          "hi": 624999,
+          "lo": 500000,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:13.867Z",
+        "step": {
+          "m": 562499,
+          "hi": 624999,
+          "lo": 562500,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:14.023Z",
+        "step": {
+          "m": 593749,
+          "hi": 593749,
+          "lo": 562500,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:14.180Z",
+        "step": {
+          "m": 578124,
+          "hi": 593749,
+          "lo": 578125,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:14.336Z",
+        "step": {
+          "m": 585937,
+          "hi": 593749,
+          "lo": 585938,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:14.493Z",
+        "step": {
+          "m": 589843,
+          "hi": 593749,
+          "lo": 589844,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:14.649Z",
+        "step": {
+          "m": 591796,
+          "hi": 593749,
+          "lo": 591797,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:14.806Z",
+        "step": {
+          "m": 592773,
+          "hi": 593749,
+          "lo": 592774,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:14.966Z",
+        "step": {
+          "m": 593261,
+          "hi": 593749,
+          "lo": 593262,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:15.124Z",
+        "step": {
+          "m": 593505,
+          "hi": 593749,
+          "lo": 593506,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:15.281Z",
+        "step": {
+          "m": 593627,
+          "hi": 593749,
+          "lo": 593628,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:15.438Z",
+        "step": {
+          "m": 593688,
+          "hi": 593688,
+          "lo": 593628,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:15.595Z",
+        "step": {
+          "m": 593658,
+          "hi": 593658,
+          "lo": 593628,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:15.752Z",
+        "step": {
+          "m": 593643,
+          "hi": 593643,
+          "lo": 593628,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:15.909Z",
+        "step": {
+          "m": 593635,
+          "hi": 593635,
+          "lo": 593628,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:16.067Z",
+        "step": {
+          "m": 593631,
+          "hi": 593631,
+          "lo": 593628,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:16.224Z",
+        "step": {
+          "m": 593629,
+          "hi": 593631,
+          "lo": 593630,
+          "different": false
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:16.381Z",
+        "step": {
+          "m": 593630,
+          "hi": 593630,
+          "lo": 593630,
+          "different": true
+        },
+        "what": "Probe"
+      },
+      {
+        "at": "2026-12-22T00:14:16.537Z",
+        "what": "Answer locked",
+        "count": 19
+      },
+      {
+        "at": "2026-12-22T00:14:16.538Z",
+        "what": "Choice revealed and checked"
+      },
+      {
+        "at": "2026-12-22T00:14:16.617Z",
+        "what": "Inventory empty",
+        "session": "fl-9a3b3365-bc86-44aa-8129-532326bb527f",
+        "elapsedMs": 59045.234948
+      },
+      {
+        "at": "2026-12-22T00:14:16.619Z",
+        "what": "Execution resources released"
+      }
+    ],
+    "result": {
+      "kind": "challenge",
+      "after": 55957,
+      "clean": true,
+      "group": 327,
+      "before": 55994,
+      "answers": {
+        "delta": -37,
+        "index": 593630,
+        "steps": [
+          {
+            "m": 749999,
+            "hi": 749999,
+            "lo": 500000,
+            "different": true
+          },
+          {
+            "m": 624999,
+            "hi": 624999,
+            "lo": 500000,
+            "different": true
+          },
+          {
+            "m": 562499,
+            "hi": 624999,
+            "lo": 562500,
+            "different": false
+          },
+          {
+            "m": 593749,
+            "hi": 593749,
+            "lo": 562500,
+            "different": true
+          },
+          {
+            "m": 578124,
+            "hi": 593749,
+            "lo": 578125,
+            "different": false
+          },
+          {
+            "m": 585937,
+            "hi": 593749,
+            "lo": 585938,
+            "different": false
+          },
+          {
+            "m": 589843,
+            "hi": 593749,
+            "lo": 589844,
+            "different": false
+          },
+          {
+            "m": 591796,
+            "hi": 593749,
+            "lo": 591797,
+            "different": false
+          },
+          {
+            "m": 592773,
+            "hi": 593749,
+            "lo": 592774,
+            "different": false
+          },
+          {
+            "m": 593261,
+            "hi": 593749,
+            "lo": 593262,
+            "different": false
+          },
+          {
+            "m": 593505,
+            "hi": 593749,
+            "lo": 593506,
+            "different": false
+          },
+          {
+            "m": 593627,
+            "hi": 593749,
+            "lo": 593628,
+            "different": false
+          },
+          {
+            "m": 593688,
+            "hi": 593688,
+            "lo": 593628,
+            "different": true
+          },
+          {
+            "m": 593658,
+            "hi": 593658,
+            "lo": 593628,
+            "different": true
+          },
+          {
+            "m": 593643,
+            "hi": 593643,
+            "lo": 593628,
+            "different": true
+          },
+          {
+            "m": 593635,
+            "hi": 593635,
+            "lo": 593628,
+            "different": true
+          },
+          {
+            "m": 593631,
+            "hi": 593631,
+            "lo": 593628,
+            "different": true
+          },
+          {
+            "m": 593629,
+            "hi": 593631,
+            "lo": 593630,
+            "different": false
+          },
+          {
+            "m": 593630,
+            "hi": 593630,
+            "lo": 593630,
+            "different": true
+          }
+        ]
+      },
+      "branchMs": 21879.632423000003,
+      "branches": [
+        {
+          "id": "H",
+          "ms": 856.1,
+          "pid": 1,
+          "cpuMs": 844.468,
+          "marker": "10066658354-1",
+          "offset": 8278365,
+          "rssKiB": 2080,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "id": "D",
+          "ms": 2940.08,
+          "pid": 1,
+          "cpuMs": 2696.05,
+          "marker": "10066658354-1",
+          "offset": 8278365,
+          "rssKiB": 9760,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        },
+        {
+          "id": "J",
+          "ms": 588.339,
+          "pid": 1,
+          "cpuMs": 1018.87,
+          "marker": "10066658354-1",
+          "offset": 8278365,
+          "rssKiB": 9760,
+          "checksum": "25146afb8e09cd6f8b321f5e602afe06e3c879ee0c0e9e19f18b33ac0d89756f"
+        },
+        {
+          "id": "R",
+          "ms": 711.703,
+          "pid": 1,
+          "cpuMs": 714.557,
+          "marker": "10066658354-1",
+          "offset": 8278365,
+          "rssKiB": 2080,
+          "checksum": "2b448c3379502921e1156e2d6cbb2afb8882b6c6db51e06b9e11d18ed65da3c3"
+        }
+      ],
+      "platform": "virtax",
+      "checkpoint": {
+        "rows": 500000,
+        "marker": "10066658354-1",
+        "checksum": "d099444ca6c9b2e295d3122dff53022bfc372bcf2fd80fec3dd5eba7cbeb7a55"
+      }
+    },
+    "dataset": "b25dbde523d9bc63a4422b97e7088c3637fab09f8694e0d2540dd8f0579cb5d4",
+    "version": "forkline-3",
+    "platform": "virtax",
+    "controller": {
+      "arch": "x64",
+      "lock": "2a0cb8be946b705c62d3d90189a3e9f94e943ee7c93ef5e6687b9859635b1a1d",
+      "node": "v24.22.3",
+      "model": "AMD EPYC",
+      "kernel": "7.0.0-48-generic",
+      "logical": 6,
+      "platform": "linux",
+      "runnerSource": "de8ecc737196f683c3347e34ccbe45f6c55388bd8d6cbf0e3f40e23d322b94ab"
+    }
+  },
+  "sha256": "3344c2ff2442c461633fc0cd9f583a1d747479faae34878e016e5f229d74b32a"
+}
