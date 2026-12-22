@@ -1,0 +1,1 @@
+{"source": "price.mjs", "description": "Return the final price in integer cents after a percentage discount from 0 to 100. Round to the nearest cent. Half cents round up.", "examples": [[[1200, 25], 900], [[999, 10], 899], [[45, 0], 45], [[180, 100], 0], [[5, 90], 1], [[50, 55], 23]]}

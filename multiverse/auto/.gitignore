@@ -1,0 +1,8 @@
+node_modules/
+runs/
+*.sqlite*
+*.key
+*.pem
+!evidence/issuer.pem
+*.gguf
+*.part

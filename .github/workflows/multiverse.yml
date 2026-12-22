@@ -35,3 +35,9 @@ jobs:
           node verify.mjs
           node --test *.test.mjs
           node demo.mjs
+      - name: Check autonomous repairs and multi-host receipts offline
+        working-directory: multiverse/auto
+        run: |
+          npm ci --omit=optional --ignore-scripts
+          node verify.mjs
+          npm test

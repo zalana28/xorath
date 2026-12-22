@@ -1,0 +1,9 @@
+--- a/charge.mjs
++++ b/charge.mjs
+@@ -1,3 +1,3 @@
+-export function charge(weightGrams, centsPerKg) {
+-  return Math.floor(weightGrams / 1000) * centsPerKg;
+-}
++export function charge(weightGrams, centsPerKg) {
++  return Math.ceil(weightGrams / 1000) * (centsPerKg);
++}

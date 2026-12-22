@@ -1,0 +1,19 @@
+Proposal 1 return Math.floor((weightGrams / 1000) * centsPerKg); best failure count 0
+Accepted charge 76cb789f7544afe68e53cdaf5ddd31e337a4c02485c6eed0526fb046666113f8
+Inventory scope fl-8f782570-0fd0-4c3d-9ab2-f584bdff7eba
+Point ready pnt_231c993518357179dc7c
+Trial 0 false mch_9dabd4469fd766bcac7e
+Trial 1 true mch_fde4959d174efa5d1afe
+Trial 1 true mch_ed8d50dc4eb842431f45
+Inventory empty fl-8f782570-0fd0-4c3d-9ab2-f584bdff7eba
+Validated module ../../approved-ship/approved.mjs
+Proposal 1 return Math.round(cents * (1 - discountPercent)); best failure count 5
+Proposal 2 return Math.round(cents * (1 - discountPercent / 100)); best failure count 0
+Accepted price 9c00de195fbacff73645e7cf35360552cd7fe16e00de04056599ecb6c9928c3f
+Inventory scope fl-c9fafef5-1c05-4a42-8631-3221b8a2a936
+Point ready pnt_df0283ffa96d82422762
+Trial 0 false mch_76a49e6b51926a68a1ae
+Trial 1 true mch_6e5c790520d2fbf2eee5
+Trial 1 true mch_b967b194cca247514db4
+Inventory empty fl-c9fafef5-1c05-4a42-8631-3221b8a2a936
+Validated module ../../approved-bill/approved.mjs

@@ -1,0 +1,3 @@
+# Autonomous service repair and failover
+For a service owner with a failing JavaScript function, infer a code edit from behavior and failures using a local model. No developer-supplied patch choices. Reject nonconforming code, require independent tests, repeat on Virtax and check the source VM. Promote only in the isolated lab. Preserve previous worktrees and signed results.
+Run a loopback HTTP gateway with independent application hosts, durable replay, health gates and automatic failover. Stop one dedicated Boxd VM during requests. Check acknowledged state on recovery. Verify with node --test, signed receipts, inventory cleanup and a fresh archive. No production rollout or GitHub push.

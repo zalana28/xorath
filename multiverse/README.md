@@ -1,6 +1,8 @@
 # XØRATH 5.0 · The Multiverse Engine
 
-**New in the service recovery preview** — [Run a supervised HTTP service](heal/README.md) or [inspect the two service recovery experiments](heal/REPORT.md). The signed 100-branch inventory experiment remains independently reproducible.
+**Autonomous repair preview** — [Generate a source patch with a local coding model](auto/README.md) and [review the multi-host results](auto/REPORT.md).
+
+**Service recovery preview** — [Run a supervised HTTP service](heal/README.md) or [inspect the two service recovery experiments](heal/REPORT.md). The signed 100-branch inventory experiment remains independently reproducible.
 
 **One live inventory process. One Virtax Point. 100 independent VM branches.**
 

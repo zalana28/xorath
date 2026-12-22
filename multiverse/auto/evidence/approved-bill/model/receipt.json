@@ -1,0 +1,134 @@
+{
+  "source": "e3b63ab4ed22c075a2c5eee519078ce29b93448f9145b02785cb02aba8fb3808",
+  "output": "9c00de195fbacff73645e7cf35360552cd7fe16e00de04056599ecb6c9928c3f",
+  "before": [
+    {
+      "args": [
+        1200,
+        25
+      ],
+      "expected": 900,
+      "actual": -28800
+    },
+    {
+      "args": [
+        999,
+        10
+      ],
+      "expected": 899,
+      "actual": -8991
+    },
+    {
+      "args": [
+        180,
+        100
+      ],
+      "expected": 0,
+      "actual": -17820
+    },
+    {
+      "args": [
+        5,
+        90
+      ],
+      "expected": 1,
+      "actual": -445
+    },
+    {
+      "args": [
+        50,
+        55
+      ],
+      "expected": 23,
+      "actual": -2700
+    }
+  ],
+  "attempts": [
+    {
+      "prompt": "Fix this incorrect pure function:\nexport function price(cents, discountPercent) {\n  return Math.round(cents * (1 - discountPercent));\n}\n\nSpecification: Return the final price in integer cents after a percentage discount from 0 to 100. Round to the nearest cent. Half cents round up.\nInput arguments and expected values: [[[1200,25],900],[[999,10],899],[[45,0],45],[[180,100],0],[[5,90],1],[[50,55],23]]\nObserved failures: [{\"args\":[1200,25],\"expected\":900,\"actual\":-28800},{\"args\":[999,10],\"expected\":899,\"actual\":-8991},{\"args\":[180,100],\"expected\":0,\"actual\":-17820},{\"args\":[5,90],\"expected\":1,\"actual\":-445}]\nUse only parameter names, numbers, arithmetic, comparisons, ternary and Math.round, Math.floor, Math.ceil, Math.min, Math.max or Math.abs. Prefer integer arithmetic before dividing to avoid floating point error. Return only: return EXPRESSION;",
+      "reply": "return Math.round(cents * (1 - discountPercent));",
+      "evaluated": [
+        {
+          "sha256": "e3b63ab4ed22c075a2c5eee519078ce29b93448f9145b02785cb02aba8fb3808",
+          "rule": "model",
+          "failed": 5
+        },
+        {
+          "sha256": "6417145c4ba0cafee777770c9136b86f861bf3563e67410d275c545d9885ed7b",
+          "rule": "rounding operator",
+          "failed": 5
+        },
+        {
+          "sha256": "f104ccf0a551642769d4334dbde7471e7a14fd594dc7782c31cd07be3ae5ab1c",
+          "rule": "move rounding boundary",
+          "failed": 5
+        },
+        {
+          "sha256": "8078f0917551ad106c4da4a1685d93d0dbcd604917af26b0c0e9a7f58a208c5c",
+          "rule": "move rounding boundary",
+          "failed": 5
+        },
+        {
+          "sha256": "d03becebe45075a95f254873d4c6394e4a697785869f9eefff12ad5559bab4e3",
+          "rule": "move rounding boundary",
+          "failed": 5
+        },
+        {
+          "sha256": "19d8d30ca6261d59d0d33ce1c6201bf5100af542dc90a3bfe00f443f1d75e1a3",
+          "rule": "move rounding boundary",
+          "failed": 5
+        },
+        {
+          "sha256": "aceac1b5cd1a4fb4c1949d078f95452089a6236f74f803818164e2e508bd38a2",
+          "rule": "rounding operator",
+          "failed": 5
+        },
+        {
+          "sha256": "faf83834b38b31f92c064a3421c28d418567bbc8f565a4eebcc4c5ad550b7f9f",
+          "rule": "move rounding boundary",
+          "failed": 5
+        },
+        {
+          "sha256": "8a233d243f2ea3c4b547a4550caae2c5de016758fde0867a40dc7351d65c67ff",
+          "rule": "move rounding boundary",
+          "failed": 5
+        },
+        {
+          "sha256": "9cb985c6ac11c0d1805edb9e4c7052806a5491be783a9fcc510378802b69717c",
+          "rule": "rounding operator",
+          "failed": 5
+        },
+        {
+          "sha256": "ca05cfcdd5d82153317e3bba52e50aa6f1c30536f04f461b25cc0b2f4e6a467d",
+          "rule": "move rounding boundary",
+          "failed": 5
+        },
+        {
+          "sha256": "861fdcb7da4448fa10d1d76973ea560cedc1a9d54bb11bc752d6f6ed4781bab6",
+          "rule": "move rounding boundary",
+          "failed": 5
+        }
+      ]
+    },
+    {
+      "prompt": "Fix this incorrect pure function:\nexport function price(cents, discountPercent) {\n  return Math.round(cents * (1 - discountPercent));\n}\n\nSpecification: Return the final price in integer cents after a percentage discount from 0 to 100. Round to the nearest cent. Half cents round up.\nInput arguments and expected values: [[[1200,25],900],[[999,10],899],[[45,0],45],[[180,100],0],[[5,90],1],[[50,55],23]]\nObserved failures: {\"last\":\"return Math.round(cents * (1 - discountPercent));\",\"errors\":[{\"args\":[1200,25],\"expected\":900,\"actual\":-28800},{\"args\":[999,10],\"expected\":899,\"actual\":-8991},{\"args\":[180,100],\"expected\":0,\"actual\":-17820}],\"instruction\":\"Use a different formula. Avoid premature division and fractional rounding errors.\"}\nUse only parameter names, numbers, arithmetic, comparisons, ternary and Math.round, Math.floor, Math.ceil, Math.min, Math.max or Math.abs. Prefer integer arithmetic before dividing to avoid floating point error. Return only: return EXPRESSION;",
+      "reply": "return Math.round(cents * (1 - discountPercent / 100));",
+      "evaluated": [
+        {
+          "sha256": "d3ae28f42301db3ad2ad22107e181a399ba2feb77764b4470f74c98157da8d14",
+          "rule": "model",
+          "failed": 2
+        },
+        {
+          "sha256": "9c00de195fbacff73645e7cf35360552cd7fe16e00de04056599ecb6c9928c3f",
+          "rule": "defer division",
+          "failed": 0
+        }
+      ],
+      "rule": "defer division",
+      "sha256": "9c00de195fbacff73645e7cf35360552cd7fe16e00de04056599ecb6c9928c3f"
+    }
+  ],
+  "visible": 6,
+  "private": 7
+}
