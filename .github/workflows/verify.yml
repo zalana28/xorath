@@ -41,8 +41,11 @@ jobs:
         run: |
           git diff --exit-code -- demo/index.html
           install -Dm644 demo/index.html _site/forkline/index.html
-          (cd immortal && npm ci --omit=optional --ignore-scripts && npm test && node verify.mjs && node export.mjs ../_site/index.html)
-          node immortal/browser.cjs _site/index.html
+          mkdir -p _site/immortal
+          (cd immortal && npm ci --omit=optional --ignore-scripts && npm test && node verify.mjs && node export.mjs ../_site/immortal/index.html)
+          node immortal/browser.cjs _site/immortal/index.html
+          (cd last-writer && node --test *.test.mjs && node verify.mjs && node export.mjs ../_site/index.html)
+          node last-writer/browser.cjs _site/index.html
           install -Dm644 immortal/immortal.mp4 _site/immortal.mp4
           mkdir -p _site/video
           install -m644 demo/video/index.html demo/video/poster.jpg demo/video/forkline.mp4 _site/video/

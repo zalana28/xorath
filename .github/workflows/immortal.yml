@@ -33,3 +33,11 @@ jobs:
           npm ci --prefix .. --ignore-scripts
           ../node_modules/.bin/playwright install --with-deps chromium --only-shell
           node browser.cjs "$RUNNER_TEMP/immortal.html"
+      - name: Verify host loss and blind repair
+        working-directory: last-writer
+        run: |
+          node --test *.test.mjs
+          node verify.mjs
+          python3 independent.py
+          node export.mjs "$RUNNER_TEMP/writer.html"
+          node browser.cjs "$RUNNER_TEMP/writer.html"

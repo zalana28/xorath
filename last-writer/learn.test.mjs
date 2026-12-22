@@ -4,7 +4,10 @@ import { globSync } from "node:fs";
 import { learn } from "./learn.mjs";
 import { json, verifyRace, summary } from "./audit.mjs";
 import { issue } from "./judge.mjs";
-const races = globSync("evidence/*/race-*.json").map((f) => json(f));
+const races = globSync([
+  "evidence/sun/race-*.json",
+  "evidence/moon/race-*.json",
+]).map((f) => json(f));
 test("retain every outcome including the refusal", () => {
   const s = summary(races.map(verifyRace));
   assert.equal(s.restores, 42);

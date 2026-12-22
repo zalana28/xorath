@@ -1,5 +1,38 @@
 # XØRATH 7.0 · IMMORTAL
 
+**Payment #170041 was waiting in a queue when we destroyed the entire Boxd machine running the primary writer.** The replica was 17 transactions behind. Could it safely take over?
+
+[Inspect the handoff](last-writer/evidence/loss.json) · [Read the experiment report](last-writer/REPORT.md) · [Reproduce on Virtax](last-writer/LAB.md) · [Follow the original investigation](V5.md)
+
+## The Last Writer
+
+Two independent Virtax clusters restored the same verified repair from separate Points. With the primary gone, a separate witness confirmed removal through Boxd, signed a promotion and reconciled its durable journal with the surviving VM. The standby served #170041 over HTTP. All **99 payments** matched the expected ledger and replay inserted **zero duplicates**.
+
+The interval from confirmed machine deletion to verified writer activation was **4.798 seconds** in this single Frankfurt experiment. The witness survived. This measures a controlled failover, with no claim of physical host separation or a service-level guarantee.
+
+## Try it without a cloud account
+
+From the repository root with Node.js 24.24 or newer, run the following commands. Use an unused filename for the replay.
+
+```sh
+cd immortal
+npm ci --omit=optional --ignore-scripts
+npm run verify
+cd ../last-writer
+node --test *.test.mjs
+node verify.mjs
+python3 independent.py
+node export.mjs ../last-writer.html
+```
+
+Open **last-writer.html**, choose **Play handoff** and follow #170041. Select **Half-dollar blocks** and compare **Boundary prompt** with **Boundary + compiler**. The first passed 128 new payments and still failed to repair the old ledger. Choose **Inspect the refusal** to see what happened when all seven strategies failed.
+
+## What we built during the hackathon
+
+This edition adds an external payment journal, host-loss experiment, blind VM trials, a repair learned from intact invoices, independent verification and a replay. The original IMMORTAL cohort below uses a different workload. Its signed files remain intact in [immortal/](immortal/).
+
+## Original IMMORTAL experiments
+
 **Can the repair survive the death of the process promoting it?**
 
 A payments service is returning HTTP 200 and issuing incorrect invoices. XØRATH captures its running state with [Virtax](https://github.com/boxd-sh/virtax), races seven remedies in isolated VMs, and reproduces the winning repair on an eighth restore. Then it kills the promotion controller after the route has moved.
@@ -23,7 +56,7 @@ The 30-run benchmark uses a fixed proposal pool. The separate stress experiment 
 3. Inspect invoice **169002** in the forensic view. The original VM charged 344,955 cents. The independent invoice reference requires 344,956. Enter **169001** to see a protected fixed-rate invoice.
 4. Open the route evidence. The promoted VM refused writes until checked, a stale replica was refused before fencing, and a separate injected failure forced rollback.
 
-## Verify without a cloud account
+## Rebuild the earlier four-crash replay
 
 Run with Node.js 24.24+ from the repository root. Open the generated HTML locally.
 

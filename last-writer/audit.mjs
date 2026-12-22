@@ -1,3 +1,4 @@
+import { policy, compare } from "./prospect.mjs";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { digest, extract } from "../immortal/policy.mjs";
@@ -49,7 +50,16 @@ function branch(t, commitment, policy, plan, tests) {
   return assess(t, policy, tests);
 }
 export function verifyRace(r) {
-  const p = policies[r.policy.id - 1],
+  return checkRace(r, null);
+}
+export function verifyProspective(r, draw) {
+  assert(Array.isArray(draw) && draw.length === 3);
+  return checkRace(r, draw);
+}
+function checkRace(r, draw) {
+  const p = draw
+      ? policy(r.policy.id - 7, r.policy.unit)
+      : policies[r.policy.id - 1],
     f = issue(p);
   assert.deepEqual(r.policy, p);
   assert.equal(r.cleaned, true);
@@ -84,7 +94,13 @@ export function verifyRace(r) {
     good,
     m.sets.flatMap((set, v) => set.map((e, i) => [v, i, e])),
   );
-  const plans = candidates(m.sets);
+  let plans;
+  if (draw) {
+    assert.deepEqual(p, draw[r.policy.id - 7]);
+    const result = compare(m.sets, f.records, f.manifest);
+    assert.deepEqual(result.fit, r.learning);
+    plans = result.plans;
+  } else plans = candidates(m.sets);
   assert.deepEqual(r.seal, {
     source: digest(r.observed),
     output: digest(m),
@@ -100,7 +116,7 @@ export function verifyRace(r) {
   );
   const tests = challenge(p, r.draw.nonce);
   assert.equal(digest(tests), r.draw.input);
-  assert.equal(r.trials.length, 7);
+  assert.equal(r.trials.length, draw ? 4 : 7);
   for (const key of ["machine", "disk", "network"])
     unique(r.trials.map((t) => t[key]));
   for (const [i, t] of r.trials.entries()) {
@@ -246,7 +262,7 @@ export function summary(cases) {
   }));
   return {
     cases: cases.length,
-    restores: cases.length * 7,
+    restores: cases.reduce((sum, r) => sum + r.trials.length, 0),
     hiddenInputs: cases.length * 128,
     eligible,
     passed: cases.filter((r) => r.winner !== null).length,

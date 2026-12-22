@@ -1,3 +1,4 @@
+import { drawPolicies, compare } from "./prospect.mjs";
 // Run from the signed immortal directory, which contains the guest assets.
 import { fork } from "node:child_process";
 import { randomUUID, randomBytes } from "node:crypto";
@@ -96,7 +97,12 @@ async function race(p, base) {
     const at = performance.now();
     r.inference = await infer(r.observed);
     r.inferenceMs = ms(at);
-    const plans = candidates(r.inference.sets);
+    let plans;
+    if (p.id > 6) {
+      const result = compare(r.inference.sets, record.records, f.manifest);
+      plans = result.plans;
+      r.learning = result.fit;
+    } else plans = candidates(r.inference.sets);
     r.seal = {
       source: digest(r.observed),
       output: digest(r.inference),
@@ -166,6 +172,13 @@ async function race(p, base) {
 }
 await reconcile(dir);
 await withImage(dir, async (base) => {
+  if (cases.length === 1 && cases[0] === "prospective") {
+    const draw = drawPolicies();
+    save("policies", draw);
+    console.log("Draw", JSON.stringify(draw));
+    for (const p of draw) await race(p, base);
+    return;
+  }
   for (const id of cases) {
     const p = policies[+id - 1];
     assert(p);

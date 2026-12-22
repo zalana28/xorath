@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import {
   json,
   verifyRace,
+  verifyProspective,
   verifyLearned,
   verifyLoss,
   summary,
@@ -54,7 +55,10 @@ export function signature() {
   assert.deepEqual(catalog(), signed.files);
 }
 export function load() {
-  const races = globSync("evidence/*/race-*.json")
+  const races = globSync([
+    "evidence/sun/race-*.json",
+    "evidence/moon/race-*.json",
+  ])
     .sort()
     .map((file) => {
       const r = verifyRace(json(file));
@@ -89,12 +93,48 @@ export function load() {
     loss,
     races.find((r) => r.session === loss.session),
   );
+  const draw = json("evidence/prospective/policies.json");
+  const log = readFileSync("evidence/prospective/future.log", "utf8");
+  assert(log.includes("Draw " + JSON.stringify(draw)));
+  const validation = globSync("evidence/prospective/race-*.json")
+    .sort()
+    .map((file) => {
+      const r = verifyProspective(json(file), draw);
+      assert.deepEqual(r.seal, json(file.replace("/race-", "/seal-")));
+      assert(
+        log.includes("LOCKED " + r.seal.plans) &&
+          log.includes("Inventory empty " + r.session),
+      );
+      return r;
+    });
+  assert.deepEqual(
+    validation.map((v) => v.policy.id),
+    [7, 8, 9],
+  );
+  for (const path of [
+    "sun/inventory",
+    "moon/inventory",
+    "after",
+    "prospective/inventory",
+  ]) {
+    const inv = readFileSync("evidence/" + path + ".log", "utf8");
+    for (const kind of [
+      "machines",
+      "points",
+      "disks",
+      "networks",
+      "public ports",
+    ])
+      assert(inv.includes("No " + kind + "."));
+  }
   const points = [
+    ...validation.map((v) => v.point),
     ...cases.flatMap((c) => [c.race.point, c.follow.point]),
     loss.primary.point,
     loss.standby.point,
   ];
   const machines = [
+    ...validation.flatMap((v) => v.trials.map((t) => t.machine)),
     ...cases.flatMap((c) => [
       ...c.race.trials.map((t) => t.machine),
       c.follow.trial.machine,
@@ -102,10 +142,11 @@ export function load() {
     loss.primary.machine,
     loss.standby.machine,
   ];
-  assert.equal(new Set(points).size, 14);
-  assert.equal(new Set(machines).size, 50);
+  assert.equal(new Set(points).size, 17);
+  assert.equal(new Set(machines).size, 62);
   return {
     cases,
+    validation,
     loss,
     report: {
       race: summary(races),
@@ -114,6 +155,7 @@ export function load() {
         passed: cases.filter((c) => !c.follow.reasons.length).length,
         additionalInputs: cases.length * 128,
       },
+      prospective: summary(validation),
       recovery,
       points: points.length,
       restores: machines.length,

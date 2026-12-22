@@ -70,6 +70,12 @@ const { readFileSync } = require("node:fs");
       const data = JSON.parse(readFileSync(await download.path()));
       assert.equal(data.loss.count, data.loss.accepted.length);
       assert.equal(data.cases.length, 6);
+      assert.equal(data.validation.length, 3);
+      for (let j = 0; j < 3; j++) {
+        await page.locator("#trial").selectOption({ index: j });
+        assert.match(await read("trialproof"), /16 healthy invoices/);
+        await layout();
+      }
       assert.deepEqual(errors, []);
       await page.close();
       console.log(

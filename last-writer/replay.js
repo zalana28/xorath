@@ -134,7 +134,9 @@ function draw(at) {
         : n <= 23 && i >= 1
           ? "Mirrored"
           : n <= 40
-            ? "On primary"
+            ? i >= 4
+              ? "Awaiting replay"
+              : "On primary"
             : "Queued",
   );
   $("fields").replaceChildren();
@@ -298,3 +300,27 @@ $("download").onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
+
+for (const t of R.prospective.eligible)
+  field("prospective", t.name, t.passes + " / 3");
+for (const [j, r] of records.validation.entries())
+  $("trial").add(new Option(r.policy.unit + " cents · " + r.policy.mode, j));
+function trial(k) {
+  const r = records.validation[k],
+    sample = r.learning.examples;
+  const considered = r.learning.tried
+    .map((t) => t.fee + "   ·   " + t.mismatches + " mismatches")
+    .join("\n");
+  put("learned", considered + "\n\n" + r.learning.plan.code.fee);
+  put(
+    "trialproof",
+    sample.length +
+      " healthy invoices used. " +
+      r.trials.filter((t) => !t.reasons.length).length +
+      " of 4 VMs passed both checks. Point " +
+      r.point.slice(-12) +
+      ".",
+  );
+}
+$("trial").onchange = (e) => trial(+e.target.value);
+trial(0);

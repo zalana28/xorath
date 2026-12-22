@@ -1,0 +1,32 @@
+Base disk scope im-ba820b5d-cd94-41e2-b48c-0734cfb6204b
+Draw [{"id":7,"name":"Prospective 1","unit":58,"mode":"round"},{"id":8,"name":"Prospective 2","unit":116,"mode":"floor"},{"id":9,"name":"Prospective 3","unit":184,"mode":"ceil"}]
+Inventory scope im-f68ad5df-a296-4600-8f37-404cdfc8c944
+Prospective 1 Point pnt_63b2e002e5c13501ac72 damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED 7f8cccaaae182fda52714a529346269bc874f836f2d85fe76326903221b6831b 35396.84
+7 3 Receipt-guided repair eligible
+7 1 First prediction Ledger mismatch,Hidden probes
+7 2 Boundary + compiler Ledger mismatch,Hidden probes
+7 0 Frozen Qwen B Ledger mismatch,Hidden probes
+Inventory empty im-f68ad5df-a296-4600-8f37-404cdfc8c944
+COMPLETE 7 3 68825.59
+Inventory scope im-b46607b9-389b-4f77-a3ed-11afa8eac3ea
+Prospective 2 Point pnt_08549adadb259ce62512 damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED 227594949101944f72e5546ecf9ab1378ee2d9a92411c2037caf64a23706501e 36693.52
+8 1 First prediction Hidden probes
+8 3 Receipt-guided repair eligible
+8 0 Frozen Qwen B Ledger mismatch,Hidden probes
+8 2 Boundary + compiler eligible
+Inventory empty im-b46607b9-389b-4f77-a3ed-11afa8eac3ea
+COMPLETE 8 2 70711.21
+Inventory scope im-b3daa27c-f834-4f41-8dc7-11cebb716de7
+Prospective 3 Point pnt_5c7b9310c56e25bc2e6a damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED 16888415660830e9a282782abd692da29a094ea04733a7576f36c9f2e5da412f 33100.77
+9 3 Receipt-guided repair eligible
+9 0 Frozen Qwen B Ledger mismatch,Hidden probes
+9 1 First prediction Ledger mismatch,Hidden probes
+9 2 Boundary + compiler eligible
+Inventory empty im-b3daa27c-f834-4f41-8dc7-11cebb716de7
+COMPLETE 9 2 68031.58

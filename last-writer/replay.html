@@ -21,7 +21,7 @@ details{border-top:1px solid var(--line);margin-top:18px}summary{cursor:pointer;
 </style>
 <header><b>XØRATH <i> / </i> IMMORTAL</b><span>Boxd Frankfurt · Offline replay</span></header>
 <main>
-<section class="intro bar"><div><h1>The Last Writer</h1><p>Payment #170041 was still in the queue when its host disappeared.</p></div>
+<section class="intro bar"><div><h1>The Last Writer</h1><p>Payment #170041 was still in the queue when the primary host disappeared.</p></div>
 <button id="play">Play handoff</button></section>
 <article class="trace">
 <div class="pad"><div class="bar"><h3 id="stage" aria-live="polite"></h3><span class="time" id="elapsed"></span></div>
@@ -33,13 +33,15 @@ details{border-top:1px solid var(--line);margin-top:18px}summary{cursor:pointer;
 <div class="receipt pad"><label for="payment">Track a payment</label><br><select id="payment"></select><strong id="result"></strong><div id="fields"></div><p class="caption" id="proof"></p></div>
 </article>
 <div class="metrics" id="numbers"></div>
-<details><summary>Inspect all nine recorded events</summary><table><thead><tr><th>Event</th><th>Elapsed</th><th>Accepted</th><th>Standby</th></tr></thead><tbody id="events"></tbody></table><p class="caption">Counts show the latest verified ledger at each event. The queue ran on a separate client with a local SQLite journal. The timing includes remote CLI calls.</p></details>
+<details><summary>Inspect all nine recorded events</summary><table><thead><tr><th>Event</th><th>Elapsed</th><th>Accepted</th><th>Standby</th></tr></thead><tbody id="events"></tbody></table><p class="caption">The shaded interval runs from confirmed deletion to active verification. Counts show the latest verified ledger at each event. The queue ran on a separate client with a local SQLite journal. The timing includes remote CLI calls.</p></details>
 <section><div class="bar"><h2>Seven futures, one Point</h2><select aria-label="Pricing policy" id="policy"></select></div>
 <p id="case"></p>
 <div class="split"><article class="pad"><div class="bar"><h3>VM trials</h3><span class="caption">Same 128 unseen inputs</span></div><div style="height:14px"></div><div id="lanes"></div></article>
 <article class="pad"><h3 id="name"></h3><p id="explain"></p><pre id="code"></pre><div id="stats"></div><details><summary>Inspect the SQLite repair</summary><pre id="sql"></pre></details></article></div>
 <article class="pad"><div class="bar"><h3>Second experiment</h3><button id="refusal">Inspect the refusal</button></div><p id="follow"></p><pre id="fix"></pre></article>
 <details><summary>Compare each strategy across six policies</summary><div id="totals"></div><p class="caption">The strongest individual strategy tied the race. The later repair used a new Point per policy, 16 verified invoices and a fresh set of probes.</p></details></section>
+<section id="prospect"><h2>Three tariffs drawn after the code freeze</h2><p>Boxd drew one new block size per rounding rule. Each row compares four restores of the same Point against 128 hidden inputs and a full ledger check.</p>
+<article class="pad" style="margin-top:20px"><div id="prospective"></div><label for="trial">Inspect a new tariff</label> <select id="trial"></select><pre id="learned"></pre><p class="caption" id="trialproof"></p></article></section>
 </main>
 <footer><span>Recorded on Boxd · Synthetic payments · One forced host loss</span><button id="download">Save evidence JSON</button></footer>
 <script id="data" type="application/json">__DATA__</script>

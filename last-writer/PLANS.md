@@ -30,3 +30,7 @@ The nearest-block case had no valid candidate. Keep the refusal in the original 
 ## Prospective validation
 
 Freeze the learner, compiler, prompts and evaluator before drawing three more block sizes. One new policy each uses round, floor or ceil. Draw all sizes on the Boxd standby from non-overlapping ranges of even numbers excluding previous policies. For each new Point compare frozen B, the first raw prediction, the best compiler strategy from the original cohort and the unchanged learner with fresh model generations. Count every refusal. Treat this as a separate, small validation cohort.
+
+## Outcome
+
+Five of six initial races passed with one explicit refusal. All six separate learned repairs reached active state. The frozen learner passed three more tariffs, including a case that rejected the earlier best strategy. The two-host trial reconciled all 99 accepted IDs. Read REPORT.md for timings and failure boundaries. The design inspection and first mockup are kept outside the distributable evidence.
