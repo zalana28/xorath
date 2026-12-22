@@ -1,82 +1,70 @@
-# XØRATH 7.0 · IMMORTAL
+# XØRATH v7.0 IMMORTAL — The Last Writer
 
-**Payment #170041 was waiting in a queue when we destroyed the entire Boxd machine running the primary writer.** The replica was 17 transactions behind. Could it safely take over?
+[![IMMORTAL recovery](https://github.com/zalana28/xorath/actions/workflows/immortal.yml/badge.svg?branch=main)](https://github.com/zalana28/xorath/actions/workflows/immortal.yml)
+[![Build and Pages](https://github.com/zalana28/xorath/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/zalana28/xorath/actions/workflows/verify.yml)
 
-[Inspect the handoff](last-writer/evidence/loss.json) · [Read the experiment report](last-writer/REPORT.md) · [Reproduce on Virtax](last-writer/LAB.md) · [Follow the original investigation](V5.md)
+**Payment #170041 was in the queue when we deleted the primary Boxd machine.** The standby was 17 payments behind. Neither database had #170041. Could the surviving machine finish the job without charging anyone twice?
 
-## The Last Writer
+**[Play the interactive replay](https://zalana28.github.io/xorath/)** · [Watch the 2:10 demo](https://zalana28.github.io/xorath/watch/) · [Inspect the field report](last-writer/REPORT.md) · [Run the Virtax lab](last-writer/LAB.md)
 
-Two independent Virtax clusters restored the same verified repair from separate Points. With the primary gone, a separate witness confirmed removal through Boxd, signed a promotion and reconciled its durable journal with the surviving VM. The standby served #170041 over HTTP. All **99 payments** matched the expected ledger and replay inserted **zero duplicates**.
+[![The Last Writer replay at the moment the primary disappears, with the standby behind and payment 170041 still queued](jury/preview.png)](https://zalana28.github.io/xorath/)
 
-The interval from confirmed machine deletion to verified writer activation was **4.798 seconds** in this single Frankfurt experiment. The witness survived. This measures a controlled failover, with no claim of physical host separation or a service-level guarantee.
+## Try three decisions in the replay
 
-## Try it without a cloud account
+1. **Play handoff.** Follow #170041 from the external journal to the surviving VM. Watch when the standby gains permission to write.
+2. **Choose Half-dollar blocks.** Compare **Boundary prompt** with **Boundary + compiler**. One patch passes all 128 new payments while leaving old invoices wrong. Open the ledger comparison to see why it loses.
+3. **Inspect the refusal.** All seven VMs fail one billing rule. See how 16 intact invoices help a later repair recover the rule.
 
-From the repository root with Node.js 24.24 or newer, run the following commands. Use an unused filename for the replay.
-
-```sh
-cd immortal
-npm ci --omit=optional --ignore-scripts
-npm run verify
-cd ../last-writer
-node --test *.test.mjs
-node verify.mjs
-python3 independent.py
-node export.mjs ../last-writer.html
-```
-
-Open **last-writer.html**, choose **Play handoff** and follow #170041. Select **Half-dollar blocks** and compare **Boundary prompt** with **Boundary + compiler**. The first passed 128 new payments and still failed to repair the old ledger. Choose **Inspect the refusal** to see what happened when all seven strategies failed.
+The replay runs entirely in your browser. The [video](https://zalana28.github.io/xorath/watch/) opens with a live lab recording, then walks through separate experiments using recorded Boxd evidence.
 
 ## What we built during the hackathon
 
-This edition adds an external payment journal, host-loss experiment, blind VM trials, a repair learned from intact invoices, independent verification and a replay. The original IMMORTAL cohort below uses a different workload. Its signed files remain intact in [immortal/](immortal/).
+XØRATH is a recovery lab for a service that can return HTTP 200 and still issue incorrect invoices. [Virtax](https://github.com/boxd-sh/virtax) lets us freeze a running machine as a **Point** and restore independent VMs with the same memory and disk state. Each repair gets its own copy of the incident.
 
-## Original IMMORTAL experiments
+- **Find the damage.** Compare the live ledger with an invoice manifest. Give a local Qwen model the deployed code, billing rule and three faulty examples. Freeze the proposals before drawing hidden payments.
+- **Race the repairs.** Run seven alternatives against the same Point. Check future charges, every historical row and SQLite integrity. Refuse promotion if all candidates fail.
+- **Recover the writer.** Stage the verified repair in two separate Virtax clusters. A surviving witness journals payments in SQLite, checks the Boxd inventory after removal and signs a promotion for the standby. The new writer replays missing payments and rejects conflicting payloads.
 
-**Can the repair survive the death of the process promoting it?**
+## What happened on Boxd
 
-A payments service is returning HTTP 200 and issuing incorrect invoices. XØRATH captures its running state with [Virtax](https://github.com/boxd-sh/virtax), races seven remedies in isolated VMs, and reproduces the winning repair on an eighth restore. Then it kills the promotion controller after the route has moved.
+| Experiment | Observation | Evidence |
+| --- | --- | --- |
+| Primary machine deleted | **99/99** synthetic payments reconciled. Replaying the batch inserted **0** rows. The standby became active **4.798 s** after confirmed deletion. | [Handoff record](last-writer/evidence/loss.json) |
+| Six blind repair races | Seven-way selection passed **5/6**, tying Boundary + compiler alone. The frozen patch passed **1/6**. The first prediction passed **0/6**. | [Race results](last-writer/REPORT.md) |
+| Learning from receipts | After one refusal, the learner passed **6/6** reruns. On three new rates drawn after the code freeze, it passed **3/3** against **2/3** for Boundary + compiler. | [New policies](last-writer/evidence/prospective/policies.json) · [Learner](last-writer/learn.mjs) |
 
-[Watch the live lab recording](immortal/immortal.mp4) · [Read the measurements](immortal/REPORT.md) · [Inspect the first recovery](immortal/evidence/a/1.json) · [Run the live console](immortal/LAB.md)
+The Last Writer covers **17 Points, 62 distinct VM restores and 7,936 probe evaluations**. Competing VMs share test inputs. The three new rates use the same schema and rule family.
 
-**Boxd results** · 30 verified recoveries · 240 restores · 10 controller restarts · 16,981 fresh payments reconciled. Median recovery took 53.26 seconds. The p95 gateway acknowledgement was 12.41 ms.
+The host-loss result comes from **one controlled deletion** in Frankfurt. Including the removal request, takeover took 5.898 s. The witness, standby and Boxd control plane survived. HTTP 202 confirms durable admission only. Physical host separation and cross-region recovery remain untested. The operator signed the evidence. Boxd provided no independent attestation.
 
-## Try the four-crash experiment
+## Verify locally
 
-Open the replay and choose **Explore four controller crashes**. Step through five successive processes. The first dies before any checkpoint exists. The fourth dies immediately after activation. The fifth reads the actual Virtax route and writer states and verifies the result without activating twice.
-
-[Read the two supplemental runs](immortal/REPORT.md#supplemental-experiment--four-deaths-in-one-handoff) · [Inspect the model input from the live guest](immortal/evidence/stress/outside/observed.json) · [Examine all five process decisions](immortal/evidence/stress/outside/incident.json)
-
-The 30-run benchmark uses a fixed proposal pool. The separate stress experiment generates fresh proposals from the faulty VM. It also exercises a gateway running outside the nested cluster with a single address for submission and status reads.
-
-## Start with incident 01
-
-1. Select **Code only**. All 64 future payments pass. The old invoices are still wrong.
-2. Compare **Qwen A** with **Qwen B**. Two plausible source patches behave differently under SQLite division. Open the generated SQL to see exactly which rows each proposal could touch.
-3. Inspect invoice **169002** in the forensic view. The original VM charged 344,955 cents. The independent invoice reference requires 344,956. Enter **169001** to see a protected fixed-rate invoice.
-4. Open the route evidence. The promoted VM refused writes until checked, a stale replica was refused before fencing, and a separate injected failure forced rollback.
-
-## Rebuild the earlier four-crash replay
-
-Run with Node.js 24.24+ from the repository root. Open the generated HTML locally.
+Use Node.js 24.24+ and Python 3.11+ from the repository root. The checks run against recorded evidence without cloud credentials. Choose an unused output filename.
 
 ```sh
-cd immortal
-npm ci --omit=optional --ignore-scripts
-npm test
-npm run verify
-node export.mjs ../immortal-review.html
+(
+  set -e
+  cd immortal
+  npm ci --omit=optional --ignore-scripts
+  npm test
+  npm run verify
+  cd ../last-writer
+  node --test *.test.mjs
+  node verify.mjs
+  python3 independent.py
+  node export.mjs ../last-writer.html
+)
 ```
 
-The [implementation guide](immortal/README.md) separates queue acceptance from settlement, documents the operator signature and explains the four-host experiment. This is a synthetic, single-writer recovery lab. The model generates bounded JavaScript and SQL expressions. Each cluster runs independently.
+Open `last-writer.html` locally. The [independent Python verifier](last-writer/independent.py) lets you check the results alongside the [Node verifier](last-writer/verify.mjs). The [live lab guide](last-writer/LAB.md) documents the separate infrastructure and permissions needed for a real run.
 
 ## Earlier experiments
 
-| Edition | Question |
-| --- | --- |
-| [6.0 · PHOENIX](phoenix/) | Can a VM repair both application code and an existing SQLite ledger? |
-| [5.0 · The Multiverse Engine](V5.md) | How do 100 branches compare, and can an application recover across workers? |
-| [4.0 · The Counterfactual Debugger](debugger/) | Where did a pipeline first diverge? |
-| [3.1 · Championship Edition](https://github.com/zalana28/xorath/tree/v3.1.0) | Can a blind investigator find one edit among a million transactions? |
+The [original IMMORTAL benchmark](immortal/REPORT.md) recorded 30 recoveries, 240 restores and 16,981 fresh payments using a fixed proposal pool. Two further runs interrupted four successive controllers during one handoff each. [Replay the crashes](https://zalana28.github.io/xorath/immortal/) or [inspect the five controller decisions](immortal/evidence/stress/outside/incident.json). These runs are separate from the counts above.
 
-The original [Forkline replay](demo/index.html), [video](demo/video/forkline.mp4) and root toolchain remain available. The new lab is self-contained under [immortal/](immortal/).
+| Edition | Question | Explore |
+| --- | --- | --- |
+| [6.0 · PHOENIX](phoenix/) | Can one repair fix application code and an existing SQLite ledger? | [Replay](https://zalana28.github.io/xorath/phoenix/) |
+| [5.0 · The Multiverse Engine](V5.md) | How do 100 VM branches compare? | [Replay](https://zalana28.github.io/xorath/multiverse/) · [Release](https://github.com/zalana28/xorath/releases/tag/v5.0.0) |
+| [4.0 · The Counterfactual Debugger](debugger/) | Where did a data pipeline first diverge? | [Source at v4](https://github.com/zalana28/xorath/tree/3878a859781565edf4aaee9a6dc0d530b14aa975/debugger) |
+| [3.1 · Championship Edition](https://github.com/zalana28/xorath/releases/tag/v3.1.0) | Can 19 yes-or-no questions locate one edit in a million transactions? | [Replay](https://zalana28.github.io/xorath/forkline/) · [Video](https://zalana28.github.io/xorath/video/) |

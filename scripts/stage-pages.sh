@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Run from a clean checkout after installing the root Playwright dependency.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+test ! -e _site || { echo "Choose a clean checkout without _site" >&2; exit 1; }
+mkdir -p _site/{forkline,immortal,watch,video,phoenix,multiverse}
+cp demo/index.html _site/forkline/
+cp demo/video/{index.html,poster.jpg,forkline.mp4} _site/video/
+cp jury/{index.html,preview.png,last-writer.mp4} immortal/{font.css,OFL.txt} _site/watch/
+cp immortal/immortal.mp4 _site/
+(
+  cd immortal
+  npm ci --omit=optional --ignore-scripts
+  npm test
+  node verify.mjs
+  node export.mjs ../_site/immortal/index.html
+)
+node immortal/browser.cjs _site/immortal/index.html
+(
+  cd last-writer
+  node --test *.test.mjs
+  node verify.mjs
+  python3 independent.py
+  node export.mjs ../_site/index.html
+)
+(
+  cd phoenix
+  npm ci --omit=optional --ignore-scripts
+  node verify.mjs
+  node export.mjs ../_site/phoenix/index.html
+)
+(
+  cd multiverse
+  npm ci --ignore-scripts
+  node cli.mjs verify evidence
+  node cli.mjs export evidence ../_site/multiverse/index.html
+)
+# Only add navigation to web copies. The signed engines and offline exports stay unchanged.
+node scripts/pages-nav.mjs
+node last-writer/browser.cjs _site/index.html
