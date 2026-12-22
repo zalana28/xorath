@@ -1,0 +1,121 @@
+Base disk scope ph-798b9f3a-5cb0-4041-8097-b582c8a481a2
+Inventory scope ph-6faa4dc1-d97c-4819-9809-9fc06f8329c7
+13 14159.46 Captured pnt_bbd276df09dab646bdde
+13 50488.69 reconcile mch_e55fae466bbda8ae5bad 0 50
+13 54828.06 code mch_bdf96048591bf11fd83a 1000 0
+13 54997.55 rollback mch_6eaa2da76cc56d4957a3 1000 48
+13 54998.73 joint mch_6dcedcc5133c6c3e08e2 0 0
+13 55160.49 restart mch_91c264ae3bd76123ca14 1000 50
+13 60446.92 repeat mch_36e7e5b86ab6741589a1 0 0
+13 62417.97 Replayed 10000
+13 62751.43 Promoted mch_6dcedcc5133c6c3e08e2
+13 73170.21 Failback verified
+13 74726 Hibernated mch_6e405878c1c4be8613e1
+13 77255.01 Read-only original confirmed
+Inventory empty ph-6faa4dc1-d97c-4819-9809-9fc06f8329c7
+PASS 13 77730.8
+Inventory scope ph-fcb2a038-5c8b-4856-92ad-84a60765b176
+14 13166.69 Captured pnt_9aac3b40166b2fed5983
+14 40220.61 reconcile mch_3842d88b4d4831c97cdd 0 50
+14 42473.77 restart mch_178bf495d945e8be4b4d 1000 50
+14 43348.77 joint mch_c95c8839ae0bbb34ae8f 0 0
+14 43398.83 rollback mch_1c4cb76397fb346b7523 1000 48
+14 44009.89 code mch_8d1399e6c74c4c1add79 1000 0
+14 49521.23 repeat mch_ec55e7aeeda0ed0788c3 0 0
+14 51397.42 Replayed 10000
+14 51719.25 Promoted mch_c95c8839ae0bbb34ae8f
+14 52958.72 Failback verified
+14 54134.34 Hibernated mch_4d85aed57a98a7cff395
+14 56671.63 Read-only original confirmed
+Inventory empty ph-fcb2a038-5c8b-4856-92ad-84a60765b176
+PASS 14 57119.46
+Inventory scope ph-f6f43522-5d16-49cf-8009-2e655f0aeb94
+15 12351.28 Captured pnt_8ccdb91d601abca468be
+15 24254.62 reconcile mch_0b65ea12f8805fe69574 0 50
+15 37400.18 code mch_d1be432ad64c984ac808 1000 0
+15 38097.83 restart mch_724b5288688d1f03bbe1 1000 50
+15 38118.54 rollback mch_e0ce60ed3ce4a97579b4 1000 48
+15 38188.89 joint mch_1ca2468475389d0acc29 0 0
+15 44065.37 repeat mch_8bd19cb9e94b83da1ca4 0 0
+15 46200.62 Replayed 10000
+15 46515.15 Promoted mch_1ca2468475389d0acc29
+15 47676.74 Failback verified
+15 49225.56 Hibernated mch_403de85857820d017468
+15 52624.79 Read-only original confirmed
+Inventory empty ph-f6f43522-5d16-49cf-8009-2e655f0aeb94
+PASS 15 53068.53
+Inventory scope ph-afc428a6-4d8b-46e5-8aaa-ce6ec7137773
+16 11186.42 Captured pnt_1235607083089f742fe4
+16 24848.6 reconcile mch_bd7a57e848c948e40a96 0 50
+16 37547.55 restart mch_1e0c1676d6f0cecda9f4 1000 50
+16 39441.76 joint mch_86aead995f8b308ee758 0 0
+16 39738.11 rollback mch_adaac44f5e200d696b4e 1000 48
+16 39971.55 code mch_792c5f393a690efd68ca 1000 0
+16 45670.29 repeat mch_a8738ca49077206ad733 0 0
+16 47788.43 Replayed 10000
+16 48154.83 Promoted mch_86aead995f8b308ee758
+16 49364.19 Failback verified
+16 50737.31 Hibernated mch_be2d7a592b1705cb0bb8
+16 53294.14 Read-only original confirmed
+Inventory empty ph-afc428a6-4d8b-46e5-8aaa-ce6ec7137773
+PASS 16 53718.23
+Inventory scope ph-c8b3a4c8-8e16-4906-b49c-0b9328520a4e
+17 12113.14 Captured pnt_4e449f3d9d6389713939
+17 24744.94 reconcile mch_f5dcf47721499c9381eb 0 50
+17 32554.55 restart mch_fc959230657438c62f84 1000 50
+17 33165.05 rollback mch_03fcee7773f9720438c7 1000 48
+17 33491.2 code mch_4e6f06d569210dcd0928 1000 0
+17 34292.79 joint mch_1408ee63716b6e1cae87 0 0
+17 41987.04 repeat mch_93357c46c78b985dae3f 0 0
+17 43959.15 Replayed 10000
+17 44257.72 Promoted mch_1408ee63716b6e1cae87
+17 45717.43 Failback verified
+17 47235.56 Hibernated mch_eb64a39617595f915fd2
+17 49836.98 Read-only original confirmed
+Inventory empty ph-c8b3a4c8-8e16-4906-b49c-0b9328520a4e
+PASS 17 50237.76
+Inventory scope ph-74ff41df-f0ce-4e16-8f29-4fb99eadefad
+18 13134.59 Captured pnt_928bc6ce8f057809e59e
+18 32546.69 reconcile mch_b5f66970ef49a332b63e 0 50
+18 35634.62 joint mch_3eda13f17098248cf25b 0 0
+18 35889.51 code mch_c4d91ac2d53a86d4fabe 1000 0
+18 36634.62 rollback mch_2b50e89206f978874a99 1000 48
+18 36792.94 restart mch_5f1600771c14a2b01abc 1000 50
+18 43209.46 repeat mch_fb1e05e3dd868c3466b9 0 0
+18 45627.41 Replayed 10000
+18 45942.71 Promoted mch_3eda13f17098248cf25b
+18 47338.22 Failback verified
+18 48895.94 Hibernated mch_2b1f571c21e6274d51ab
+18 51864.93 Read-only original confirmed
+Inventory empty ph-74ff41df-f0ce-4e16-8f29-4fb99eadefad
+PASS 18 52300.56
+Inventory scope ph-d752e85d-f358-4adb-9577-8ce4fab57a4a
+19 12912.9 Captured pnt_fe48a4f50973fd4975cd
+19 42145.89 reconcile mch_a7498acbfa1d7d272095 0 50
+19 44742.42 joint mch_fcab08005042df4a8dad 0 0
+19 45005.29 restart mch_4271be799df6b7afffea 1000 50
+19 45139.41 code mch_dc208721e4613a706f40 1000 0
+19 45177.39 rollback mch_79ce403adcd40bf282de 1000 48
+19 51079.17 repeat mch_fb64eebda7c08dc1e18c 0 0
+19 53121 Replayed 10000
+19 53447.19 Promoted mch_fcab08005042df4a8dad
+19 61809.63 Failback verified
+19 63233.05 Hibernated mch_bf0e965a0a53fb356959
+19 65781.87 Read-only original confirmed
+Inventory empty ph-d752e85d-f358-4adb-9577-8ce4fab57a4a
+PASS 19 66248.4
+Inventory scope ph-c9f4d5e9-409d-4fb2-9b08-23677e471057
+20 12189.39 Captured pnt_b5c52eb1be2799845b70
+20 37301.56 reconcile mch_988a3f4baf624e6dcba8 0 50
+20 43243.37 restart mch_b03611d6ee09e77ac6e0 1000 50
+20 44547.89 rollback mch_d570fce6482057ff6c92 1000 48
+20 44671.98 joint mch_bd1445824d0c3b06a8b3 0 0
+20 44709.71 code mch_d6238a60e12bee386268 1000 0
+20 51706.52 repeat mch_3ab56227073cd8fc9a24 0 0
+20 53987.03 Replayed 10000
+20 54308.91 Promoted mch_bd1445824d0c3b06a8b3
+20 57317.84 Failback verified
+20 58795.53 Hibernated mch_2a22dadd9a871956416c
+20 61648.76 Read-only original confirmed
+Inventory empty ph-c9f4d5e9-409d-4fb2-9b08-23677e471057
+PASS 20 62056.02

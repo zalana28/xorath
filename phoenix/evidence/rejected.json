@@ -1,0 +1,64 @@
+[
+  {
+    "i": 0,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function fee(amount) {\n  return Math.floor(amount / 100);\n}\n\nOutput only return EXPRESSION; using amount and Math.ceil, Math.round or Math.floor if needed.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\n",
+    "reply": "return Math.ceil(amount / 100);",
+    "expr": "Math.ceil(amount / 100)"
+  },
+  {
+    "i": 1,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function total(amount, fee, rebate) {\n  return amount - fee - rebate;\n}\n\nOutput only return EXPRESSION; using amount, fee, rebate and Math.ceil, Math.round or Math.floor if needed.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\n",
+    "reply": "return Math.ceil(amount + fee - rebate);",
+    "expr": "Math.ceil(amount + fee - rebate)"
+  },
+  {
+    "i": 2,
+    "k": 0,
+    "prompt": "Write a SQLite expression to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\n",
+    "reply": "`CEIL(amount / 100.0)`",
+    "expr": "`CEIL(amount / 100.0)`",
+    "rejected": "Previous attempt `CEIL(amount / 100.0)` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again."
+  },
+  {
+    "i": 2,
+    "k": 1,
+    "prompt": "Write a SQLite expression to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nPrevious attempt `CEIL(amount / 100.0)` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again.",
+    "reply": "`CEIL(amount / 100.0) + (amount % 100) / 100`",
+    "expr": "`CEIL(amount / 100.0) + (amount % 100) / 100`",
+    "rejected": "Previous attempt `CEIL(amount / 100.0) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again."
+  },
+  {
+    "i": 2,
+    "k": 2,
+    "prompt": "Write a SQLite expression to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nPrevious attempt `CEIL(amount / 100.0) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again.",
+    "reply": "`CEIL(amount / 100.0) + (amount % 100) / 100`",
+    "expr": "`CEIL(amount / 100.0) + (amount % 100) / 100`",
+    "rejected": "Previous attempt `CEIL(amount / 100.0) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again."
+  },
+  {
+    "i": 2,
+    "k": 3,
+    "prompt": "Write a SQLite expression to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nPrevious attempt `CEIL(amount / 100.0) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again.",
+    "reply": "`CEIL(amount / 100.0) + (amount % 100) / 100`",
+    "expr": "`CEIL(amount / 100.0) + (amount % 100) / 100`",
+    "rejected": "Previous attempt `CEIL(amount / 100.0) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again."
+  },
+  {
+    "i": 2,
+    "k": 4,
+    "prompt": "Write a SQLite expression to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nPrevious attempt `CEIL(amount / 100.0) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again.",
+    "reply": "`CEIL(amount / 100) + (amount % 100) / 100`",
+    "expr": "`CEIL(amount / 100) + (amount % 100) / 100`",
+    "rejected": "Previous attempt `CEIL(amount / 100) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again."
+  },
+  {
+    "i": 2,
+    "k": 5,
+    "prompt": "Write a SQLite expression to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nPrevious attempt `CEIL(amount / 100) + (amount % 100) / 100` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again.",
+    "reply": "`CEIL((amount / 100) + (amount % 100) / 100) + 1`",
+    "expr": "`CEIL((amount / 100) + (amount % 100) / 100) + 1`",
+    "rejected": "Previous attempt `CEIL((amount / 100) + (amount % 100) / 100) + 1` failed. The expression evaluated to a falsy value:\n\n  assert(typeof expr==='string'&& expr.length<=128 && /^[a-zA-Z0-9 Try again."
+  }
+]

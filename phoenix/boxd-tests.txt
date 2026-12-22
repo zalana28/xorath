@@ -1,0 +1,50 @@
+
+added 36 packages in 880ms
+
+> @xorath/phoenix@6.0.0 test
+> node --test *.test.mjs
+
+✔ verifies the signed file set and refuses key substitution (5.705921ms)
+✔ checks the complete first incident independently (62.9024ms)
+✔ detects reused VM (45.781175ms)
+✔ detects shared network (42.569506ms)
+✔ detects replaced module (45.068096ms)
+✔ detects stale Point (44.021573ms)
+✔ detects falsified integrity (45.108037ms)
+✔ detects lost journal row (45.534602ms)
+✔ detects misreported canary (46.826569ms)
+✔ detects unfenced primary (46.664316ms)
+✔ detects wrong HTTP responder (59.191284ms)
+✔ detects missing replay ID (51.225583ms)
+✔ detects duplicate accepted twice (43.480116ms)
+✔ detects writable forensic service (44.291577ms)
+✔ detects wrong wake hook (44.063844ms)
+✔ detects missing cleanup (43.905431ms)
+✔ nearest-rank latency summaries do not change input order (0.234713ms)
+✔ stale route was fenced and service returned to current replica (34.920918ms)
+✔ applies both model edits and SQL statements to independent examples (9.783983ms)
+✔ rejects model statements outside the repair grammar (6.213869ms)
+✔ rejects unrelated columns, comments, subqueries, DDL and external access (1.433918ms)
+✔ rejects integer truncation and incorrect rounding (2.601343ms)
+✔ rejects a substituted migration before executing it (2.831565ms)
+✔ conflicting ID rolls back its entire batch on disk (2.170168ms)
+✔ validates ID, money bounds, and batch size (1.248876ms)
+✔ durable HTTP queue persists all 10k transactions across reopen (140.764808ms)
+✔ explains each failed safety gate independently (0.365186ms)
+✔ full ledger hash depends on every payment and the incident seed (55.108743ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 837.266237
+97dd817868afaae123cb17cc0e4f4f23838d04f1efed46527d14d3527a4edccb  ../standalone.html
+18320fa7e9939ed8dd32b4b56f39add8a8c03df8beea5256d178a6b63411ffd8  ../summary.json
+
+320 offline, actions, keyboard, export and layout passed
+375 offline, actions, keyboard, export and layout passed
+768 offline, actions, keyboard, export and layout passed
+1024 offline, actions, keyboard, export and layout passed
+1440 offline, actions, keyboard, export and layout passed

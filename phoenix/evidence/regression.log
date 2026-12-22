@@ -1,0 +1,113 @@
+added 35 packages in 840ms
+
+> @xorath/forkline@4.0.0 test
+> node --test tests.mjs
+
+✔ finds rounding error in all four channels (1.174559ms)
+✔ no false positive on identical code (128.843427ms)
+✔ transient divergence, escaped JSON pointer, last row convergence (128.123687ms)
+✔ rejects unstable controls (1.377207ms)
+✔ rejects mismatched memory commitment (0.744969ms)
+✔ rejects invalid boundaries and backend (0.386105ms)
+✔ guest exception aborts experiment (92.766511ms)
+✔ no symlinks in artifacts (83.672181ms)
+✔ signature, payload, key substitution and trailing junk (10.203935ms)
+✔ reproduce all three signed Boxd traces locally from published inputs (556.560802ms)
+✔ reject duplicated networks and missing lifecycle events (1.410037ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1249.676868
+
+added 35 packages in 825ms
+
+> @xorath/multiverse@5.0.0 test
+> node --test tests.mjs
+
+✔ independent resource counts and lifecycle bindings (0.953754ms)
+✔ every agent faces every scenario once (0.162336ms)
+✔ reproduce all 100 traces using generated policies (35.222509ms)
+✔ failure and selected repair (1.3403ms)
+✔ alternate order and rewind guard (1.685525ms)
+✔ modified repair cannot execute (1.110754ms)
+✔ wrong issuer and tampering (9.964481ms)
+✔ reject invalid disk (27.286522ms)
+✔ reject invalid hook (34.48043ms)
+✔ reject invalid marker (44.638108ms)
+✔ reject invalid source (24.858772ms)
+✔ reject invalid fault (24.022125ms)
+✔ reject invalid winner (105.005341ms)
+✔ reject invalid trace (30.920375ms)
+✔ reject invalid score (33.396992ms)
+✔ reject invalid cost (27.076253ms)
+✔ reject invalid incomplete (25.240781ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 655.571107
+✔ signed receipts for two separate Points (0.739781ms)
+✔ modified payload and issuer substitution (2.402891ms)
+✔ reject application swap (1.024884ms)
+✔ reject missing repeat (2.473959ms)
+✔ reject invalid disk (4.036286ms)
+✔ reject recovery state (0.820183ms)
+✔ reject lost event (1.339731ms)
+✔ reject source change (0.938632ms)
+✔ reject missing rollback (0.987147ms)
+✔ reject invalid release (2.523498ms)
+✔ damaged source journal cannot overwrite either data file (351.134874ms)
+✔ SQLite content incident, failed canary, promotion and persistent writes (1975.491759ms)
+✔ rollback after the new process starts serving ordinary requests (460.666357ms)
+✔ no candidate passes, no switch and no parallel repair (205.835671ms)
+✔ in-flight requests drain on promotion (1041.270184ms)
+✔ timeout and oversized response fail closed (275.657208ms)
+✔ circuit opens after persistent faults (468.951703ms)
+✔ reject incomplete or malformed service contracts (6.695061ms)
+✔ watch entry point starts on loopback and releases service on SIGTERM (196.710722ms)
+✔ manifest-only recovery of Python HTTP server via watch CLI (1227.647947ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5963.869078
+
+added 1 package in 264ms
+
+> @xorath/autorepair@5.0.0 test
+> node --test *.test.mjs
+
+✔ verify signed artifacts and all lab observations (24.168747ms)
+✔ reject alternate signing key (3.429437ms)
+✔ all cent values 0..1000 across 0..100% vs integer arithmetic (32.660987ms)
+✔ shipping 0..5000 grams vs integer arithmetic (5.74094ms)
+✔ no import, extra declarations, loops or effects in returned expression (8.775859ms)
+✔ healthy project has no repair trigger (0.390082ms)
+✔ reject duplicate VM (1.014758ms)
+✔ reject wrong state (0.411464ms)
+✔ reject unapproved code (0.372054ms)
+✔ reject failed repeat (0.437632ms)
+✔ reject missing hook (0.568181ms)
+✔ reject stale recovery (0.818429ms)
+✔ reject ledger mismatch (0.590955ms)
+✔ reject false acknowledgment (0.706871ms)
+✔ reject bad price (0.274747ms)
+✔ reject wrong release (0.356571ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.340035
