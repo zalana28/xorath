@@ -1,0 +1,40 @@
+Base disk scope im-4ea19c77-0c47-43ac-8af8-29430ba82a73
+Inventory scope im-8b5cbcb4-9d97-496f-af48-c98a8a79a8ce
+Started dollars Point pnt_3b4ee43d83dae4d6e947 damaged 739
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED db1396ff57ce28e2b6478f65af54560be2e9851f7ff90d078d6f4e3d704f4013 31272.88
+1 5 First + compiler Ledger mismatch,Hidden probes
+1 1 Frozen Qwen B eligible
+1 6 Boundary + compiler eligible
+1 0 Restart Ledger mismatch,Hidden probes
+1 4 Precision prompt Ledger mismatch,Hidden probes
+1 2 First prediction Ledger mismatch,Hidden probes
+1 3 Boundary prompt Ledger mismatch
+Inventory empty im-8b5cbcb4-9d97-496f-af48-c98a8a79a8ce
+COMPLETE 1 1 86918.83
+Inventory scope im-5c67e935-265a-480d-a28d-e33e5a7e065d
+Completed blocks Point pnt_1fe93da616a63a01fa10 damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED 02194311bf132780e836d21b40b33963b44bac8a40e5984359ec78db27ff778d 32451.93
+3 3 Boundary prompt eligible
+3 0 Restart Ledger mismatch,Hidden probes
+3 5 First + compiler Ledger mismatch,Hidden probes
+3 1 Frozen Qwen B Ledger mismatch,Hidden probes
+3 6 Boundary + compiler eligible
+3 4 Precision prompt Ledger mismatch,Hidden probes
+3 2 First prediction Hidden probes
+Inventory empty im-5c67e935-265a-480d-a28d-e33e5a7e065d
+COMPLETE 3 3 82894.16
+Inventory scope im-76b71eee-716f-4ed2-8c73-7693cd5d2da8
+Wholesale Point pnt_3fb7c9d6c42a5d3b1e19 damaged 738
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+LOCKED 72b43073a6159d90a7bdb42c2a47a1630d7026e6fb7319304cc8c196cfbc827b 30239.13
+5 4 Precision prompt Ledger mismatch,Hidden probes
+5 1 Frozen Qwen B Ledger mismatch,Hidden probes
+5 6 Boundary + compiler eligible
+5 2 First prediction Ledger mismatch,Hidden probes
+5 5 First + compiler Ledger mismatch,Hidden probes
+5 0 Restart Ledger mismatch,Hidden probes
+5 3 Boundary prompt Ledger mismatch
+Inventory empty im-76b71eee-716f-4ed2-8c73-7693cd5d2da8
+COMPLETE 5 6 76859.85

@@ -22,3 +22,11 @@ Extend commit `7dee93f` alongside its signed package. Preserve every prior imple
 5. Stop and remove test resources, check provider inventory, and report costs and unproven claims.
 
 The retained demo is for hackathon evaluation. An open research question is whether additional proposals help beyond one new prediction. There is no presumption that they do.
+
+## Amendment after opening the six results
+
+The nearest-block case had no valid candidate. Keep the refusal in the original cohort. Run a separate follow-up on all six cases. Learn a rounding operator from sixteen authenticated healthy rows and denominators extracted from the live model, without providing pricing terms to the learner. Reject ambiguous fits. Use fresh Points and fresh probes disjoint from the initial probes. This is a post-hoc experiment and cannot turn an initial failure into an initial pass. The host trial uses the original eligible half-dollar branch.
+
+## Prospective validation
+
+Freeze the learner, compiler, prompts and evaluator before drawing three more block sizes. One new policy each uses round, floor or ceil. Draw all sizes on the Boxd standby from non-overlapping ranges of even numbers excluding previous policies. For each new Point compare frozen B, the first raw prediction, the best compiler strategy from the original cohort and the unchanged learner with fresh model generations. Count every refusal. Treat this as a separate, small validation cohort.
