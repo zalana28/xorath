@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
 import { cluster } from "./infra.mjs";
 import { lease } from "./gateway.mjs";
+import { discover, confirmActive } from "./discovery.mjs";
 import { transfer } from "./cutover.mjs";
 import assert from "node:assert/strict";
 const dir = process.argv[2],
@@ -22,25 +23,33 @@ try {
   });
   const from = await ref(job.from),
     to = await ref(job.to);
-  const resume = existsSync(dir + "/interrupted");
-  const interrupted = resume ? load("interrupted") : null;
-  if (resume) {
-    assert.equal(interrupted.to, to.vm.id);
-    assert.equal(interrupted.from, from.vm.id);
-    assert.equal(interrupted.digest, job.digest);
-    assert.equal((await x.c.port.get(job.port)).to.machine, to.vm.id);
-  }
-  // SQLite serializes controllers even across abrupt process death.
+  const actual = await discover(x, job, from, to);
+  if (process.send)
+    await new Promise((resolve, reject) =>
+      process.send(actual, (e) => (e ? reject(e) : resolve())),
+    );
+  const resume = actual.action !== "start";
+  // This file is evidence only. Recovery depends on the observed route and both writers.
+  const interrupted = existsSync(dir + "/interrupted")
+    ? load("interrupted")
+    : null;
   assert.throws(() => lease(dir + "/controller.lock"), /locked/);
-  const decision = await transfer(x, from, to, job.digest, {
-    resume,
-    checkpoint: (r) => {
-      if (job.crash && !resume) {
-        save("interrupted", r);
-        process.kill(process.pid, "SIGKILL");
-      }
-    },
-  });
+  function interrupt(phase) {
+    if (process.argv[3] === phase) process.kill(process.pid, "SIGKILL");
+  }
+  const decision =
+    actual.action === "confirm-active"
+      ? await confirmActive(x, job, from, to)
+      : await transfer(x, from, to, job.digest, {
+          resume,
+          interrupt,
+          checkpoint: (r) => {
+            if (process.argv[3] === "network-audit") {
+              save("interrupted", r);
+              interrupt("network-audit");
+            }
+          },
+        });
   save("decision", {
     decision,
     interrupted,

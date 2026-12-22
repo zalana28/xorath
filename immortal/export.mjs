@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { json, model, check } from "./audit.mjs";
+import { stress, model, check } from "./audit.mjs";
 import { load, summarize } from "./verify.mjs";
 import { fixture } from "./contract.mjs";
 export function pack(r, folder) {
@@ -13,7 +13,10 @@ export function render(runs) {
   const read = (f) => readFileSync(f, "utf8");
   const records = {
     summary: summarize(runs),
-    runs: runs.map((r) => pack(r, "evidence/" + r.lab + "/model")),
+    runs: [
+      ...runs.map((r) => pack(r, "evidence/" + r.lab + "/model")),
+      pack({ ...stress("outside"), lab: "d" }, "evidence/stress/outside/model"),
+    ],
   };
   return read("report.html")
     .replace("/*FONTS*/", () => read("font.css"))

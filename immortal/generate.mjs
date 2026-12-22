@@ -1,3 +1,4 @@
+import { extract } from "./policy.mjs";
 import { getLlama, LlamaChatSession } from "node-llama-cpp";
 import {
   readFileSync,
@@ -8,7 +9,8 @@ import {
 import { createHash } from "node:crypto";
 import { jobs, statement, moduleText, compile } from "./policy.mjs";
 import assert from "node:assert/strict";
-const [modelPath, out] = process.argv.slice(2);
+const [modelPath, out, observedPath] = process.argv.slice(2);
+const observed = observedPath ? JSON.parse(readFileSync(observedPath)) : null;
 const spec = JSON.parse(readFileSync("model.json"));
 const hash = createHash("sha256");
 for await (const chunk of createReadStream(modelPath)) hash.update(chunk);
@@ -24,7 +26,9 @@ try {
     const expressions = [];
     for (let i = 0; i < 4; i++) {
       const [name, args, contract] = jobs[i % 2];
-      const broken = readFileSync("broken/" + name + ".mjs", "utf8");
+      const broken = observed
+        ? observed.code[name]
+        : readFileSync("broken/" + name + ".mjs", "utf8");
       let hint = "";
       for (let k = 0; k < 6; k++) {
         const prompt =
@@ -44,12 +48,22 @@ try {
           "\n" +
           contract +
           "\n" +
-          [
-            "",
-            "When dividing in SQLite always use a .0 suffix on the denominator, e.g. 12.0. Use CEIL.",
-            "Use the shortest possible expression. Avoid rounding whole-number sums.",
-            "Prefer ROUND(x, 0) for total only, use 100.0 for any SQLite denominator.",
-          ][variant] +
+          (observed
+            ? "Observed failures [id,amount,rebate,fee,total]: " +
+              JSON.stringify(observed.failures) +
+              "\n" +
+              [
+                "Prefer a direct translation.",
+                "Account for SQLite integer operands. Preserve non-integral intermediate values.",
+                "Keep whole-number totals exact. Use a fractional rate when appropriate.",
+                "Avoid truncation using a floating point divisor for fractional calculations.",
+              ][variant]
+            : [
+                "",
+                "When dividing in SQLite always use a .0 suffix on the denominator, e.g. 12.0. Use CEIL.",
+                "Use the shortest possible expression. Avoid rounding whole-number sums.",
+                "Prefer ROUND(x, 0) for total only, use 100.0 for any SQLite denominator.",
+              ][variant]) +
           "\n" +
           hint;
         const s = ctx.getSequence();
@@ -64,14 +78,7 @@ try {
             maxTokens: 100,
             seed: 31 + k + 10 * variant,
           });
-          let expr =
-            i < 2
-              ? reply.match(/return\s+([^;\n]+)/)?.[1]
-              : reply
-                  .replace(/^```\w*\s*/, "")
-                  .split(/[;\n]/)[0]
-                  .replace(/^(?:UPDATE payments SET )?\w+\s*=\s*/i, "");
-          expr = expr?.trim().replace(/^`([^`]+)`$/, "$1");
+          const expr = extract(i, reply);
           const attempt = { variant, i, k, prompt, reply, expr };
           attempts.push(attempt);
           console.log(i, k, expr);

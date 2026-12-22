@@ -8,6 +8,14 @@ A payments service is returning HTTP 200 and issuing incorrect invoices. XØRATH
 
 **Boxd results** · 30 verified recoveries · 240 restores · 10 controller restarts · 16,981 fresh payments reconciled. Median recovery took 53.26 seconds. The p95 gateway acknowledgement was 12.41 ms.
 
+## Try the four-crash experiment
+
+Open the replay and choose **Explore four controller crashes**. Step through five successive processes. The first dies before any checkpoint exists. The fourth dies immediately after activation. The fifth reads the actual Virtax route and writer states and verifies the result without activating twice.
+
+[Read the two supplemental runs](immortal/REPORT.md#supplemental-experiment--four-deaths-in-one-handoff) · [Inspect the model input from the live guest](immortal/evidence/stress/outside/observed.json) · [Examine all five process decisions](immortal/evidence/stress/outside/incident.json)
+
+The 30-run benchmark uses a fixed proposal pool. The separate stress experiment generates fresh proposals from the faulty VM. It also exercises a gateway running outside the nested cluster with a single address for submission and status reads.
+
 ## Start with incident 01
 
 1. Select **Code only**. All 64 future payments pass. The old invoices are still wrong.

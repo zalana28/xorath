@@ -1,0 +1,130 @@
+[
+  {
+    "variant": 0,
+    "i": 0,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function fee(amount) {\n  return Math.round(amount / 100);\n}\n\nOutput only return EXPRESSION; using amount and Math.ceil, Math.round or Math.floor if needed.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nPrefer a direct translation.\n",
+    "reply": "return Math.ceil(amount / 100);",
+    "expr": "Math.ceil(amount / 100)"
+  },
+  {
+    "variant": 0,
+    "i": 1,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function total(amount, fee, rebate) {\n  return amount - fee - rebate;\n}\n\nOutput only return EXPRESSION; using amount, fee, rebate and Math.ceil, Math.round or Math.floor if needed.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nPrefer a direct translation.\n",
+    "reply": "return amount + fee - rebate;",
+    "expr": "amount + fee - rebate"
+  },
+  {
+    "variant": 0,
+    "i": 2,
+    "k": 0,
+    "prompt": "Translate JavaScript Math.ceil(amount / 100) to SQLite to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nPrefer a direct translation.\n",
+    "reply": "`CEIL(amount / 100)`",
+    "expr": "CEIL(amount / 100)"
+  },
+  {
+    "variant": 0,
+    "i": 3,
+    "k": 0,
+    "prompt": "Translate JavaScript amount + fee - rebate to SQLite to repair the total column of payments using only columns amount, fee, rebate. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nPrefer a direct translation.\n",
+    "reply": "`total = amount + fee - rebate`",
+    "expr": "amount + fee - rebate"
+  },
+  {
+    "variant": 1,
+    "i": 0,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function fee(amount) {\n  return Math.round(amount / 100);\n}\n\nOutput only return EXPRESSION; using amount and Math.ceil, Math.round or Math.floor if needed.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAccount for SQLite integer operands. Preserve non-integral intermediate values.\n",
+    "reply": "return Math.ceil(amount / 100);",
+    "expr": "Math.ceil(amount / 100)"
+  },
+  {
+    "variant": 1,
+    "i": 1,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function total(amount, fee, rebate) {\n  return amount - fee - rebate;\n}\n\nOutput only return EXPRESSION; using amount, fee, rebate and Math.ceil, Math.round or Math.floor if needed.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAccount for SQLite integer operands. Preserve non-integral intermediate values.\n",
+    "reply": "return Math.ceil(amount + fee - rebate);",
+    "expr": "Math.ceil(amount + fee - rebate)"
+  },
+  {
+    "variant": 1,
+    "i": 2,
+    "k": 0,
+    "prompt": "Translate JavaScript Math.ceil(amount / 100) to SQLite to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAccount for SQLite integer operands. Preserve non-integral intermediate values.\n",
+    "reply": "`CEIL(amount / 100)`",
+    "expr": "CEIL(amount / 100)"
+  },
+  {
+    "variant": 1,
+    "i": 3,
+    "k": 0,
+    "prompt": "Translate JavaScript Math.ceil(amount + fee - rebate) to SQLite to repair the total column of payments using only columns amount, fee, rebate. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAccount for SQLite integer operands. Preserve non-integral intermediate values.\n",
+    "reply": "`CEIL((amount + fee - rebate) / 1)`",
+    "expr": "CEIL((amount + fee - rebate) / 1)"
+  },
+  {
+    "variant": 2,
+    "i": 0,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function fee(amount) {\n  return Math.round(amount / 100);\n}\n\nOutput only return EXPRESSION; using amount and Math.ceil, Math.round or Math.floor if needed.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nKeep whole-number totals exact. Use a fractional rate when appropriate.\n",
+    "reply": "return Math.ceil(amount / 100);",
+    "expr": "Math.ceil(amount / 100)"
+  },
+  {
+    "variant": 2,
+    "i": 1,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function total(amount, fee, rebate) {\n  return amount - fee - rebate;\n}\n\nOutput only return EXPRESSION; using amount, fee, rebate and Math.ceil, Math.round or Math.floor if needed.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nKeep whole-number totals exact. Use a fractional rate when appropriate.\n",
+    "reply": "return Math.ceil(amount + fee - rebate);",
+    "expr": "Math.ceil(amount + fee - rebate)"
+  },
+  {
+    "variant": 2,
+    "i": 2,
+    "k": 0,
+    "prompt": "Translate JavaScript Math.ceil(amount / 100) to SQLite to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nKeep whole-number totals exact. Use a fractional rate when appropriate.\n",
+    "reply": "`CEIL(amount / 100.0)`",
+    "expr": "CEIL(amount / 100.0)"
+  },
+  {
+    "variant": 2,
+    "i": 3,
+    "k": 0,
+    "prompt": "Translate JavaScript Math.ceil(amount + fee - rebate) to SQLite to repair the total column of payments using only columns amount, fee, rebate. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nKeep whole-number totals exact. Use a fractional rate when appropriate.\n",
+    "reply": "`ROUND(CEIL((amount + fee - rebate) * 100) / 100, 0)`",
+    "expr": "ROUND(CEIL((amount + fee - rebate) * 100) / 100, 0)"
+  },
+  {
+    "variant": 3,
+    "i": 0,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function fee(amount) {\n  return Math.round(amount / 100);\n}\n\nOutput only return EXPRESSION; using amount and Math.ceil, Math.round or Math.floor if needed.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAvoid truncation using a floating point divisor for fractional calculations.\n",
+    "reply": "return Math.ceil(amount / 100);",
+    "expr": "Math.ceil(amount / 100)"
+  },
+  {
+    "variant": 3,
+    "i": 1,
+    "k": 0,
+    "prompt": "Fix the following incorrect JavaScript code.\nexport function total(amount, fee, rebate) {\n  return amount - fee - rebate;\n}\n\nOutput only return EXPRESSION; using amount, fee, rebate and Math.ceil, Math.round or Math.floor if needed.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAvoid truncation using a floating point divisor for fractional calculations.\n",
+    "reply": "return Math.ceil((amount + fee) - rebate);",
+    "expr": "Math.ceil((amount + fee) - rebate)"
+  },
+  {
+    "variant": 3,
+    "i": 2,
+    "k": 0,
+    "prompt": "Translate JavaScript Math.ceil(amount / 100) to SQLite to repair the fee column of payments using only columns amount. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nCharge one cent for each started block of 100 cents of amount. Always round UP. Examples 99 gives 1, 101 gives 2, 200 gives 2.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAvoid truncation using a floating point divisor for fractional calculations.\n",
+    "reply": "ROUND(amount / 100.0, 0)",
+    "expr": "ROUND(amount / 100.0, 0)"
+  },
+  {
+    "variant": 3,
+    "i": 3,
+    "k": 0,
+    "prompt": "Translate JavaScript Math.ceil((amount + fee) - rebate) to SQLite to repair the total column of payments using only columns amount, fee, rebate. Use real division with decimal literals for fractions, CEIL for rounding up. No SELECT, no UPDATE. Output just the right hand side expression.\nThe customer pays the amount plus the fee minus the rebate. Example 100, 4, 3 gives 101.\nObserved failures [id,amount,rebate,fee,total]: [[500001,1,0,0,1],[500002,2,1,0,1],[500003,49,2,0,47]]\nAvoid truncation using a floating point divisor for fractional calculations.\n",
+    "reply": "ROUND((amount + fee) - rebate, 0)",
+    "expr": "ROUND((amount + fee) - rebate, 0)"
+  }
+]

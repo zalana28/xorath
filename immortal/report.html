@@ -382,6 +382,74 @@
           font-size: 19px;
         }
       }
+      @media (max-width: 550px) {
+        #compare table,
+        #compare tbody {
+          display: block;
+        }
+        #compare thead {
+          display: none;
+        }
+        #compare tr {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 4px 12px;
+          margin-top: 12px;
+        }
+        #compare td {
+          text-align: left;
+          padding: 7px 0;
+        }
+        #compare td:first-child {
+          grid-column: 1/-1;
+          font-weight: 650;
+        }
+        #compare td[data-field]::before {
+          content: attr(data-field);
+          display: block;
+          color: var(--dim);
+          font-size: 12px;
+        }
+      }
+      #stress {
+        margin-bottom: 20px;
+      }
+      #labJump {
+        padding: 7px 13px;
+        min-height: 36px;
+        color: var(--mint);
+      }
+      #states {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        margin-block: 16px;
+      }
+      #states button {
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #states button[aria-pressed="true"] {
+        background: #243b32;
+        border-color: var(--mint);
+      }
+      #states span {
+        font: 12px var(--mono);
+        display: block;
+        margin-bottom: 6px;
+      }
+      #explain {
+        color: var(--ink);
+      }
+      @media (max-width: 840px) {
+        #states {
+          grid-template-columns: 1fr 1fr;
+        }
+        #states button:last-child {
+          grid-column: 1/-1;
+        }
+      }
     </style>
   </head>
   <body>
@@ -400,6 +468,7 @@
           <path d="M31 1L36 6L31 11M31 15L36 20L31 25M31 29L36 34L31 39" /></svg
         >XØRATH <small>/</small> IMMORTAL
       </div>
+      <button id="labJump" hidden>Explore four controller crashes ↗</button>
       <div class="tag" id="stamp"></div>
     </header>
     <main>
@@ -415,6 +484,21 @@
         </div>
       </div>
       <div class="metrics" id="metrics"></div>
+      <section hidden id="stress">
+        <div class="row">
+          <h2>Four controllers died. The fifth found the writer.</h2>
+          <small>Lab D / separate stress test</small>
+        </div>
+        <p>
+          Select a process to see which writer and route it found at startup.
+        </p>
+        <div id="states"></div>
+        <p role="status" id="explain"></p>
+        <details>
+          <summary>View source, failed probes and gateway reads</summary>
+          <pre id="liveproof"></pre>
+        </details>
+      </section>
       <div class="layout">
         <section>
           <div class="row lead">
@@ -499,15 +583,82 @@
       data.runs.forEach((x, i) =>
         $("pick").add(
           new Option(
-            "#" +
-              String(x.seed).padStart(2, "0") +
-              "  /  " +
-              x.profile +
-              (x.controller.resume ? "  ·  crash" : ""),
+            x.edgeReads
+              ? "#05  /  Four crashes"
+              : "#" +
+                  String(x.seed).padStart(2, "0") +
+                  "  /  " +
+                  x.profile +
+                  (x.controller.resume ? "  ·  crash" : ""),
             i,
           ),
         ),
       );
+      const special = data.runs.findIndex((run) => run.edgeReads);
+      $("labJump").hidden = special < 0;
+      $("labJump").onclick = () => {
+        $("pick").value = String(special);
+        select();
+        $("stress").scrollIntoView({ block: "center" });
+      };
+      function showStress() {
+        $("stress").hidden = !r.edgeReads;
+        if (!r.edgeReads) return;
+        const c = r.controller,
+          labels = [
+            "Fence source",
+            "Point route",
+            "Audit target",
+            "Activate target",
+            "Confirm writer",
+          ];
+        const outcome = [
+          "The source was active. It was fenced before the crash. No checkpoint existed.",
+          "Both VMs were staged. The route still pointed at the source. The second process switched it and died.",
+          "Both VMs were staged. The route pointed to the new target. The third process audited it and died.",
+          "The target was still staged. Process four activated it and died before returning success.",
+          "The target was already active. Its digest and route matched, so the fifth process confirmed the existing writer without a second activation.",
+        ];
+        const buttons = c.discoveries.map((s, i) => {
+          const b = document.createElement("button");
+          b.innerHTML =
+            '<span class="' +
+            (i < 4 ? "bad" : "pass") +
+            '">0' +
+            (i + 1) +
+            " / " +
+            (i < 4 ? "SIGKILL" : "EXIT 0") +
+            "</span>" +
+            labels[i];
+          b.onclick = () => {
+            buttons.forEach((v, j) =>
+              v.setAttribute("aria-pressed", String(i === j)),
+            );
+            $("explain").textContent =
+              outcome[i] +
+              "  ·  " +
+              s.from +
+              " → " +
+              s.to +
+              "  /  route " +
+              s.route;
+          };
+          return b;
+        });
+        $("states").replaceChildren(...buttons);
+        buttons.at(-1).click();
+        $("liveproof").textContent = JSON.stringify(
+          {
+            input: r.observed,
+            modelTime: sec(r.inferenceMs),
+            pending: r.edgeReads.filter((x) => x.status === 202).length,
+            committedReads: r.edgeReads.filter((x) => x.status === 200),
+            discovery: c.discoveries,
+          },
+          null,
+          2,
+        );
+      }
       function detail(i) {
         idx = i;
         const t = r.trials[i],
@@ -567,7 +718,14 @@
                   .slice(1)
                   .map(
                     (v, i) =>
-                      '<td class="' +
+                      '<td data-field="' +
+                      [
+                        "Amount · cents",
+                        "Rebate · cents",
+                        "Fee · cents",
+                        "Total · cents",
+                      ][i] +
+                      '" class="' +
                       (a[i + 1] !== b[i + 1] ? (j ? "pass" : "bad") : "") +
                       '">' +
                       fmt(v) +
@@ -606,12 +764,16 @@
             ms(r.rollback.elapsedMs) + " after an injected failure",
           ],
           [
-            c.resume
-              ? "Controller killed and resumed"
-              : "Controller handoff complete",
-            c.resume
-              ? "SIGKILL after routing · checkpoint recovered"
-              : "Competing writer blocked",
+            c.decision.recoveredActive
+              ? "Four controllers killed"
+              : c.resume
+                ? "Controller killed and resumed"
+                : "Controller handoff complete",
+            c.decision.recoveredActive
+              ? "Fifth process verified the active writer"
+              : c.resume
+                ? "SIGKILL after routing · checkpoint recovered"
+                : "Competing writer blocked",
           ],
           [
             "Ledger verified",
@@ -647,6 +809,7 @@
         clearInterval(timer);
         timer = null;
         r = data.runs[+$("pick").value];
+        showStress();
         $("context").textContent =
           "Lab " +
           r.lab.toUpperCase() +
@@ -654,9 +817,10 @@
           String(r.seed).padStart(2, "0") +
           "  /  " +
           r.diagnosis.scope;
-        $("title").textContent = r.profile;
-        $("subtitle").textContent =
-          "One Virtax Point. Seven trials. One independent restore to confirm the repair.";
+        $("title").textContent = r.edgeReads ? "Kill the healer" : r.profile;
+        $("subtitle").textContent = r.edgeReads
+          ? "Live VM source, fresh model inference and an external payment gateway."
+          : "One Virtax Point. Seven trials. One independent restore to confirm the repair.";
         $("metrics").innerHTML = [
           ["Affected invoices", fmt(r.diagnosis.ids.length)],
           ["Accepted payments", fmt(r.gateway.accepted)],

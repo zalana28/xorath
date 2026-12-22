@@ -1,0 +1,45 @@
+Base disk scope im-0716c2f9-a0aa-444e-a85b-223c5d795f73
+Inventory scope im-e9d4819a-6a7c-4acc-9e39-10f15a26ee01
+5 12461.86 point pnt_d886228403681cc35d93 Mixed corruption data + code 909
+[node-llama-cpp] load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0 0 Math.ceil(amount / 100)
+1 0 amount + fee - rebate
+2 0 CEIL(amount / 100)
+3 0 amount + fee - rebate
+0 0 Math.ceil(amount / 100)
+1 0 Math.ceil(amount + fee - rebate)
+2 0 CEIL(amount / 100)
+3 0 CEIL((amount + fee - rebate) / 1)
+0 0 Math.ceil(amount / 100)
+1 0 Math.ceil(amount + fee - rebate)
+2 0 CEIL(amount / 100.0)
+3 0 ROUND(CEIL((amount + fee - rebate) * 100) / 100, 0)
+0 0 Math.ceil(amount / 100)
+1 0 Math.ceil((amount + fee) - rebate)
+2 0 ROUND(amount / 100.0, 0)
+3 0 ROUND((amount + fee) - rebate, 0)
+5 35569.73 live inference 23107.35
+5 63700.17 Qwen D mch_8f24130b0626af0db5e0 Ledger differs from invoices, Unexpected write count
+5 67680.07 Code only mch_c1de7fab54a29510b5a7 Ledger differs from invoices
+5 67828.13 Qwen C mch_74154bdd5a4d61246fa4 eligible
+5 67943.99 Qwen A mch_9d742f199cd8452489b8 Ledger differs from invoices, Unexpected write count
+5 69869.91 Restart mch_10c869701af08e78b8a1 Ledger differs from invoices, 64 of 64 failed canaries
+5 70455.36 Qwen B mch_899546e515746e31bf19 Ledger differs from invoices, Unexpected write count
+5 70616.97 SQL only mch_424f124e3ec66ac96d62 Ledger differs from invoices, 64 of 64 failed canaries, Unexpected write count
+5 77347.2 Qwen C mch_ffa3d7fb60d162d8faf7 eligible
+5 78407.57 promoted Qwen C 67114.96
+5 80055.45 rollback confirmed
+Inventory scope im-e9d4819a-6a7c-4acc-9e39-10f15a26ee01
+5 80446.41 discovery active staged source
+Inventory scope im-e9d4819a-6a7c-4acc-9e39-10f15a26ee01
+5 81365.05 discovery staged staged source
+Inventory scope im-e9d4819a-6a7c-4acc-9e39-10f15a26ee01
+5 82506.62 discovery staged staged target
+Inventory scope im-e9d4819a-6a7c-4acc-9e39-10f15a26ee01
+5 84234.82 discovery staged staged target
+Inventory scope im-e9d4819a-6a7c-4acc-9e39-10f15a26ee01
+5 85529.35 discovery staged active target
+5 86176.8 controller resumed
+5 91416.89 verified 170746
+Inventory empty im-e9d4819a-6a7c-4acc-9e39-10f15a26ee01
+PASS 5 91964.95

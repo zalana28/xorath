@@ -30,7 +30,7 @@ const { readFileSync } = require("node:fs");
       assert.equal(await page.locator(".lane").count(), 7);
       const pick = page.locator("#pick");
       const count = await pick.locator("option").count();
-      assert.equal(count, Number(process.argv[3] || 30));
+      assert.equal(count, Number(process.argv[3] || 31));
       await page.locator(".lane").nth(1).focus();
       await page.keyboard.press("Enter");
       assert.match(await page.locator("#detail").innerText(), /Ledger differs/);
@@ -39,6 +39,11 @@ const { readFileSync } = require("node:fs");
       assert.match(await page.locator("#source").innerText(), /WHERE id IN/);
       await page.locator("#invoice").fill("169001");
       assert.match(await page.locator("#hint").innerText(), /Unchanged/);
+      assert(
+        await page
+          .locator("#compare")
+          .evaluate((node) => node.scrollWidth <= node.clientWidth),
+      );
       await page.locator("#next").click();
       assert.equal(await page.locator("#invoice").inputValue(), "169002");
       await page.locator(".forensic summary").click();
@@ -48,6 +53,22 @@ const { readFileSync } = require("node:fs");
       await page.locator("#play").click();
       assert.match(await page.locator("#play").innerText(), /Resume/);
       await page.locator("#play").click();
+      await page.locator("#labJump").click();
+      assert.equal(await page.locator("#states button").count(), 5);
+      await page.locator("#states button").nth(1).click();
+      assert.match(await page.locator("#explain").innerText(), /staged/);
+      await page.locator("#states button").last().click();
+      assert.match(
+        await page.locator("#explain").innerText(),
+        /already active/,
+      );
+      await page.locator("#stress summary").click();
+      assert.match(
+        await page.locator("#liveproof").innerText(),
+        /committedReads/,
+      );
+      await layout();
+      await pick.selectOption({ index: 1 });
       await pick.selectOption({ index: count - 1 });
       await layout();
       const [save] = await Promise.all([

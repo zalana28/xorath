@@ -1,3 +1,4 @@
+import { classify } from "./discovery.mjs";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { verify, createHash } from "node:crypto";
@@ -241,22 +242,64 @@ export function check(r, plans) {
     assert.equal(v.to, replica.machine);
   }
   assert(controller.secondWriterBlocked);
-  assert.deepEqual(
-    controller.exits,
-    controller.resume
-      ? [
-          [null, "SIGKILL"],
-          [0, null],
-        ]
-      : [[0, null]],
-  );
-  if (controller.resume) {
+  if (controller.decision.recoveredActive) {
+    assert.equal(controller.resume, true);
+    assert.deepEqual(controller.faults, [
+      "fence",
+      "route",
+      "network-audit",
+      "activated",
+    ]);
+    assert.deepEqual(controller.exits, [
+      [null, "SIGKILL"],
+      [null, "SIGKILL"],
+      [null, "SIGKILL"],
+      [null, "SIGKILL"],
+      [0, null],
+    ]);
+    assert.deepEqual(
+      controller.discoveries.map(({ from, to, route, action }) => {
+        assert.equal(classify(from, to, route), action);
+        return action;
+      }),
+      [
+        "start",
+        "resume-before-route",
+        "resume-after-route",
+        "resume-after-route",
+        "confirm-active",
+      ],
+    );
+    const last = controller.decision;
+    assert.equal(last.digest, sealed);
+    assert.equal(last.count, BASE + r.sealed);
+    assert.equal(last.route.machine, replica.machine);
+    assert.equal(last.route.id, r.port.id);
+    assert.equal(last.route.confirmed.mode, "active");
+    assert.equal(last.route.confirmed.machine, replica.machine);
+    assert.equal(last.outcome, "promoted");
+    assert.equal(controller.interrupted.digest, sealed);
     assert.equal(controller.interrupted.route.machine, replica.machine);
-    assert.equal(controller.interrupted.events.at(-1).name, "network-audit");
-    assert.equal(controller.decision.events[1].name, "resume-fenced");
+    assert.deepEqual(last.events, [{ name: "confirmed-existing-writer" }]);
     assert(g.samples.some((s) => s[0] === "resume"));
+  } else {
+    assert.deepEqual(
+      controller.exits,
+      controller.resume
+        ? [
+            [null, "SIGKILL"],
+            [0, null],
+          ]
+        : [[0, null]],
+    );
+    if (controller.resume) {
+      assert.equal(controller.interrupted.route.machine, replica.machine);
+      assert.equal(controller.interrupted.events.at(-1).name, "network-audit");
+      assert.equal(controller.decision.events[1].name, "resume-fenced");
+      assert(g.samples.some((s) => s[0] === "resume"));
+    }
+    routed(controller.decision, replica.machine, r.port.id, sealed, "promoted");
   }
-  routed(controller.decision, replica.machine, r.port.id, sealed, "promoted");
   assert.equal(r.final.digest, h(g.accepted));
   assert.equal(r.final.machine, replica.machine);
   assert.equal(r.final.count, BASE + rows.length);
@@ -322,4 +365,52 @@ export function drills() {
   );
   assert(!r.promotion && !r.winner);
   return d;
+}
+export function stress(name) {
+  const folder = "evidence/stress/" + name;
+  const r = check(json(folder + "/incident.json"), model(folder + "/model"));
+  assert.equal(r.controller.decision.recoveredActive, true);
+  const src = json(folder + "/observed.json");
+  assert.deepEqual(src, r.observed);
+  assert.equal(src.machine, r.source.machine);
+  assert.deepEqual(src.code, fixture(r.seed).code);
+  assert.deepEqual(src.fields, r.diagnosis.fields);
+  const failures = r.trials[0].observed
+    .filter((row) => digest(row) !== digest(price(row)))
+    .slice(0, 3);
+  assert(failures.length);
+  assert.deepEqual(src.failures, failures);
+  for (const a of json(folder + "/model/attempts.json")) {
+    assert(a.prompt.includes(JSON.stringify(failures)));
+    if (a.i < 2) assert(a.prompt.includes(a.i ? src.code.total : src.code.fee));
+  }
+  assert(
+    r.inferenceMs > 0 && r.gateway.samples.some((s) => s[0] === "inference"),
+  );
+  assert(
+    read(folder + "/series.log").includes("PASS " + r.seed + " " + r.totalMs),
+  );
+  if (name === "outside") {
+    const reads = r.edgeReads;
+    assert(reads.some((v) => v.stage === "trials"));
+    const committed = [];
+    for (const v of reads) {
+      const row = input(v.id, r.seed);
+      if (v.stage === "drain") {
+        assert.equal(v.status, 200);
+        assert.equal(v.mode, "active");
+        assert.deepEqual(v.row, price(row));
+        committed.push([v.machine, v.id]);
+      } else {
+        assert.equal(v.status, 202);
+        assert.equal(v.state, "pending");
+        assert.deepEqual(v.payload, row);
+      }
+    }
+    assert.deepEqual(committed, [
+      [r.promotion.to, BASE + r.sealed],
+      [r.replica.machine, BASE + r.gateway.accepted],
+    ]);
+  }
+  return r;
 }

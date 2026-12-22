@@ -4,6 +4,14 @@ An HTTP 200 can hide an incorrect invoice. What happens if the process responsib
 
 [Watch one run](immortal.mp4) · [Measured results](REPORT.md) · [Reproduce on Virtax](LAB.md) · [First receipt](evidence/a/1.json) · [Refuse-all drill](evidence/d/drill.json)
 
+## Try the four-crash experiment
+
+Open the replay and choose **Explore four controller crashes**. Step through five successive processes. The first dies before any checkpoint exists. The fourth dies immediately after activation. The fifth reads the actual Virtax route and writer states and verifies the result without activating twice.
+
+[Read the two supplemental runs](REPORT.md#supplemental-experiment--four-deaths-in-one-handoff) · [Inspect the model input from the live guest](evidence/stress/outside/observed.json) · [Examine all five process decisions](evidence/stress/outside/incident.json)
+
+The 30-run benchmark uses a fixed proposal pool. The separate stress experiment generates fresh proposals from the faulty VM. It also exercises a gateway running outside the nested cluster with a single address for submission and status reads.
+
 ## Inspect in one minute
 
 Open the standalone HTML in a browser. Select **01 / Rounding drift** and compare **Code only** with **Qwen B**. Both fix future probes. Only the second also recovers existing invoices. Enter **169001** to inspect a protected older price among affected IDs. Select **12 / Code regression** to see a different winner and no data writes. The offline page replays evidence and can export any incident. Replay timing is illustrative. Each displayed latency is measured.
@@ -36,7 +44,7 @@ No model, cloud credentials, PostgreSQL or Redis are needed for these checks. Th
 
 ## What is autonomous?
 
-The developer supplies a schema, trusted invoice history, an arithmetic contract and synthetic workload. Four model generations use a representative broken two-module release and different sampling instructions. Each lab reuses its generated pool for all ten profiles and seeds in that batch. Every fork restarts the workload, exercises future transactions and returns observations to the external verifier. Model proposals are never evaluated for correctness on the host before live selection. A code-only strategy, a SQL-only strategy and a restart compete alongside all four joint proposals. Among eligible branches, fewer cell writes wins, then fewer edits, then earlier completion. A second restore must independently reproduce the winner. No model output may specify the affected IDs or write general-purpose programs.
+The developer supplies a schema, trusted invoice history, an arithmetic contract and synthetic workload. Four model generations use a representative broken two-module release and different sampling instructions. Each lab reuses its generated pool for all ten seeds in that batch. Every fork restarts the workload, exercises future transactions and returns observations to the external verifier. Model proposals are never evaluated for correctness on the host before live selection. A code-only strategy, a SQL-only strategy and a restart compete alongside all four joint proposals. Among eligible branches, fewer cell writes wins, then fewer edits, then earlier completion. A second restore must independently reproduce the winner. No model output may specify the affected IDs or write general-purpose programs.
 
 The gateway accepts synthetic requests during recovery. The drainer transfers a sealed prefix into both staged VMs, then sends additional committed rows through the active Virtax route at defined checkpoints. HTTP 202 means durable acceptance on this host. Reads and settlement can wait. The journal, supervisor and controller share a failure domain at the host level. A killed promotion worker is recoverable at the tested boundary. The allocation drill proves cleanup on restart, not uninterrupted service after a host loss. A refuse-all outcome leaves the queue pending for an operator. The original VM is removed after inspection. Its evidence is retained, not a permanent immutable disk image.
 

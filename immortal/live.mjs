@@ -35,7 +35,7 @@ const save = (f, data) => {
   writeFileSync(f + ".new", JSON.stringify(data), { mode: 0o600, flush: true });
   renameSync(f + ".new", f);
 };
-const plans = strategies(read(model + "/patch.json").proposals);
+const infer = model.endsWith(".gguf");
 assert(
   dir &&
     Number.isInteger(+count) &&
@@ -60,7 +60,6 @@ async function run(seed, base) {
     started: new Date().toISOString(),
     profile: profiles[f.kind],
     image: process.env.VIRTAX_IMAGE,
-    proposal: digest(plans),
   };
   const log = (...s) => console.log(seed, ms(t), ...s);
   const emit = (info) => {
@@ -76,6 +75,7 @@ async function run(seed, base) {
       work + "/queue.sqlite",
       seed,
       Number(process.env.IMMORTAL_GATEWAY || 0),
+      process.env.IMMORTAL_EDGE_KEY,
     );
     const init = await rpc(vm, "seed", {
       rows: f.stored,
@@ -100,11 +100,47 @@ async function run(seed, base) {
       d.logs,
     );
     assert(r.diagnosis.scope);
+    if (infer) {
+      const code = {};
+      for (const [i, key] of ["fee", "total"].entries()) {
+        code[key] = Buffer.from(
+          await c.machine.fs.read(vm, "/experiment/" + key + ".mjs"),
+        ).toString();
+        assert.equal(digest(code[key]), d.modules[i]);
+      }
+      const failures = d.observed
+        .filter((row) => digest(row) !== digest(price(row)))
+        .slice(0, 3);
+      const observed = {
+        machine: vm.id,
+        code,
+        failures,
+        fields: r.diagnosis.fields,
+      };
+      save(work + "/observed.json", observed);
+      r.observed = observed;
+    }
     await rpc(vm, "fence");
     const p = await x.capture(vm);
     r.point = p.id;
     log("point", p.id, r.profile, r.diagnosis.scope, r.diagnosis.ids.length);
     emit({ point: p.id, damaged: r.diagnosis.ids.length });
+    const pool = infer ? work + "/model" : model;
+    if (infer) {
+      g.set("inference");
+      const at = performance.now();
+      const subprocess = fork(
+        "./generate.mjs",
+        [model, pool, work + "/observed.json"],
+        { stdio: ["ignore", "inherit", "inherit", "ipc"] },
+      );
+      const [exit] = await once(subprocess, "exit");
+      assert.equal(exit, 0);
+      r.inferenceMs = ms(at);
+      log("live inference", r.inferenceMs);
+    }
+    const plans = strategies(read(pool + "/patch.json").proposals);
+    r.proposal = digest(plans);
     const desired = state(f.released);
     g.set("trials");
     const group = performance.now();
@@ -212,7 +248,9 @@ async function run(seed, base) {
       assert(rows.length > offset);
       const send = (rows) =>
         x.request("/payments", t.token, { machine: t.vm.id, rows });
-      const ack = await send(rows.slice(offset));
+      const ack = g.flush
+        ? await g.flush(t, offset, rows.length)
+        : await send(rows.slice(offset));
       assert.equal(ack.machine, t.vm.id);
       assert.equal(ack.inserted, rows.length - offset);
       assert.equal((await send([rows[0]])).inserted, 0);
@@ -249,14 +287,25 @@ async function run(seed, base) {
       crash,
     });
     g.set("controller");
-    const exits = [];
-    for (let i = 0; i < 2; i++) {
-      const worker = fork("./controller.mjs", [work], {
+    const matrix = process.env.IMMORTAL_MATRIX === "yes";
+    const faults = matrix
+      ? ["fence", "route", "network-audit", "activated"]
+      : crash
+        ? ["network-audit"]
+        : [];
+    const exits = [],
+      discoveries = [];
+    for (let i = 0; i < faults.length + 2; i++) {
+      const worker = fork("./controller.mjs", [work, faults[i] || "none"], {
         stdio: ["ignore", "inherit", "inherit", "ipc"],
+      });
+      worker.on("message", (data) => {
+        discoveries.push(data);
+        log("discovery", data.from, data.to, data.route);
       });
       const exit = await once(worker, "exit");
       exits.push(exit);
-      if (exit[1] === "SIGKILL" && i === 0 && crash) {
+      if (exit[1] === "SIGKILL" && i < faults.length + 1) {
         g.set("resume");
         await wait(250);
         continue;
@@ -264,11 +313,14 @@ async function run(seed, base) {
       assert.equal(exit[0], 0);
       break;
     }
-    r.controller = { exits, ...read(work + "/decision") };
+    r.controller = { exits, discoveries, faults, ...read(work + "/decision") };
     unlinkSync(work + "/job");
-    assert.equal(r.controller.resume, crash);
     assert.equal(r.controller.decision.outcome, "promoted");
-    log("controller", crash ? "resumed" : "normal");
+    if (matrix) {
+      assert.equal(exits.length, 5);
+      assert.equal(r.controller.decision.recoveredActive, true);
+    }
+    log("controller", r.controller.resume ? "resumed" : "normal");
     g.set("after");
     await rpc(vm, "forensic");
     await c.machine.hibernate(vm, { wait: true, signal });
@@ -282,6 +334,7 @@ async function run(seed, base) {
     r.forensics = archive;
     r.gateway = await g.finish();
     const rows = await drain(backup, next.length);
+    if (g.flush) r.edgeReads = g.reads;
     r.final = await x.request("/audit", backup.token);
     assert.equal(r.final.digest, expected(rows));
     assert.equal(r.final.machine, backup.vm.id);

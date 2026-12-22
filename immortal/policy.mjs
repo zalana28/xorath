@@ -122,3 +122,17 @@ export function compile(p) {
     sql: [statement(0, p[2]), statement(1, p[3])],
   };
 }
+export function extract(i, reply) {
+  const text = reply
+    .trim()
+    .replace(/^```\w*\s*/, "")
+    .replace(/\s*```$/, "")
+    .replace(/^`([^`]+)`$/, "$1")
+    .trim();
+  if (i < 2) return text.match(/return\s+([^;\n]+)/)?.[1].trim();
+  return text
+    .split(/[;\n]/)[0]
+    .trim()
+    .replace(/^(?:UPDATE payments SET )?\w+\s*=\s*/i, "")
+    .replace(/^`([^`]+)`$/, "$1");
+}

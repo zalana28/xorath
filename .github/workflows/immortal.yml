@@ -26,7 +26,7 @@ jobs:
         run: |
           npm ci --omit=optional --ignore-scripts
           npm test
-          node verify.mjs
+          npm run verify
           node export.mjs "$RUNNER_TEMP/immortal.html"
       - name: Exercise the standalone replay
         run: |

@@ -38,3 +38,19 @@ PASS 375 offline controls, comparison, SQL, export, no overflow
 PASS 768 offline controls, comparison, SQL, export, no overflow
 PASS 1024 offline controls, comparison, SQL, export, no overflow
 PASS 1440 offline controls, comparison, SQL, export, no overflow
+
+Lab D · supplemental four-crash release, both runs and offline replay verified
+ℹ tests 195
+ℹ suites 0
+ℹ pass 195
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+4f1d143d3ad046c625fac783876a32a38338d8bd79434dff4d6cbe5a27207319  ../standalone3.html
+154aa0c67cb5c35a09ccdcc51bc7a4546e6a873ac59ba95f4d17ae2caeccba7f  ../summary3.json
+PASS 320 offline controls, comparison, SQL, export, no overflow
+PASS 375 offline controls, comparison, SQL, export, no overflow
+PASS 768 offline controls, comparison, SQL, export, no overflow
+PASS 1024 offline controls, comparison, SQL, export, no overflow
+PASS 1440 offline controls, comparison, SQL, export, no overflow

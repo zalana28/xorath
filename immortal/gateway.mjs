@@ -1,6 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { createServer } from "node:http";
-import { once } from "node:events";
+
 import { randomUUID } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import assert from "node:assert/strict";
@@ -15,63 +14,28 @@ export function lease(file) {
   }
   return () => db.close();
 }
-export function journal(file) {
-  const db = new DatabaseSync(file);
-  db.exec(
-    "PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL; CREATE TABLE IF NOT EXISTS queue(id INTEGER PRIMARY KEY,a INTEGER,r INTEGER) STRICT",
-  );
-  const put = db.prepare(
-    "INSERT INTO queue VALUES(?,?,?) ON CONFLICT(id) DO NOTHING",
-  );
-  const get = db.prepare("SELECT a,r FROM queue WHERE id=?");
-  const all = db.prepare("SELECT id,a,r FROM queue ORDER BY id");
-  all.setReturnArrays(true);
-  return {
-    accept(row) {
-      assert(Array.isArray(row) && row.length === 3);
-      const [id, a, r] = row;
-      assert(
-        row.every(Number.isSafeInteger) &&
-          id > BASE &&
-          id < 1e8 &&
-          a > 0 &&
-          a < 1e7 &&
-          r >= 0 &&
-          r <= a,
-      );
-      const inserted = put.run(...row).changes;
-      const old = get.get(id);
-      assert(old.a === a && old.r === r, "Conflict");
-      return inserted;
-    },
-    rows: () => all.all(),
-    close: () => db.close(),
-  };
-}
-export async function gateway(file, seed, port = 0) {
-  const j = journal(file),
-    auth = randomUUID();
-  const server = createServer(async (req, res) => {
-    try {
-      assert(
-        req.method === "POST" &&
-          req.url === "/payments" &&
-          req.headers.authorization === "Bearer " + auth,
-      );
-      let text = "";
-      for await (const chunk of req) {
-        text += chunk;
-        assert(text.length < 256);
-      }
-      const n = j.accept(JSON.parse(text));
-      res.writeHead(202).end(String(n));
-    } catch {
-      res.writeHead(409).end();
-    }
-  });
-  server.listen(port, "127.0.0.1");
-  await once(server, "listening");
-  const endpoint = "http://127.0.0.1:" + server.address().port + "/payments";
+export { journal } from "./storage.mjs";
+import { listen } from "./edge.mjs";
+import { readFileSync } from "node:fs";
+export async function gateway(file, seed, port = 0, edgeKey) {
+  const external = edgeKey ? JSON.parse(readFileSync(edgeKey)) : null;
+  const auth = external?.user ?? randomUUID();
+  const local = external ? null : await listen(file, port, auth);
+  const endpoint = "http://127.0.0.1:" + (local?.port ?? port) + "/payments";
+  const accepted = [],
+    reads = [];
+  const headers = { authorization: "Bearer " + auth };
+  async function lookup(id, stage) {
+    const response = await fetch(endpoint + "/" + id, {
+      headers,
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = await response.json();
+    const record = { id, stage, status: response.status, ...data };
+    reads.push(record);
+    return record;
+  }
+  const rowsNow = () => (local ? local.rows() : accepted.slice());
   async function post(row) {
     const r = await fetch(endpoint, {
       method: "POST",
@@ -94,6 +58,8 @@ export async function gateway(file, seed, port = 0) {
       try {
         const [status, inserted] = await post(row);
         samples.push([stage, ms(start), ms(t), status, inserted]);
+        if (inserted) accepted.push(row);
+        if (external && count % 8 === 1) await lookup(row[0], stage);
       } catch {
         samples.push([stage, ms(start), ms(t), 0, 0]);
       }
@@ -105,11 +71,33 @@ export async function gateway(file, seed, port = 0) {
     set: (p) => {
       phase = p;
     },
-    rows: j.rows,
+    rows: rowsNow,
+    reads,
+    flush: external
+      ? async (target, offset, limit) => {
+          const response = await fetch(new URL("/flush", endpoint), {
+            method: "POST",
+            headers: { authorization: "Bearer " + external.admin },
+            body: JSON.stringify({
+              machine: target.vm.id,
+              token: target.token,
+              offset,
+              limit,
+            }),
+            signal: AbortSignal.timeout(10000),
+          });
+          assert.equal(response.status, 200);
+          const ack = await response.json();
+          const proof = await lookup(BASE + limit, "drain");
+          assert.equal(proof.status, 200);
+          assert.equal(proof.machine, target.vm.id);
+          return ack;
+        }
+      : null,
     async finish() {
       on = false;
       await traffic;
-      const rows = j.rows();
+      const rows = rowsNow();
       const duplicate = await post(rows[0]),
         conflict = await post([rows[0][0], rows[0][1] + 1, rows[0][2]]);
       assert.deepEqual(duplicate, [202, 0]);
@@ -121,8 +109,7 @@ export async function gateway(file, seed, port = 0) {
     async close() {
       on = false;
       await traffic;
-      await new Promise((resolve) => server.close(resolve));
-      j.close();
+      if (local) await local.close();
     },
   };
 }

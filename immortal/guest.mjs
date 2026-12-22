@@ -79,6 +79,9 @@ async function expose() {
   port = server(async (req, body) => {
     if (req.url === "/health" && req.method === "GET") return { machine, mode };
     assert(req.headers.authorization === "Bearer " + token && token);
+    const read = req.url.match(/^\/payments\/(\d{1,8})$/);
+    if (read && req.method === "GET" && mode === "active")
+      return { machine, mode, row: await call("lookup", { key: +read[1] }) };
     if (req.url === "/audit" && req.method === "GET")
       return { machine, mode, ...(await call("audit")) };
     assert(

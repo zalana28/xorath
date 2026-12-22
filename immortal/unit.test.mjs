@@ -136,7 +136,7 @@ test("gateway persists acknowledgements, rejects competing lease", async () => {
     let r;
     try {
       const denial = await fetch(g.endpoint, { method: "POST", body: "[]" });
-      assert.equal(denial.status, 409);
+      assert.equal(denial.status, 403);
       await wait(180);
       r = await g.finish();
     } finally {

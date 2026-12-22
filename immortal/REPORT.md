@@ -42,3 +42,20 @@ The same loopback endpoint accepted 13,521 payments during fork trials. All new 
 - [The 60-second recording](immortal.mp4) is a separate live Chromium run on D, edited for time. Its 550 new payments, eight restores and one interruption are also excluded from the benchmark. The UI compares archived originals with the expected invoices and checks the complete final digest.
 - Forensic inspection verifies the original state after wake. A read-only SQLite connection, file permissions and a rejected write provide application-level protection. A privileged host could still change that disk. The recorder and the guest workload are trusted. The authentication token is shared within a guest.
 - Lab D used the release entry point. A–C started before adding live UI events, a diagnostic receipt for refuse-all and a manual crash override. [This diff](evidence/benchmark.diff) reconstructs their live.mjs from the release version. Its SHA-256 is `e9c9b4a32165dc432bd02fc52644bea97ae96e877ce724c40bf953b41d45f144`. The normal batch schedule and evaluation logic were unchanged.
+
+## Supplemental experiment · four deaths in one handoff
+
+The 30-run benchmark above was frozen at local commit `8285d07`. The benchmark diff applies to **that commit**. The following tests exercise the subsequent controller and inference revisions separately, without folding them into the original numbers. The recording shows the earlier single-interruption run.
+
+In both new trials, we read the actual deployed fee and total modules from the running VM, checked their hashes, and passed the source plus three observed failures to Qwen. The model received the pricing contract and general arithmetic guidance. No reference ledger or explicit decimal denominator was provided in this mode. Candidate **C** won both races, correcting 455 fees and 454 totals. The original static model pool would have picked B. The two new pools use the same seed, model and workload. This tests one fresh synthesis scenario twice. The verifier still has access to the complete expected release ledger.
+
+| Separate Lab D run | Inference | Time to first recovery | New payments | Final count |
+| --- | ---: | ---: | ---: | ---: |
+| [Nested gateway](evidence/stress/fresh/incident.json) | 23.01 s | 70.49 s | 768 | 170,768 |
+| [Outer gateway](evidence/stress/outside/incident.json) | 23.11 s | 67.11 s | 746 | 170,746 |
+
+Four successive processes died inside **each** handoff. After demotion, both VMs were staged and the route still pointed to the old writer. After the route moved, the next worker observed two staged VMs with the new route. After the network audit, the fourth repeated verification and activated the target. It died before saving the decision. The fifth found an already active target, verified its identity and ledger over RPC and HTTP, and confirmed the existing writer. The diagnostic checkpoint is no longer used to decide whether to resume. The first log's final label “controller normal” reflects the default seed schedule. The four exit signals and discovery sequence record the injected matrix. The outer run corrected that log label.
+
+The outer gateway used one address for all 746 POSTs and 96 sampled GETs. It returned 94 pending receipts and two verified active-guest responses from different VMs. Both ledgers matched the full expected histories. No process was elected by the existence of a checkpoint file. This does not prove safety for an arbitrary network partition, power failure or supervisor crash. The worker lock is local, and the serving cursor in the gateway is volatile. Durable admission is independent of successful settlement.
+
+The [first attempt](evidence/stress/parser-rejection.log) stopped before promotion when the model wrapped a column assignment in backticks. [The transcript](evidence/stress/parser-attempts.json) is retained. The parser now unwraps markup before extracting the right hand side. See the [fresh VM input](evidence/stress/outside/observed.json), [model attempts](evidence/stress/outside/model/attempts.json), [controller log](evidence/stress/outside/series.log) and [final inventory](evidence/stress/inventory.log).

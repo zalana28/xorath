@@ -90,3 +90,38 @@ The drill intentionally terminates its own allocation process and then intention
 Use a distinct private output directory on a trusted disk. For a stopped batch, rerun the exact same command and directory to reconcile recorded scopes before allocating another base image. An exclusive run lock prevents overlap within the directory. Never start two controllers on the same Virtax port. If an interrupted run has pending acknowledgements, keep its queue.sqlite and any WAL files for inspection. A fresh batch does not settle messages from abandoned runs.
 
 The controller removes ports, machines, Points, disks and networks in its own randomized immortal label scope and asserts empty lists. Verify fresh-cluster inventory after the batch with vx machine list, vx point list, vx disk list, vx network list and vx port list. Copy only the receipts and sanitized logs out of the private lab. Keep job credentials, cloud state and model weights out of version control. Decommission only the dedicated disposable hosts.
+
+## Kill four consecutive promotion controllers
+
+Use a fresh directory. With the pinned GGUF weights and CPU runtime installed, run the mixed fault directly. The controller reads both deployed modules with machine.fs.read, checks their hashes against the guest and includes three observed failing probes in each generation request. The raw proposals and observed input are saved under the private scope directory.
+
+```sh
+IMMORTAL_MATRIX=yes node live.mjs runs/coder.gguf runs/fresh 1 5
+```
+
+This intentionally kills four successive **promotion** workers at the demotion, route, network audit and activation boundaries. The fifth discovers the committed writer. It never repeats the activation. The supervisor, client and allocation state survive. The matrix is a separate stress test. Do not include its timing in the original batch distribution.
+
+### Separate the gateway from the nested controller
+
+For this single-incident test, copy only edge.mjs and storage.mjs to the outer Boxd machine. Use a private directory and Node.js 24.24+. Create a key file once with mode 0600 and copy it privately to the nested node. This example only prints the keys into the file. Keep this file outside the repository.
+
+```sh
+umask 077
+node -e 'process.stdout.write(JSON.stringify({user:crypto.randomUUID(),admin:crypto.randomUUID()}))' > key
+node edge.mjs journal.sqlite key 31419 31415
+```
+
+In a second terminal on the outer host, establish another private forward to the nested node. Keep the original forwarding connection for controller probes.
+
+```sh
+ssh -N -o ExitOnForwardFailure=yes -p 2231 -R 127.0.0.1:31419:127.0.0.1:31419 ubuntu@127.0.0.1
+```
+
+On the nested machine, run the following with the private key path substituted.
+
+```sh
+IMMORTAL_MATRIX=yes IMMORTAL_EDGE_KEY=/path/to/key IMMORTAL_GATEWAY=31419 \
+  node live.mjs runs/coder.gguf runs/outside 1 5
+```
+
+Use a new journal and a new gateway process for each isolated synthetic seed. The client sends payment POSTs and individual GETs to one loopback address. The gateway has separate client and administrative credentials. A privileged flush forwards journal entries to the active Virtax port. A pending read returns 202 and the received payload. A committed read requires a verified response from the active guest. If the backend cannot be confirmed, the gateway returns pending. The client is rate-limited, uses sequential synthetic IDs and reads a sample every eight inserts. The node hosting the gateway also hosts the nested VM. No physical host failure was injected. Stop only your own test listeners and tunnels when done.

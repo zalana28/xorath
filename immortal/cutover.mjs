@@ -16,7 +16,7 @@ export async function transfer(
   from,
   to,
   digest,
-  { fault = false, checkpoint, resume = false } = {},
+  { fault = false, checkpoint, resume = false, interrupt } = {},
 ) {
   const start = performance.now(),
     events = [];
@@ -27,6 +27,7 @@ export async function transfer(
     const at = performance.now();
     const r = await x.route(t.vm);
     mark(rollback ? "rollback-route" : "route");
+    if (!rollback) interrupt?.("route");
     const health = await x.ready(t.vm, t.token);
     assert.equal(health.mode, "staged");
     const denied = await x.request("/payments", t.token, {
@@ -44,6 +45,7 @@ export async function transfer(
       if (fault) throw Error("Injected post-route failure");
     }
     await x.rpc(t.vm, "activate", { digest });
+    if (!rollback) interrupt?.("activated");
     const active = await x.ready(t.vm, t.token);
     assert.equal(active.mode, "active");
     mark("active");
@@ -66,6 +68,7 @@ export async function transfer(
   if (from) {
     await inspect(x, from, digest, resume ? "staged" : "active");
     if (!resume) await x.rpc(from.vm, "demote");
+    if (!resume) interrupt?.("fence");
     mark(resume ? "resume-fenced" : "fence");
   }
   try {

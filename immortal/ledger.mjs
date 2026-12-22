@@ -67,7 +67,7 @@ function audit() {
     sample: rest[1],
   };
 }
-function run({ op, schema, edits, rows, ids }) {
+function run({ key, op, schema, edits, rows, ids }) {
   switch (op) {
     case "seed":
       db.exec(schema);
@@ -87,6 +87,11 @@ function run({ op, schema, edits, rows, ids }) {
         cpu: process.cpuUsage(),
         io: readFileSync("/proc/self/io", "utf8").trim(),
       };
+    case "lookup": {
+      const q = db.prepare("SELECT * FROM payments WHERE id=?");
+      q.setReturnArrays(true);
+      return q.get(key);
+    }
     case "audit":
       return audit();
     case "tail":

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { json, model, check, signature, drills } from "./audit.mjs";
+import { json, model, check, signature, drills, stress } from "./audit.mjs";
 export function stats(values) {
   const a = [...values].sort((x, y) => x - y);
   assert(a.length && a.every(Number.isFinite));
@@ -18,6 +18,7 @@ export function stats(values) {
 export function load() {
   signature();
   drills();
+  for (const test of ["fresh", "outside"]) stress(test);
   const runs = [];
   for (const [name, start] of [
     ["a", 1],
