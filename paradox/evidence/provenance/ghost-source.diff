@@ -1,0 +1,37 @@
+--- a/guest.mjs
++++ b/guest.mjs
+@@ -14,7 +14,6 @@
+       run=m.run;pending={op:'pay',id:'P',amount:30000}
+       mode='waiting'
+       return {commitment:createHash('sha256').update(marker).digest('hex'),pending,run}
+-    case 'damage':assert.equal(mode,'waiting');return damage(m.cases)
+     case 'hook':
+       if(m.moment==='before-capture'){
+         assert.equal(mode,'waiting');const result=db.prepare('PRAGMA wal_checkpoint(TRUNCATE)').get()
+@@ -44,7 +43,7 @@
+     default:throw Error('unknown command')
+   }
+ }
+-import {damage,repair} from './total.mjs'
++function repair(m){throw Error('unavailable')}
+ createServer(async(req,res)=>{
+  try{
+   assert(req.method==='POST'&&req.url==='/control'&&req.headers.authorization===auth)
+--- a/fleet.mjs
++++ b/fleet.mjs
+@@ -1,5 +1,5 @@
+ import {cluster,scope,withImage} from '../immortal/infra.mjs'
+-import {readFileSync,mkdirSync,unlinkSync,writeFileSync} from 'node:fs'
++import {mkdirSync,unlinkSync,writeFileSync} from 'node:fs'
+ import {createHash} from 'node:crypto'
+ import assert from 'node:assert/strict'
+ export const hash=x=>createHash('sha256').update(x).digest('hex')
+@@ -8,7 +8,7 @@
+   assert.equal(process.env.FORKLINE_LAB,'isolated')
+   mkdirSync(dir)
+   await withImage(dir,async base=>{
+-    const x=await cluster(base,scope(dir+'/session'),{fee:readFileSync('contracts.mjs','utf8'),total:readFileSync('repair.mjs','utf8')})
++    const x=await cluster(base,scope(dir+'/session'),{fee:'',total:''})
+     try{
+       const {vm}=await x.boot()
+       const arm=(await x.rpc(vm,'arm',{run})).reply

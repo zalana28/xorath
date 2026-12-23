@@ -1,70 +1,77 @@
-# XØRATH v7.0 IMMORTAL — The Last Writer
+# XØRATH v8.0 PARADOX · `vmfork()`
 
-[![IMMORTAL recovery](https://github.com/zalana28/xorath/actions/workflows/immortal.yml/badge.svg?branch=main)](https://github.com/zalana28/xorath/actions/workflows/immortal.yml)
-[![Build and Pages](https://github.com/zalana28/xorath/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/zalana28/xorath/actions/workflows/verify.yml)
+**One Python call. Eight virtual machines. One port.**
 
-**Payment #170041 was in the queue when we deleted the primary Boxd machine.** The standby was 17 payments behind. Neither database had #170041. Could the surviving machine finish the job without charging anyone twice?
+`vmfork(8)` pauses a Python payment importer halfway through the “é” in “café”, with **64 uncommitted SQLite inserts**. Eight VMs resume from the same [Virtax](https://github.com/boxd-sh/virtax) Point. Each returns from the same call with a different index. Only one gets the original TCP port.
 
-**[Play the interactive replay](https://zalana28.github.io/xorath/)** · [Watch the 2:10 demo](https://zalana28.github.io/xorath/watch/) · [Inspect the field report](last-writer/REPORT.md) · [Run the Virtax lab](last-writer/LAB.md)
+**[Try the eight branches](https://zalana28.github.io/xorath/)** · **[Watch the 2:17 demo](https://zalana28.github.io/xorath/paradox/)** · [Inspect the replay](https://zalana28.github.io/xorath/replay/) · [Read the field report](paradox/REPORT.md)
 
-[![The Last Writer replay at the moment the primary disappears, with the standby behind and payment 170041 still queued](jury/preview.png)](https://zalana28.github.io/xorath/)
+[![One Virtax Point fans out to eight VM branches. VM 4 earns port 31415. Open the interactive comparison.](jury/paradox/vmfork.png)](https://zalana28.github.io/xorath/)
 
-## Try three decisions in the replay
+## Two VMs wrote 66 rows. Why did only one win?
 
-1. **Play handoff.** Follow #170041 from the external journal to the surviving VM. Watch when the standby gains permission to write.
-2. **Choose Half-dollar blocks.** Compare **Boundary prompt** with **Boundary + compiler**. One patch passes all 128 new payments while leaving old invoices wrong. Open the ledger comparison to see why it loses.
-3. **Inspect the refusal.** All seven VMs fail one billing rule. See how 16 intact invoices help a later repair recover the rule.
+[VM 4](https://zalana28.github.io/xorath/replay/#forks-4) and [VM 5](https://zalana28.github.io/xorath/replay/#forks-5) finished with the same row count. A customer reused a payment reference with a different amount. One branch caught the conflict. The other silently accepted it as a retry.
 
-The replay runs entirely in your browser. The [video](https://zalana28.github.io/xorath/watch/) opens with a live lab recording, then walks through separate experiments using recorded Boxd evidence.
-
-## What we built during the hackathon
-
-XØRATH is a recovery lab for a service that can return HTTP 200 and still issue incorrect invoices. [Virtax](https://github.com/boxd-sh/virtax) lets us freeze a running machine as a **Point** and restore independent VMs with the same memory and disk state. Each repair gets its own copy of the incident.
-
-- **Find the damage.** Compare the live ledger with an invoice manifest. Give a local Qwen model the deployed code, billing rule and three faulty examples. Freeze the proposals before drawing hidden payments.
-- **Race the repairs.** Run seven alternatives against the same Point. Check future charges, every historical row and SQLite integrity. Refuse promotion if all candidates fail.
-- **Recover the writer.** Stage the verified repair in two separate Virtax clusters. A surviving witness journals payments in SQLite, checks the Boxd inventory after removal and signs a promotion for the standby. The new writer replays missing payments and rejects conflicting payloads.
-
-## What happened on Boxd
-
-| Experiment | Observation | Evidence |
+| From the same Python frame | VM 4 | VM 5 |
 | --- | --- | --- |
-| Primary machine deleted | **99/99** synthetic payments reconciled. Replaying the batch inserted **0** rows. The standby became active **4.798 s** after confirmed deletion. | [Handoff record](last-writer/evidence/loss.json) |
-| Six blind repair races | Seven-way selection passed **5/6**, tying Boundary + compiler alone. The frozen patch passed **1/6**. The first prediction passed **0/6**. | [Race results](last-writer/REPORT.md) |
-| Learning from receipts | After one refusal, the learner passed **6/6** reruns. On three new rates drawn after the code freeze, it passed **3/3** against **2/3** for Boundary + compiler. | [New policies](last-writer/evidence/prospective/policies.json) · [Learner](last-writer/learn.mjs) |
+| Exact retry | 200 · Replay | 200 · Replay |
+| **Changed amount** | **409 · Conflict** | **200 · Replay** |
+| Same reference, different tenant | 201 · Insert | 201 · Insert |
+| Final rows | 66 | 66 |
+| Controller decision | Served on port 31415 | Rejected |
 
-The Last Writer covers **17 Points, 62 distinct VM restores and 7,936 probe evaluations**. Competing VMs share test inputs. The three new rates use the same schema and rule family.
+The controller compared all five decisions and every row before moving the original Virtax port. A fresh HTTP request returned the winning ledger after the seven other VMs had been removed. [Inspect the eight recorded continuations.](paradox/evidence/python/eight.json)
 
-The host-loss result comes from **one controlled deletion** in Frankfurt. Including the removal request, takeover took 5.898 s. The witness, standby and Boxd control plane survived. HTTP 202 confirms durable admission only. Physical host separation and cross-region recovery remain untested. The operator signed the evidence. Boxd provided no independent attestation.
+## How `vmfork()` works
+
+```python
+from vmfork import vmfork, win
+
+# Simplified interface inside a prepared guest
+i = vmfork(8)
+win(import_payments(plans[i]))
+```
+
+The [runnable importer](paradox/vmfork/example.py) tests eight combinations of tenant scoping, amount comparison and deduplication. The [Python helper](paradox/vmfork/vmfork.py) parks the calling thread. The [controller](paradox/vmfork/race.mjs) publishes a result only when exactly one proposal qualifies.
+
+1. **Capture.** Drain the listener, capture the running machine as a Virtax Point and stop the source.
+2. **Resume.** Each VM gets a separate boot disk and network. A guest-service hook observes the restore. The controller supplies one index and a fresh seed. Python continues with its file cursor, partial line, stack and open transaction.
+3. **Publish.** The controller reserves ownership in etcd and calls the Virtax port API. The winning VM serves new connections. The lab verifies the response, then cleans up.
+
+The control generator produced the same random sample in all eight VMs. Reseeding produced eight different samples. See the [two-VM pilot](paradox/evidence/python/two.json) and [packaged rerun](paradox/evidence/python/packaged.json) for separate runs with different winners.
 
 ## Verify locally
 
-Use Node.js 24.24+ and Python 3.11+ from the repository root. The checks run against recorded evidence without cloud credentials. Choose an unused output filename.
+With Node.js 24.24+ and Python 3.10+, run the following command from the repository root. It works offline without an account, package install or running database.
 
 ```sh
-(
-  set -e
-  cd immortal
-  npm ci --omit=optional --ignore-scripts
-  npm test
-  npm run verify
-  cd ../last-writer
-  node --test *.test.mjs
-  node verify.mjs
-  python3 independent.py
-  node export.mjs ../last-writer.html
-)
+node paradox/judge.mjs
 ```
 
-Open `last-writer.html` locally. The [independent Python verifier](last-writer/independent.py) lets you check the results alongside the [Node verifier](last-writer/verify.mjs). The [live lab guide](last-writer/LAB.md) documents the separate infrastructure and permissions needed for a real run.
+Open the printed HTML path and choose **vmfork()**. The command checks the operator signature, verifies the recorded results in Node and Python, and exports a standalone replay.
 
-## Earlier experiments
+For a fresh run, follow the [Boxd lab guide](paradox/LAB.md). The packaged installer and two live checks took **5 minutes 35 seconds** once three private machines were available. That is [one recorded run](paradox/evidence/provenance/packaged.json). Live runs incur infrastructure charges.
 
-The [original IMMORTAL benchmark](immortal/REPORT.md) recorded 30 recoveries, 240 restores and 16,981 fresh payments using a fixed proposal pool. Two further runs interrupted four successive controllers during one handoff each. [Replay the crashes](https://zalana28.github.io/xorath/immortal/) or [inspect the five controller decisions](immortal/evidence/stress/outside/incident.json). These runs are separate from the counts above.
+## Beyond the fork · 100 Ghost Writers
 
-| Edition | Question | Explore |
-| --- | --- | --- |
-| [6.0 · PHOENIX](phoenix/) | Can one repair fix application code and an existing SQLite ledger? | [Replay](https://zalana28.github.io/xorath/phoenix/) |
-| [5.0 · The Multiverse Engine](V5.md) | How do 100 VM branches compare? | [Replay](https://zalana28.github.io/xorath/multiverse/) · [Release](https://github.com/zalana28/xorath/releases/tag/v5.0.0) |
-| [4.0 · The Counterfactual Debugger](debugger/) | Where did a data pipeline first diverge? | [Source at v4](https://github.com/zalana28/xorath/tree/3878a859781565edf4aaee9a6dc0d530b14aa975/debugger) |
-| [3.1 · Championship Edition](https://github.com/zalana28/xorath/releases/tag/v3.1.0) | Can 19 yes-or-no questions locate one edit in a million transactions? | [Replay](https://zalana28.github.io/xorath/forkline/) · [Video](https://zalana28.github.io/xorath/video/) |
+In a separate experiment, a payment commits and its HTTP response disappears. Writer B takes over. We restore writer A **100 times from one Point**. Each copy retries P and asks for a fresh debit. A deduplication table alone would miss the second request.
+
+| Boxd experiment | Observed outcome |
+| --- | --- |
+| [100 restored writers](https://zalana28.github.io/xorath/replay/#ghosts) | **200 explicit refusals**, zero stale debits. Up to six VM restores per wave. Two concurrent ownership checks at peak. |
+| [Loss of a primary](paradox/evidence/outer/host.json) | A first attempt stopped on HTTP 503. After a fix, B recovered through a second election. C confirmed a balance of 65,000 cents. |
+| [One distinguishing question](paradox/REPORT.md#what-did-the-question-buy) | A symbolic selector resolved 24/24 cases with a trusted quote, versus 12/24 for first fit. Six abstentions. Qwen alone found 0/3 distinguishing inputs. |
+
+## What we built during the hackathon
+
+**New in v8** — the Python continuation API, Virtax port handoff, three-member journal, restored-writer workload, fault drills, bounded repair study, verification tools and offline replay in [paradox/](paradox/).
+
+**Reused from earlier XØRATH editions** — the [Virtax lifecycle helper](immortal/infra.mjs), [guest recorder](immortal/recorder/), model loader and visual assets. The earlier receipt learner runs unchanged as a comparison. The v8 results use fresh lab runs. Earlier metrics are excluded. The [v7 documentation and earlier editions](https://github.com/zalana28/xorath/tree/v7.0.0) remain available separately.
+
+## Limits
+
+This is a cooperative research prototype using synthetic workloads on private Boxd machines in Frankfurt. The application must cooperate at a safe point. Existing TCP sessions do not migrate. The winner reservation and port change are separate operations. We tested controlled failures. Physical site loss remains untested. Evidence is signed by the operator. Boxd has not attested to it. The [field report](paradox/REPORT.md) includes failed attempts, timings and the limits of each claim.
+
+## Previous editions
+
+[The Last Writer v7](https://zalana28.github.io/xorath/last-writer/) · [IMMORTAL v7](https://zalana28.github.io/xorath/immortal/) · [PHOENIX v6](https://zalana28.github.io/xorath/phoenix/) · [Multiverse v5](https://zalana28.github.io/xorath/multiverse/) · [Debugger v4](debugger/) · [Forkline v3.1](https://zalana28.github.io/xorath/forkline/) · [All releases](https://github.com/zalana28/xorath/releases)

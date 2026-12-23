@@ -1,0 +1,289 @@
+{
+  "confirmed": true,
+  "absent": true,
+  "standbyPresent": true,
+  "removal": "destroyed xorath-px8-a",
+  "providerRoundtripMs": 1078,
+  "observedAt": 1797967892,
+  "observer": "c",
+  "proof": {
+    "run": "loss-retry",
+    "arm": {
+      "commitment": "09c1fd40558e51a3f47de8313e0bf0b5b226072c2d4f713a4da7c84619401db3",
+      "pending": {
+        "op": "pay",
+        "id": "P",
+        "amount": 30000
+      },
+      "run": "loss-retry"
+    },
+    "vm": "mch_26d328ca2bc88db6ca49",
+    "original": {
+      "arm": {
+        "commitment": "f27bfd1c7653e705635bce118419c0a5f24ea4761cb7f9c23de6a81739d127b3",
+        "pending": {
+          "op": "pay",
+          "id": "P",
+          "amount": 30000
+        },
+        "run": "loss-retry"
+      },
+      "source": {
+        "run": "loss-retry",
+        "marker": "165596db-e685-4549-a34e-7215fa8a958c",
+        "requests": [
+          {
+            "op": "pay",
+            "id": "P",
+            "amount": 30000
+          }
+        ]
+      },
+      "ctx": {
+        "run": "loss-retry",
+        "machine": "mch_069a7109d9de7c732474",
+        "epoch": 1
+      },
+      "posted": {
+        "status": 201,
+        "reason": "DEBIT",
+        "receipt": {
+          "id": "P",
+          "amount": 30000,
+          "seq": 1,
+          "epoch": 1,
+          "writer": "mch_069a7109d9de7c732474",
+          "balance": 70000
+        },
+        "rev": "305",
+        "member": "7675434383060350415",
+        "retry": 0
+      },
+      "peer": {
+        "rev": "303",
+        "value": {
+          "vm": "mch_26d328ca2bc88db6ca49"
+        },
+        "member": "7675434383060350415"
+      }
+    },
+    "first": {
+      "rev": "305",
+      "value": {
+        "id": "loss-retry",
+        "owner": "mch_069a7109d9de7c732474",
+        "epoch": 1,
+        "balance": 70000,
+        "debits": [
+          {
+            "id": "P",
+            "amount": 30000,
+            "seq": 1,
+            "epoch": 1,
+            "writer": "mch_069a7109d9de7c732474",
+            "balance": 70000
+          }
+        ],
+        "owners": [
+          "mch_069a7109d9de7c732474"
+        ]
+      },
+      "member": "14121360531129926583"
+    },
+    "premature": false,
+    "events": [
+      [
+        2,
+        3,
+        "309"
+      ],
+      [
+        3,
+        1045,
+        "310"
+      ],
+      [
+        4,
+        2094,
+        "311"
+      ],
+      [
+        5,
+        3133,
+        "312"
+      ],
+      [
+        6,
+        4171,
+        "313"
+      ],
+      [
+        7,
+        5213,
+        "314"
+      ],
+      [
+        8,
+        6045,
+        "315"
+      ],
+      [
+        9,
+        7092,
+        "316"
+      ],
+      [
+        10,
+        8131,
+        "317"
+      ],
+      [
+        11,
+        9176,
+        "318"
+      ],
+      [
+        12,
+        10220,
+        "319"
+      ],
+      [
+        13,
+        11266,
+        "320"
+      ],
+      [
+        14,
+        12098,
+        "321"
+      ],
+      [
+        15,
+        13139,
+        "322"
+      ],
+      [
+        16,
+        14187,
+        "323"
+      ],
+      [
+        17,
+        15231,
+        "324"
+      ]
+    ],
+    "expired": 23443,
+    "promoted": "326",
+    "reconciledPromotion": false,
+    "interruptions": [
+      {
+        "label": "pulse",
+        "i": 0,
+        "error": "etcd status 503"
+      }
+    ],
+    "out": {
+      "run": "loss-retry",
+      "marker": "2de28afe-9915-45cb-af38-4f9ad78ba0d3",
+      "requests": [
+        {
+          "op": "pay",
+          "id": "P",
+          "amount": 30000
+        },
+        {
+          "op": "pay",
+          "id": "P",
+          "amount": 30001
+        },
+        {
+          "op": "pay",
+          "id": "Q",
+          "amount": 5000
+        }
+      ]
+    },
+    "retry": {
+      "status": 200,
+      "reason": "REPLAY",
+      "receipt": {
+        "id": "P",
+        "amount": 30000,
+        "seq": 1,
+        "epoch": 1,
+        "writer": "mch_069a7109d9de7c732474",
+        "balance": 70000
+      },
+      "rev": "326",
+      "member": "14121360531129926583",
+      "retry": 0
+    },
+    "debit": {
+      "status": 201,
+      "reason": "DEBIT",
+      "receipt": {
+        "id": "Q",
+        "amount": 5000,
+        "seq": 2,
+        "epoch": 2,
+        "writer": "mch_26d328ca2bc88db6ca49",
+        "balance": 65000
+      },
+      "rev": "327",
+      "member": "14121360531129926583",
+      "retry": 0
+    },
+    "projection": {
+      "balance": 65000,
+      "all": [
+        {
+          "seq": 1,
+          "id": "P",
+          "amount": 30000,
+          "balance": 70000
+        },
+        {
+          "seq": 2,
+          "id": "Q",
+          "amount": 5000,
+          "balance": 65000
+        }
+      ]
+    },
+    "final": {
+      "rev": "327",
+      "value": {
+        "id": "loss-retry",
+        "owner": "mch_26d328ca2bc88db6ca49",
+        "epoch": 2,
+        "balance": 65000,
+        "debits": [
+          {
+            "id": "P",
+            "amount": 30000,
+            "seq": 1,
+            "epoch": 1,
+            "writer": "mch_069a7109d9de7c732474",
+            "balance": 70000
+          },
+          {
+            "id": "Q",
+            "amount": 5000,
+            "seq": 2,
+            "epoch": 2,
+            "writer": "mch_26d328ca2bc88db6ca49",
+            "balance": 65000
+          }
+        ],
+        "owners": [
+          "mch_069a7109d9de7c732474",
+          "mch_26d328ca2bc88db6ca49"
+        ]
+      },
+      "member": "14121360531129926583"
+    },
+    "settled": 23508,
+    "fromLastPulseMs": 8277
+  }
+}

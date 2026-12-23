@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 test ! -e _site || { echo "Choose a clean checkout without _site" >&2; exit 1; }
-mkdir -p _site/{forkline,immortal,watch,video,phoenix,multiverse}
+mkdir -p _site/{forkline,immortal,watch,video,phoenix,multiverse,last-writer,paradox,replay}
 cp demo/index.html _site/forkline/
 cp demo/video/{index.html,poster.jpg,forkline.mp4} _site/video/
 cp jury/{index.html,preview.png,last-writer.mp4} immortal/{font.css,OFL.txt} _site/watch/
@@ -21,7 +21,7 @@ node immortal/browser.cjs _site/immortal/index.html
   node --test *.test.mjs
   node verify.mjs
   python3 independent.py
-  node export.mjs ../_site/index.html
+  node export.mjs ../_site/last-writer/index.html
 )
 (
   cd phoenix
@@ -36,5 +36,8 @@ node immortal/browser.cjs _site/immortal/index.html
   node cli.mjs export evidence ../_site/multiverse/index.html
 )
 # Only add navigation to web copies. The signed engines and offline exports stay unchanged.
+node paradox/judge.mjs --replay _site/replay/index.html
+node scripts/paradox-pages.mjs
 node scripts/pages-nav.mjs
-node last-writer/browser.cjs _site/index.html
+node last-writer/browser.cjs _site/last-writer/index.html
+node scripts/paradox-browser.cjs _site

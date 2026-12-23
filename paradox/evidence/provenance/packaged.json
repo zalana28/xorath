@@ -1,0 +1,16 @@
+{
+  "started": "Tue Dec 22 19:52:44 UTC 2026",
+  "prepared": "Tue Dec 22 19:55:56 UTC 2026",
+  "writerCompleted": "Tue Dec 22 19:56:42 UTC 2026",
+  "forkCompleted": "Tue Dec 22 19:58:19 UTC 2026",
+  "packageBase": "b12507c",
+  "installerHashes": {
+    "box.sh": "a7418816ed1ffcd8d1450c3efeb49df7636dfa55bc29ba1b3f29db677189e7e8",
+    "install.sh": "09f55c809ea3431bb617d4330f5de907422ae4dee1fa2108cceae5a81c1da091",
+    "launch.sh": "81f5f5a0d75f915c8152d4d79eb5750a110671691c8b02ce7d602aabeb90f238",
+    "prepare-workers.sh": "d3ce05f269ad27259c0dac98f82a351f3246584573c4b406671886e5b9f246dc",
+    "prepare.sh": "e637e091e0c4bdb4877fcbad938074bc6abec1c9f7d0b53e2589473322e8a317",
+    "quorum.sh": "28ba4650d30612a56cfca3bd8450d65d53ff21703b1a53a63be301738f2573b5",
+    "setup.sh": "595b86d0b208c3519ce40d7b220d7d385cfdcd913c28e1a8ac24a5fbe0884cf4"
+  }
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Watch vmfork() on Boxd · XØRATH v8.0 PARADOX</title>
+    <meta
+      name="description"
+      content="A two-minute recording of the Python continuation and 100 Ghost Writers on Boxd, followed by an offline evidence replay."
+    />
+    <link rel="stylesheet" href="../font.css" />
+    <link rel="stylesheet" href="../fork.css" />
+    <style>
+      h1 {
+        font-size: clamp(36px, 5vw, 72px);
+        letter-spacing: -0.058em;
+        margin: 34px 0 18px;
+      }
+      .cinema {
+        grid-template-columns: minmax(0, 2.2fr) minmax(272px, 1fr);
+        align-items: start;
+        padding: 10px 0 36px;
+        gap: 30px;
+      }
+      video {
+        width: 100%;
+        height: auto;
+        display: block;
+        aspect-ratio: 1440/1036;
+        background: #091817;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border-radius: 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 16px;
+        padding: 14px;
+      }
+      button[aria-current="step"] {
+        background: var(--surface);
+        box-shadow: inset 3px 0 var(--mint);
+      }
+      button span {
+        font-variant-numeric: tabular-nums;
+        color: var(--dim);
+        margin-right: 9px;
+      }
+      aside h2 {
+        font-size: 23px;
+        margin: 8px 0 15px;
+      }
+      aside p {
+        margin: 20px 0 5px;
+        font-size: 16px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+        color: var(--mint);
+        padding: 14px 0;
+      }
+      details p {
+        margin: 12px 0;
+        max-width: 68ch;
+      }
+      @media (max-width: 830px) {
+        .cinema {
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        header nav {
+          justify-content: flex-start;
+          gap: 0 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="../" class="brand">XØRATH <span>/ PARADOX v8.0</span></a>
+      <nav aria-label="Project">
+        <a href="../">Branches</a><a href="../replay/">Replay</a
+        ><a href="https://github.com/zalana28/xorath">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Watch <span>vmfork()</span> on Boxd</h1>
+      <div class="cinema">
+        <div>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="preview.png"
+            aria-label="PARADOX demonstration with on-screen text and no audio"
+          >
+            <source src="paradox.mp4" type="video/mp4" />
+            <source src="demo.webm" type="video/webm" />
+          </video>
+          <details>
+            <summary>Read the demonstration transcript</summary>
+            <p>
+              <strong>0:00 · Python continuations.</strong> We suspend a Python
+              payment importer six bytes into a UTF-8 record, leaving 64 inserts
+              uncommitted. One Virtax Point gives eight copies their own index.
+              VM 4 returns all 66 expected rows, handles retries and rejects the
+              conflicting charge. A new HTTP request to the same port, 31415,
+              returns its result.
+            </p>
+            <p>
+              <strong>0:30 · 100 Ghost Writers.</strong> A payment commits, the
+              connection closes and a standby takes over. One hundred copies of
+              the old writer resume from a Point in waves of up to six. Each
+              tries the old payment and a fresh ID. All 200 stale requests are
+              refused. The final balance is 65,000 cents.
+            </p>
+            <p>
+              <strong>1:37 · Evidence replay.</strong> Restore 42 reveals both
+              refusals. During a separate primary deletion, a standby stopped on
+              HTTP 503. After a fix, the standby survived a new election. A
+              separate repair trial resolved 24 cases with a distinguishing
+              question and withheld all six repairs when no reference answer
+              arrived.
+            </p>
+          </details>
+        </div>
+        <aside>
+          <h2>Jump to a chapter</h2>
+          <button type="button" data-start="0" aria-current="step">
+            <span>0:00</span>vmfork(8)
+          </button>
+          <button type="button" data-start="30.24">
+            <span>0:30</span>100 Ghost Writers
+          </button>
+          <button type="button" data-start="97.12">
+            <span>1:37</span>Evidence replay
+          </button>
+          <p id="chapter">Boxd recording · Original speed</p>
+          <p class="hint">
+            2:17 · Silent with on-screen text. All payments use synthetic data.
+          </p>
+          <a href="../replay/">Explore the recorded results →</a>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a href="../">Back to vmfork()</a><a href="paradox.mp4">Open MP4</a
+      ><a href="../watch/">Watch v7.0</a>
+    </footer>
+    <script>
+      const video = document.querySelector("video");
+      const chapters = Array.from(document.querySelectorAll("[data-start]"));
+      const labels = [
+        "Boxd recording · Original speed",
+        "Boxd recording · 3× speed",
+        "Recorded evidence · Offline replay",
+      ];
+      function current() {
+        const i = chapters.findLastIndex(
+          (b) => video.currentTime >= Number(b.dataset.start),
+        );
+        chapters.forEach((b, k) =>
+          k === i
+            ? b.setAttribute("aria-current", "step")
+            : b.removeAttribute("aria-current"),
+        );
+        document.querySelector("#chapter").textContent = labels[i];
+      }
+      for (const b of chapters)
+        b.onclick = () => {
+          video.currentTime = Number(b.dataset.start);
+          current();
+          video.play().catch(() => {
+            document.querySelector("#chapter").textContent =
+              "Use the video controls or open the MP4 below.";
+          });
+        };
+      video.addEventListener("timeupdate", current);
+    </script>
+  </body>
+</html>

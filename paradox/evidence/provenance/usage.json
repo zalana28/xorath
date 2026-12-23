@@ -1,0 +1,116 @@
+{
+  "observed": 1797969548,
+  "baselineMatched": true,
+  "machines": [
+    {
+      "role": "first-a",
+      "providerIdHash": "d7cb901f56c10804a60b1afe6fa9eea8f1ca7fa19196114bfaccde7cbaede552",
+      "currency": "usd",
+      "period_start": 1797966000,
+      "period_end": 1797967800,
+      "cost_micro": 93812,
+      "running_seconds": 1064,
+      "complete": true,
+      "status": "deleted"
+    },
+    {
+      "role": "a",
+      "providerIdHash": "8181531ca86fa8fb9c10482355bcbd11e5d2975298a06ad71518effde27e3bae",
+      "currency": "usd",
+      "period_start": 1797966900,
+      "period_end": 1797968700,
+      "cost_micro": 14142,
+      "running_seconds": 307,
+      "complete": true,
+      "status": "deleted"
+    },
+    {
+      "role": "b",
+      "providerIdHash": "c3d4af48646ffcab3abe3d11e796730a7868d0e41a78d24ffe084e9af5525a22",
+      "currency": "usd",
+      "period_start": 1797966000,
+      "period_end": 1797968700,
+      "cost_micro": 122071,
+      "running_seconds": 1435,
+      "complete": true,
+      "status": "deleted"
+    },
+    {
+      "role": "c",
+      "providerIdHash": "49baa802cf6c728cb0ea36e5a5c7edd6ff34d0a76ab69b63e85e7349b924ea3a",
+      "currency": "usd",
+      "period_start": 1797966000,
+      "period_end": 1797968700,
+      "cost_micro": 5252,
+      "running_seconds": 1438,
+      "complete": true,
+      "status": "deleted"
+    },
+    {
+      "role": "pristine/a",
+      "providerIdHash": "f4cc5e5b8060f2fc49a28affe2f96b73f6b17c4dcc719241c76e47e5c1a9094e",
+      "currency": "usd",
+      "period_start": 1797967800,
+      "period_end": 1797969536,
+      "cost_micro": 41196,
+      "running_seconds": 825,
+      "complete": false,
+      "status": "deleted"
+    },
+    {
+      "role": "pristine/b",
+      "providerIdHash": "f900387b75b2907b4a07a4673b335620ac8e41748ad3a76ac5f739928872ce25",
+      "currency": "usd",
+      "period_start": 1797967800,
+      "period_end": 1797969538,
+      "cost_micro": 67183,
+      "running_seconds": 824,
+      "complete": false,
+      "status": "deleted"
+    },
+    {
+      "role": "pristine/c",
+      "providerIdHash": "611a66db3c90ee274fbe3526f3ef13e1eec345cf1dcb7a082a4f0ba20086a14d",
+      "currency": "usd",
+      "period_start": 1797967800,
+      "period_end": 1797969540,
+      "cost_micro": 2729,
+      "running_seconds": 823,
+      "complete": false,
+      "status": "deleted"
+    },
+    {
+      "role": "shipping/a",
+      "providerIdHash": "e5bfadc662e586d7806c86588ae0e8718b7ef3ab94d9f168d94bf6b127350216",
+      "currency": "usd",
+      "period_start": 1797968700,
+      "period_end": 1797969542,
+      "cost_micro": 4726,
+      "running_seconds": 145,
+      "complete": false,
+      "status": "deleted"
+    },
+    {
+      "role": "shipping/b",
+      "providerIdHash": "2d9f2752145f816ec9a210095ed499e30c94d980b334d3d72c8c1fd6cf973207",
+      "currency": "usd",
+      "period_start": 1797968700,
+      "period_end": 1797969544,
+      "cost_micro": 4920,
+      "running_seconds": 147,
+      "complete": false,
+      "status": "deleted"
+    },
+    {
+      "role": "shipping/c",
+      "providerIdHash": "b2a22898d68fe1b18365600e691166a1f4b90f0087f387466187ec06e4c3d31c",
+      "currency": "usd",
+      "period_start": 1797968700,
+      "period_end": 1797969545,
+      "cost_micro": 463,
+      "running_seconds": 139,
+      "complete": false,
+      "status": "deleted"
+    }
+  ]
+}

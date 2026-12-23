@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>vmfork() · XØRATH v8.0 PARADOX</title>
+    <meta
+      name="description"
+      content="Resume one Python transaction in eight Virtax VMs. Inspect all eight branches and see why only one earned port 31415."
+    />
+    <meta
+      property="og:image"
+      content="https://zalana28.github.io/xorath/paradox/vmfork.png"
+    />
+    <link rel="stylesheet" href="font.css" />
+    <link rel="stylesheet" href="fork.css" />
+  </head>
+  <body>
+    <a class="skip" href="#branches">Skip to the branches</a>
+    <header>
+      <a class="brand" href="./">XØRATH <span>/ PARADOX v8.0</span></a>
+      <nav aria-label="Project">
+        <a href="replay/">Replay</a
+        ><a
+          href="https://github.com/zalana28/xorath/blob/main/paradox/REPORT.md"
+          >Field report</a
+        ><a href="#archive">Archive</a
+        ><a href="https://github.com/zalana28/xorath">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <div class="intro">
+          <h1>vmfork<span>(8)</span></h1>
+          <p class="lead">One Python call.<br />Eight VMs. One port.</p>
+          <p>
+            Freeze a Python importer mid-transaction. Resume it in eight virtual
+            machines from one Virtax Point. Only one gets the original port.
+          </p>
+          <div class="actions">
+            <a class="watch" href="paradox/"
+              ><svg
+                aria-hidden="true"
+                height="18"
+                width="16"
+                viewBox="0 0 16 18"
+              >
+                <path d="M1 1 L15 9 1 17Z" fill="currentColor" /></svg
+              >Watch demo · 2:17</a
+            >
+            <a href="replay/">Full replay <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="inspector" id="branches" tabindex="-1">
+          <div class="caption">
+            <h2>Choose a branch</h2>
+            <span>Boxd · Recorded run</span>
+          </div>
+          <div class="tree">
+            <div class="source">Point</div>
+            <svg
+              class="paths"
+              aria-hidden="true"
+              viewBox="0 0 100 400"
+              preserveAspectRatio="none"
+            >
+              <!--paths-->
+            </svg>
+            <div
+              role="group"
+              aria-label="Recorded virtual machines"
+              id="options"
+            >
+              <!--branches-->
+            </div>
+          </div>
+          <div class="outcome" role="status" aria-atomic="true">
+            <h3>
+              <span id="vm">VM 4</span>
+              <span id="result">66 rows · Port 31415</span>
+            </h3>
+            <p id="verdict">
+              It rejected the changed amount. Compare VM 5, which wrote the same
+              number of rows.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split" id="decisions">
+        <div>
+          <h2>Why did only one VM win?</h2>
+          <p>
+            Python had read the first byte of “é” in “café”. SQLite held 64
+            uncommitted inserts. The restored VMs finished the same five
+            requests with different rules for handling retries.
+          </p>
+          <p>
+            VM 4 rejected a changed amount. VM 5 treated it as a harmless retry.
+            Counting rows alone would have missed the error.
+          </p>
+          <a href="replay/#forks" id="inspect"
+            >Inspect the complete receipt →</a
+          >
+        </div>
+        <div>
+          <table>
+            <caption>
+              Import decisions
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Request</th>
+                <th scope="col">Expected</th>
+                <th scope="col" id="selected">VM 4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!--decisions-->
+            </tbody>
+          </table>
+          <p class="hint">200 replayed · 409 conflict · 201 inserted</p>
+          <button id="compare" type="button">Compare VM 5</button>
+        </div>
+      </section>
+
+      <section class="split" id="how">
+        <div>
+          <h2>Inside the fork</h2>
+          <p>
+            The Python thread pauses. A guest service observes the restore and
+            the controller assigns each copy a different index and random seed.
+            The file, stack and open SQLite transaction survive.
+          </p>
+          <a
+            href="https://github.com/zalana28/xorath/blob/main/paradox/vmfork/example.py"
+            >Read the Python importer →</a
+          >
+        </div>
+        <div>
+          <pre
+            aria-label="Python interface, simplified"
+          ><code>from vmfork import vmfork, win
+
+i = <b>vmfork(8)</b>
+win(import_payments(plans[i]))</code></pre>
+          <p class="hint">
+            The controller checks each proposal, reserves ownership in etcd and
+            points the original Virtax port at the winner. It closes seven
+            losing VMs and verifies the result over a new HTTP connection.
+          </p>
+        </div>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Test the failure cases</h2>
+          <p>
+            Three more experiments use synthetic payments on private Boxd
+            machines in Frankfurt. Pick a recording to inspect its evidence.
+          </p>
+        </div>
+        <div class="index">
+          <a href="replay/#ghosts"
+            >100 Ghost Writers <span>200 stale requests refused</span></a
+          >
+          <a href="replay/#failures"
+            >Lose a primary <span>One failure and a successful retry</span></a
+          >
+          <a href="replay/#questions"
+            >Ask one question
+            <span>24 correct decisions, 6 abstentions</span></a
+          >
+        </div>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Verify the run</h2>
+          <p>
+            From the repository root, use Node 24.24+ and Python 3.10+. The
+            offline judge checks the operator signature and recomputes the
+            results in two languages. Boxd has not independently attested to the
+            evidence.
+          </p>
+        </div>
+        <div>
+          <pre><code>node paradox/judge.mjs</code></pre>
+          <div class="actions">
+            <a
+              href="https://github.com/zalana28/xorath/blob/main/paradox/LAB.md"
+              >Run on Virtax →</a
+            ><a
+              href="https://github.com/zalana28/xorath/tree/main/paradox/evidence"
+              >View evidence →</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="split" id="archive">
+        <div>
+          <h2>Earlier editions</h2>
+          <p>Return to the previous replays, films and source code.</p>
+        </div>
+        <div class="index">
+          <a href="last-writer/">The Last Writer <span>v7.0 · Replay</span></a>
+          <a href="watch/">The Last Writer <span>v7.0 · Film 2:10</span></a>
+          <a href="immortal/">IMMORTAL <span>v7.0 · Four crashes</span></a>
+          <a href="phoenix/">PHOENIX <span>v6.0 · Replay</span></a>
+          <a href="multiverse/"
+            >The Multiverse Engine <span>v5.0 · Replay</span></a
+          >
+          <a href="https://github.com/zalana28/xorath/tree/main/debugger"
+            >Counterfactual Debugger <span>v4.0 · Source</span></a
+          >
+          <a href="forkline/">Forkline <span>v3.1 · Replay</span></a>
+          <a href="video/">Forkline <span>v3.1 · Film</span></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>XØRATH v8.0 PARADOX</span
+      ><a href="#branches">Back to the branches ↑</a>
+    </footer>
+    <script type="application/json" id="records">
+      <!--records-->
+    </script>
+    <script src="fork.js"></script>
+  </body>
+</html>

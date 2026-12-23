@@ -1,0 +1,1 @@
+{"run":"study-refund","point":"pnt_151b2b5a0185aa367006","arm":{"commitment":"e5218ed9c0cc4f007d8ed70567092c93e1d06e2015e7061381cef3da32580c60","pending":{"op":"pay","id":"P","amount":30000},"run":"study-refund"},"vm":"mch_c02b1b6bb0d060320bbc","results":["refund0","refund1","refund2","refund3","refund4","refund5","refund6","refund7","refund8","refund9"]}

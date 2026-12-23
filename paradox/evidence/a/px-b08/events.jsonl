@@ -1,0 +1,13 @@
+{"phase":"armed","elapsed":24516,"vm":"mch_bdcda55b5c2998213e0e"}
+{"phase":"captured","elapsed":25218,"point":"pnt_f3aa9b6ecd3250fd2207"}
+{"phase":"connection-lost","elapsed":26646,"revision":"18"}
+{"phase":"standby-active","elapsed":27314,"vm":"mch_8e5a5be6fc83087b531d","balance":65000}
+{"phase":"refused","elapsed":36675,"ordinal":1,"vm":"mch_6a5e54d65ddcaac65232","id":"ghost-mch_6a5e54d65ddcaac65232-2d5a4bde6583","ms":9162}
+{"phase":"refused","elapsed":36675,"ordinal":2,"vm":"mch_7c77c90fdfb0cd42bc76","id":"ghost-mch_7c77c90fdfb0cd42bc76-2d5a4bde6583","ms":8804}
+{"phase":"refused","elapsed":36675,"ordinal":3,"vm":"mch_d70f364d2cab1a28cfe2","id":"ghost-mch_d70f364d2cab1a28cfe2-2d5a4bde6583","ms":8851}
+{"phase":"refused","elapsed":36675,"ordinal":4,"vm":"mch_c87a900ec3d392f147cd","id":"ghost-mch_c87a900ec3d392f147cd-2d5a4bde6583","ms":8996}
+{"phase":"refused","elapsed":36675,"ordinal":5,"vm":"mch_856fe4c804bde3bbd559","id":"ghost-mch_856fe4c804bde3bbd559-2d5a4bde6583","ms":7588}
+{"phase":"refused","elapsed":36675,"ordinal":6,"vm":"mch_0c0692f369d9c2c2ccbe","id":"ghost-mch_0c0692f369d9c2c2ccbe-2d5a4bde6583","ms":8916}
+{"phase":"refused","elapsed":39957,"ordinal":7,"vm":"mch_61d7e4f2c8598feec9d6","id":"ghost-mch_61d7e4f2c8598feec9d6-2d5a4bde6583","ms":2963}
+{"phase":"refused","elapsed":39957,"ordinal":8,"vm":"mch_94996d89d72414a1757f","id":"ghost-mch_94996d89d72414a1757f-2d5a4bde6583","ms":3080}
+{"phase":"verified","elapsed":39968,"count":8,"balance":65000}
