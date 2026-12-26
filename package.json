@@ -1,6 +1,6 @@
 {
-  "name": "xorath",
-  "version": "9.0.0",
+  "name": "forkline",
+  "version": "3.1.0",
   "description": "Resumable VM continuations, fenced publication and crash recovery on Virtax",
   "scripts": {
     "judge:v9": "node resurrection/judge.mjs",
