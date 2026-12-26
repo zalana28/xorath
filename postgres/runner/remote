@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+source ./env
+boxd machine exec "$XR_ID" --region fra --timeout 2200 -- bash -lc "set -eu; cd /tmp/xorath; $1"

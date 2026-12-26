@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.840
+You promised a customer $76.06.
+
+00:00:05.050 --> 00:00:08.860
+Two price feeds are stuck in the same
+Postgres lock queue.
+
+00:00:08.940 --> 00:00:10.780
+Which one do you cancel?
+
+00:00:11.000 --> 00:00:13.000
+Both show the same query.
+
+00:00:13.100 --> 00:00:15.900
+Their pending price changes are
+hidden.
+
+00:00:16.150 --> 00:00:18.000
+Restart the database,
+
+00:00:18.000 --> 00:00:21.980
+and you lose the very sessions you
+need to investigate.
+
+00:00:22.200 --> 00:00:26.900
+So on Boxd, we used Virtax to capture
+the whole machine,
+
+00:00:26.900 --> 00:00:29.800
+with five clients still connected.
+
+00:00:30.200 --> 00:00:33.600
+From that single Point, we tried eight
+different interventions
+
+00:00:33.600 --> 00:00:35.900
+in eight isolated machines.
+
+00:00:36.000 --> 00:00:38.100
+Keep both feeds,
+
+00:00:38.100 --> 00:00:40.800
+and checkout misses the quote by one
+cent.
+
+00:00:41.000 --> 00:00:42.550
+Cancel B and commit.
+
+00:00:42.550 --> 00:00:45.920
+The price is right. All 20,000
+rankings survive.
+
+00:00:46.100 --> 00:00:47.700
+Retry the order.
+
+00:00:47.750 --> 00:00:49.960
+There's still just one row.
+
+00:00:50.000 --> 00:00:52.910
+Now change the case. Same visible
+queue.
+
+00:00:53.050 --> 00:00:54.900
+This time, cancel A.
+
+00:00:55.000 --> 00:00:57.290
+In case three, keep both.
+
+00:00:57.300 --> 00:00:59.900
+In case four, nothing passes.
+
+00:01:00.220 --> 00:01:03.450
+XØRATH checks what the clients
+actually received.
+
+00:01:03.500 --> 00:01:05.800
+If every option fails, it stops.
+
+00:01:06.000 --> 00:01:09.100
+We also tested a separate schema
+migration
+
+00:01:09.100 --> 00:01:12.700
+on 300,000 products, eight ways per
+method.
+
+00:01:13.000 --> 00:01:15.350
+Virtax finished in 21 seconds.
+
+00:01:15.360 --> 00:01:17.500
+SQL replay took 115.
+
+00:01:17.510 --> 00:01:19.950
+Binary restore took 57.
+
+00:01:20.000 --> 00:01:23.550
+Both controls recovered the right
+data, using new connections.
+
+00:01:23.550 --> 00:01:25.950
+That's one batch on one host.
+
+00:01:26.000 --> 00:01:27.660
+Try all four cases.
+
+00:01:27.710 --> 00:01:29.950
+Check the receipts yourself.

@@ -1,0 +1,6 @@
+# Pilot records and exclusions
+
+- **qone** used 1,500 products and one Virtax response. A detached restart failed before exporting a receipt. A malformed multi-file tail invocation obscured the underlying error. We changed the diagnostics and synced the readiness marker. This failure does not establish why the first boot failed.
+- **qtwo** used 2,000 products. The eight-branch pilot and the SQL and binary controls completed. It preceded the exported snapshot, source revalidation and separate ranking checks, so it is excluded from the main matrix.
+- **scale-first.log** is the controller output for the first 300,000-product attempt. No complete evidence archive survived for this particular run. The host expired before transfer. This log is excluded from all timing ratios, verified totals and the interactive view. The full trial was rerun on a fresh host with the same scripts, seed and scale.
+- The Ubuntu controls originally assumed a postgres role on a user-owned cluster. A preliminary IPC launcher also recorded the short-lived inspection shell as leader. Both setup errors were corrected before the controls in evidence/control.json and evidence/ipc.json. The plain CRIU dump failure is included in full.

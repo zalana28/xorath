@@ -1,0 +1,97 @@
+{
+  "m": {
+    "vm": "mch_ddd697243e34ad64a2c4",
+    "disk": "dsk_09a49dbe6ad0062c12e7",
+    "network": "net_a58fdb21eae354975e56",
+    "point": "pnt_726f19e75a4fcd88c783",
+    "mode": "resume"
+  },
+  "op": "cancel-waiters",
+  "matched": true,
+  "eligible": false,
+  "readyMs": 10507,
+  "wallMs": 14055,
+  "outcome": {
+    "acted": [
+      {
+        "victim": "shopper",
+        "pid": 169,
+        "sent": true
+      },
+      {
+        "victim": "checkout",
+        "pid": 177,
+        "sent": true
+      },
+      {
+        "victim": "price_ddl",
+        "pid": 161,
+        "sent": true
+      },
+      {
+        "victim": "promo_ddl",
+        "pid": 155,
+        "sent": true
+      }
+    ],
+    "interim": {
+      "start": "2026-12-26T06:12:46.119769+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723491776975814695",
+      "sessions": [
+        {
+          "app": "reindexer",
+          "pid": 138,
+          "xid": "743",
+          "started": "2026-12-26T06:12:46.339481+00:00",
+          "txn": "2026-12-26T06:12:46.34117+00:00",
+          "issued": "2026-12-26T06:12:46.496799+00:00",
+          "state": "idle in transaction",
+          "type": "Client",
+          "event": "ClientRead",
+          "sql": "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;",
+          "mode": "AccessShareLock",
+          "granted": true,
+          "since": null,
+          "blockers": []
+        }
+      ]
+    },
+    "visible": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    },
+    "end": {
+      "start": "2026-12-26T06:12:46.119769+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723491776975814695",
+      "sessions": []
+    },
+    "features": {
+      "count": 2000,
+      "sum": 24225244,
+      "fingerprint": "78d5f04a3b032e81916d0ffb16471c0d",
+      "published_by": "743",
+      "writers": 1
+    },
+    "schema": {
+      "orders": 0,
+      "cents": null,
+      "columns": [
+        "id",
+        "price",
+        "listing"
+      ]
+    },
+    "replies": {
+      "shopper": "ERROR:  canceling statement due to user request",
+      "checkout": "ERROR:  canceling statement due to user request",
+      "price_ddl": "ERROR:  canceling statement due to user request",
+      "promo_ddl": "ERROR:  canceling statement due to user request",
+      "reindexer": ""
+    }
+  }
+}

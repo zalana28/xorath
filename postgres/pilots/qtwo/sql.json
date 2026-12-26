@@ -1,0 +1,96 @@
+{
+  "m": {
+    "vm": "mch_3c69cf42a6d01c67a481",
+    "disk": "dsk_1a75600c68fc1e4761ae",
+    "network": "net_2cafbfffb6f6777e6ba6",
+    "point": "pnt_726f19e75a4fcd88c783",
+    "mode": "sql"
+  },
+  "op": "cancel-migrations",
+  "matched": false,
+  "eligible": true,
+  "readyMs": 9488,
+  "wallMs": 9839,
+  "outcome": {
+    "acted": [
+      {
+        "victim": "price_ddl",
+        "pid": 112,
+        "sent": true
+      },
+      {
+        "victim": "promo_ddl",
+        "pid": 103,
+        "sent": true
+      }
+    ],
+    "interim": {
+      "start": "2026-12-26T06:13:17.827553+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723491776975814695",
+      "sessions": [
+        {
+          "app": "reindexer",
+          "pid": 66,
+          "xid": "746",
+          "started": "2026-12-26T06:13:18.951332+00:00",
+          "txn": "2026-12-26T06:13:18.985859+00:00",
+          "issued": "2026-12-26T06:13:19.518417+00:00",
+          "state": "idle in transaction",
+          "type": "Client",
+          "event": "ClientRead",
+          "sql": "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;",
+          "mode": "AccessShareLock",
+          "granted": true,
+          "since": null,
+          "blockers": []
+        }
+      ]
+    },
+    "visible": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    },
+    "end": {
+      "start": "2026-12-26T06:13:17.827553+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723491776975814695",
+      "sessions": []
+    },
+    "features": {
+      "count": 2000,
+      "sum": 24225244,
+      "fingerprint": "78d5f04a3b032e81916d0ffb16471c0d",
+      "published_by": "746",
+      "writers": 1
+    },
+    "schema": {
+      "orders": 1,
+      "cents": 6139,
+      "columns": [
+        "id",
+        "price",
+        "listing"
+      ]
+    },
+    "replies": {
+      "shopper": {
+        "pid": 117,
+        "sku": 719,
+        "cents": 6139
+      },
+      "checkout": {
+        "pid": 125,
+        "ref": "order-18",
+        "sku": 719,
+        "cents": 6139
+      },
+      "price_ddl": "ERROR:  canceling statement due to user request",
+      "promo_ddl": "ERROR:  canceling statement due to user request",
+      "reindexer": ""
+    }
+  }
+}

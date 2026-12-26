@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+source ./env
+[[ $# == 4 && $1 =~ ^q[a-z0-9]{2,12}$ && $2 =~ ^[0-9]+$ && $3 =~ ^[0-9]+$ && $4 =~ ^(all|live|drift)$ ]] || exit 2
+driver=run
+[[ $1 != qb1 && $1 != qb2 ]] || driver=paired
+./inner "cd pg;node $driver.mjs $1 $2 $3 $4" > "$XR_TMP/$1.log" 2>&1 || { tail -c 800 "$XR_TMP/$1.log";exit 1; }
+tail -c 490 "$XR_TMP/$1.log"

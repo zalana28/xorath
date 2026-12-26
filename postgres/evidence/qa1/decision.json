@@ -1,0 +1,25 @@
+{
+  "decisionMs": 14504,
+  "totalMs": 14615,
+  "winner": "mch_a4f3e401bd92657fcfa8",
+  "action": "cancel-migrations",
+  "receipt": [
+    {
+      "orders": 1,
+      "cents": 7631,
+      "ref": "order-41",
+      "sku": 6192
+    },
+    {
+      "count": 20000,
+      "sum": 242196952,
+      "fingerprint": "00f061024b747a113405e66a4f047fb6",
+      "published_by": "743",
+      "writers": 1
+    },
+    {
+      "count": 1,
+      "sample": 7631
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "m": {
+    "vm": "mch_f9acfe2de29fc169eab1",
+    "disk": "dsk_143a10976a5703054718",
+    "network": "net_899afd5d912feec27c32",
+    "point": "pnt_135e03d9d2cad53b2163",
+    "mode": "binary"
+  },
+  "before": {
+    "graph": {
+      "start": "2026-12-26T06:19:32.975441+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723493270562869283",
+      "sessions": [
+        {
+          "app": "checkout",
+          "pid": 119,
+          "xid": null,
+          "started": "2026-12-26T06:19:35.324951+00:00",
+          "txn": "2026-12-26T06:19:35.395393+00:00",
+          "issued": "2026-12-26T06:19:35.395393+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "INSERT INTO orders SELECT 'order-44',id,price FROM catalog WHERE id=6645 RETURNING json_build_object('pid',pg_backend_pid(),'ref',ref,'sku',sku,'cents',cents)",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T06:19:35.398733+00:00",
+          "blockers": [
+            91,
+            101
+          ]
+        },
+        {
+          "app": "price_ddl",
+          "pid": 101,
+          "xid": "748",
+          "started": "2026-12-26T06:19:34.905422+00:00",
+          "txn": "2026-12-26T06:19:34.966473+00:00",
+          "issued": "2026-12-26T06:19:34.966473+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "ALTER TABLE catalog ADD COLUMN price_ddl integer",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T06:19:34.968168+00:00",
+          "blockers": [
+            65,
+            91
+          ]
+        },
+        {
+          "app": "promo_ddl",
+          "pid": 91,
+          "xid": "747",
+          "started": "2026-12-26T06:19:34.609008+00:00",
+          "txn": "2026-12-26T06:19:34.759494+00:00",
+          "issued": "2026-12-26T06:19:34.759494+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "ALTER TABLE catalog ADD COLUMN promo_ddl integer",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T06:19:34.773804+00:00",
+          "blockers": [
+            65
+          ]
+        },
+        {
+          "app": "reindexer",
+          "pid": 65,
+          "xid": "746",
+          "started": "2026-12-26T06:19:34.070404+00:00",
+          "txn": "2026-12-26T06:19:34.113253+00:00",
+          "issued": "2026-12-26T06:19:34.297752+00:00",
+          "state": "idle in transaction",
+          "type": "Client",
+          "event": "ClientRead",
+          "sql": "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;",
+          "mode": "AccessShareLock",
+          "granted": true,
+          "since": null,
+          "blockers": []
+        },
+        {
+          "app": "shopper",
+          "pid": 110,
+          "xid": null,
+          "started": "2026-12-26T06:19:35.11639+00:00",
+          "txn": "2026-12-26T06:19:35.161492+00:00",
+          "issued": "2026-12-26T06:19:35.161492+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "SELECT json_build_object('pid',pg_backend_pid(),'sku',id,'cents',price) FROM catalog WHERE id=6645",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T06:19:35.161761+00:00",
+          "blockers": [
+            91,
+            101
+          ]
+        }
+      ]
+    },
+    "sockets": "reindexer 63 socket:[496] ;price_ddl 99 socket:[511] ;promo_ddl 88 socket:[506] ;shopper 107 socket:[516] ;checkout 116 socket:[521] ;",
+    "prepared": {
+      "count": 20000,
+      "sum": 242294156,
+      "fingerprint": "f9e4399c31cf06c743883b6e0b223a9c",
+      "published_by": "746",
+      "writers": 1
+    },
+    "hidden": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    },
+    "workMs": 313,
+    "boot": "7e7ce0dd-171f-48b8-9f31-21019b0784f9",
+    "checkpoint": "e37a000880a3fdde7715a0137e49f1a0b58548ee7579c5124d18e6355d390f2f",
+    "bytes": 360021,
+    "exported": "00000004-00000002-1",
+    "imported": 0
+  },
+  "elapsedMs": 9664
+}

@@ -1,0 +1,325 @@
+{
+  "engine": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+  "criu": "Version: 4.2",
+  "check": "Looks good.",
+  "kernel": "7.0.0-48-generic",
+  "before": {
+    "graph": {
+      "start": "2026-12-26T06:16:50.413213+00:00",
+      "engine": "PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit",
+      "dbid": "7723492842307617775",
+      "sessions": [
+        {
+          "app": "checkout",
+          "pid": 13391,
+          "xid": null,
+          "started": "2026-12-26T06:16:51.890996+00:00",
+          "txn": "2026-12-26T06:16:51.893082+00:00",
+          "issued": "2026-12-26T06:16:51.893082+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "INSERT INTO orders SELECT 'order-41',id,price FROM catalog WHERE id=6192 RETURNING json_build_object('pid',pg_backend_pid(),'ref',ref,'sku',sku,'cents',cents)",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.89333+00:00",
+          "blockers": [
+            13376,
+            13380
+          ]
+        },
+        {
+          "app": "price_ddl",
+          "pid": 13376,
+          "xid": "758",
+          "started": "2026-12-26T06:16:51.841846+00:00",
+          "txn": "2026-12-26T06:16:51.844257+00:00",
+          "issued": "2026-12-26T06:16:51.844257+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "ALTER TABLE catalog ADD COLUMN price_ddl integer",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.844486+00:00",
+          "blockers": [
+            13343
+          ]
+        },
+        {
+          "app": "promo_ddl",
+          "pid": 13380,
+          "xid": "759",
+          "started": "2026-12-26T06:16:51.853741+00:00",
+          "txn": "2026-12-26T06:16:51.857267+00:00",
+          "issued": "2026-12-26T06:16:51.857267+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "ALTER TABLE catalog ADD COLUMN promo_ddl integer",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.857543+00:00",
+          "blockers": [
+            13343,
+            13376
+          ]
+        },
+        {
+          "app": "reindexer",
+          "pid": 13343,
+          "xid": "757",
+          "started": "2026-12-26T06:16:50.684687+00:00",
+          "txn": "2026-12-26T06:16:50.687059+00:00",
+          "issued": "2026-12-26T06:16:51.769075+00:00",
+          "state": "idle in transaction",
+          "type": "Client",
+          "event": "ClientRead",
+          "sql": "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;",
+          "mode": "AccessShareLock",
+          "granted": true,
+          "since": null,
+          "blockers": []
+        },
+        {
+          "app": "shopper",
+          "pid": 13385,
+          "xid": null,
+          "started": "2026-12-26T06:16:51.86838+00:00",
+          "txn": "2026-12-26T06:16:51.870473+00:00",
+          "issued": "2026-12-26T06:16:51.870473+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "SELECT json_build_object('pid',pg_backend_pid(),'sku',id,'cents',price) FROM catalog WHERE id=6192",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.87059+00:00",
+          "blockers": [
+            13376,
+            13380
+          ]
+        }
+      ]
+    },
+    "sockets": "reindexer 13341 socket:[57846] ;price_ddl 13374 socket:[56710] ;promo_ddl 13378 socket:[60602] ;shopper 13382 socket:[58781] ;checkout 13389 socket:[53025] ;",
+    "prepared": {
+      "count": 20000,
+      "sum": 242196952,
+      "fingerprint": "00f061024b747a113405e66a4f047fb6",
+      "published_by": "757",
+      "writers": 1
+    },
+    "hidden": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    }
+  },
+  "root": 13285,
+  "dump": {
+    "code": 1,
+    "ms": 87,
+    "diagnostic": "Error (criu/cr-dump.c:477): Task 13322 with SysVIPC shmem map @7d090b097000 doesn't live in IPC ns\nError (criu/cr-dump.c:1774): Dump mappings (pid: 13322) failed with -1\nError (criu/cr-dump.c:2128): Dumping FAILED."
+  },
+  "after": {
+    "graph": {
+      "start": "2026-12-26T06:16:50.413213+00:00",
+      "engine": "PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit",
+      "dbid": "7723492842307617775",
+      "sessions": [
+        {
+          "app": "checkout",
+          "pid": 13391,
+          "xid": null,
+          "started": "2026-12-26T06:16:51.890996+00:00",
+          "txn": "2026-12-26T06:16:51.893082+00:00",
+          "issued": "2026-12-26T06:16:51.893082+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "INSERT INTO orders SELECT 'order-41',id,price FROM catalog WHERE id=6192 RETURNING json_build_object('pid',pg_backend_pid(),'ref',ref,'sku',sku,'cents',cents)",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.89333+00:00",
+          "blockers": [
+            13376,
+            13380
+          ]
+        },
+        {
+          "app": "price_ddl",
+          "pid": 13376,
+          "xid": "758",
+          "started": "2026-12-26T06:16:51.841846+00:00",
+          "txn": "2026-12-26T06:16:51.844257+00:00",
+          "issued": "2026-12-26T06:16:51.844257+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "ALTER TABLE catalog ADD COLUMN price_ddl integer",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.844486+00:00",
+          "blockers": [
+            13343
+          ]
+        },
+        {
+          "app": "promo_ddl",
+          "pid": 13380,
+          "xid": "759",
+          "started": "2026-12-26T06:16:51.853741+00:00",
+          "txn": "2026-12-26T06:16:51.857267+00:00",
+          "issued": "2026-12-26T06:16:51.857267+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "ALTER TABLE catalog ADD COLUMN promo_ddl integer",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.857543+00:00",
+          "blockers": [
+            13343,
+            13376
+          ]
+        },
+        {
+          "app": "reindexer",
+          "pid": 13343,
+          "xid": "757",
+          "started": "2026-12-26T06:16:50.684687+00:00",
+          "txn": "2026-12-26T06:16:50.687059+00:00",
+          "issued": "2026-12-26T06:16:51.769075+00:00",
+          "state": "idle in transaction",
+          "type": "Client",
+          "event": "ClientRead",
+          "sql": "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;",
+          "mode": "AccessShareLock",
+          "granted": true,
+          "since": null,
+          "blockers": []
+        },
+        {
+          "app": "shopper",
+          "pid": 13385,
+          "xid": null,
+          "started": "2026-12-26T06:16:51.86838+00:00",
+          "txn": "2026-12-26T06:16:51.870473+00:00",
+          "issued": "2026-12-26T06:16:51.870473+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "SELECT json_build_object('pid',pg_backend_pid(),'sku',id,'cents',price) FROM catalog WHERE id=6192",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T06:16:51.87059+00:00",
+          "blockers": [
+            13376,
+            13380
+          ]
+        }
+      ]
+    },
+    "sockets": "reindexer 13341 socket:[57846] ;price_ddl 13374 socket:[56710] ;promo_ddl 13378 socket:[60602] ;shopper 13382 socket:[58781] ;checkout 13389 socket:[53025] ;",
+    "prepared": {
+      "count": 20000,
+      "sum": 242196952,
+      "fingerprint": "00f061024b747a113405e66a4f047fb6",
+      "published_by": "757",
+      "writers": 1
+    },
+    "hidden": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    }
+  },
+  "childCancel": {
+    "victim": "price_ddl",
+    "pid": 13376,
+    "sent": true
+  },
+  "parentObserved": {
+    "start": "2026-12-26T06:16:50.413213+00:00",
+    "engine": "PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit",
+    "dbid": "7723492842307617775",
+    "sessions": [
+      {
+        "app": "checkout",
+        "pid": 13391,
+        "xid": null,
+        "started": "2026-12-26T06:16:51.890996+00:00",
+        "txn": "2026-12-26T06:16:51.893082+00:00",
+        "issued": "2026-12-26T06:16:51.893082+00:00",
+        "state": "active",
+        "type": "Lock",
+        "event": "relation",
+        "sql": "INSERT INTO orders SELECT 'order-41',id,price FROM catalog WHERE id=6192 RETURNING json_build_object('pid',pg_backend_pid(),'ref',ref,'sku',sku,'cents',cents)",
+        "mode": "AccessShareLock",
+        "granted": false,
+        "since": "2026-12-26T06:16:51.89333+00:00",
+        "blockers": [
+          13380
+        ]
+      },
+      {
+        "app": "promo_ddl",
+        "pid": 13380,
+        "xid": "759",
+        "started": "2026-12-26T06:16:51.853741+00:00",
+        "txn": "2026-12-26T06:16:51.857267+00:00",
+        "issued": "2026-12-26T06:16:51.857267+00:00",
+        "state": "active",
+        "type": "Lock",
+        "event": "relation",
+        "sql": "ALTER TABLE catalog ADD COLUMN promo_ddl integer",
+        "mode": "AccessExclusiveLock",
+        "granted": false,
+        "since": "2026-12-26T06:16:51.857543+00:00",
+        "blockers": [
+          13343
+        ]
+      },
+      {
+        "app": "reindexer",
+        "pid": 13343,
+        "xid": "757",
+        "started": "2026-12-26T06:16:50.684687+00:00",
+        "txn": "2026-12-26T06:16:50.687059+00:00",
+        "issued": "2026-12-26T06:16:51.769075+00:00",
+        "state": "idle in transaction",
+        "type": "Client",
+        "event": "ClientRead",
+        "sql": "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;",
+        "mode": "AccessShareLock",
+        "granted": true,
+        "since": null,
+        "blockers": []
+      },
+      {
+        "app": "shopper",
+        "pid": 13385,
+        "xid": null,
+        "started": "2026-12-26T06:16:51.86838+00:00",
+        "txn": "2026-12-26T06:16:51.870473+00:00",
+        "issued": "2026-12-26T06:16:51.870473+00:00",
+        "state": "active",
+        "type": "Lock",
+        "event": "relation",
+        "sql": "SELECT json_build_object('pid',pg_backend_pid(),'sku',id,'cents',price) FROM catalog WHERE id=6192",
+        "mode": "AccessShareLock",
+        "granted": false,
+        "since": "2026-12-26T06:16:51.87059+00:00",
+        "blockers": [
+          13380
+        ]
+      }
+    ]
+  },
+  "finalAction": "ACTIONS\nSTATE\n{\"start\" : \"2026-12-26T06:16:50.413213+00:00\", \"engine\" : \"PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit\", \"dbid\" : \"7723492842307617775\", \"sessions\" : []}\n{\"count\" : 20000, \"sum\" : 242196952, \"fingerprint\" : \"00f061024b747a113405e66a4f047fb6\", \"published_by\" : \"757\", \"writers\" : 1}\n{\"start\" : \"2026-12-26T06:16:50.413213+00:00\", \"engine\" : \"PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit\", \"dbid\" : \"7723492842307617775\", \"sessions\" : []}\n{\"count\" : 20000, \"sum\" : 242196952, \"fingerprint\" : \"00f061024b747a113405e66a4f047fb6\", \"published_by\" : \"757\", \"writers\" : 1}\n{\"orders\" : 1, \"cents\" : 7631, \"columns\" : [\"id\",\"price\",\"listing\",\"promo_ddl\"]}\nshopper\n{\"pid\" : 13385, \"sku\" : 6192, \"cents\" : 7631}\n\ncheckout\n{\"pid\" : 13391, \"ref\" : \"order-41\", \"sku\" : 6192, \"cents\" : 7631}\n\nprice_ddl\nERROR:  canceling statement due to user request\n\npromo_ddl\n\nreindexer"
+}

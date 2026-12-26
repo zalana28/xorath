@@ -1,0 +1,23 @@
+{
+  "receipt": [
+    {
+      "orders": 1,
+      "cents": 5251,
+      "ref": "order-46",
+      "sku": 6947
+    },
+    {
+      "count": 300000,
+      "sum": 3633408735,
+      "fingerprint": "d03fdf05a800ab4362d6636447b532a6",
+      "published_by": "746",
+      "writers": 1
+    },
+    {
+      "count": 1,
+      "sample": 5251
+    }
+  ],
+  "totalMs": 15542,
+  "matchingScore": true
+}

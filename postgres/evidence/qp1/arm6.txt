@@ -1,0 +1,22 @@
+ACTIONS
+{"victim" : "feed_a", "pid" : 241, "sent" : true}
+{"victim" : "feed_b", "pid" : 247, "sent" : true}
+STATE
+{"start" : "2026-12-26T09:04:50.759756+00:00", "engine" : "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit", "dbid" : "7723536121924112419", "sessions" : [{"app" : "checkout", "pid" : 260, "xid" : "747", "started" : "2026-12-26T09:04:55.300105+00:00", "txn" : "2026-12-26T09:04:55.302494+00:00", "issued" : "2026-12-26T09:04:55.302494+00:00", "state" : "active", "type" : null, "event" : null, "sql" : "INSERT INTO orders SELECT 'order-41',id,price FROM catalog WHERE id=6192 RETURNING json_build_object('pid',pg_backend_pid(),'ref',ref,'sku',sku,'cents',cents)", "mode" : "AccessShareLock", "granted" : true, "since" : null, "blockers" : []}, {"app" : "reindexer", "pid" : 170, "xid" : "744", "started" : "2026-12-26T09:04:53.540264+00:00", "txn" : "2026-12-26T09:04:53.541698+00:00", "issued" : "2026-12-26T09:04:54.985296+00:00", "state" : "idle in transaction", "type" : "Client", "event" : "ClientRead", "sql" : "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;", "mode" : "AccessShareLock", "granted" : true, "since" : null, "blockers" : []}, {"app" : "shopper", "pid" : 253, "xid" : null, "started" : "2026-12-26T09:04:55.262647+00:00", "txn" : null, "issued" : "2026-12-26T09:04:55.270108+00:00", "state" : "idle", "type" : "Client", "event" : "ClientRead", "sql" : "SELECT json_build_object('pid',pg_backend_pid(),'sku',id,'cents',price) FROM catalog WHERE id=6192", "mode" : null, "granted" : null, "since" : null, "blockers" : []}]}
+{"count" : 0, "sum" : 0, "fingerprint" : "d41d8cd98f00b204e9800998ecf8427e", "published_by" : null, "writers" : 0}
+{"start" : "2026-12-26T09:04:50.759756+00:00", "engine" : "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit", "dbid" : "7723536121924112419", "sessions" : []}
+{"count" : 0, "sum" : 0, "fingerprint" : "d41d8cd98f00b204e9800998ecf8427e", "published_by" : null, "writers" : 0}
+{"price" : 7631, "adjustments" : {}, "orders" : 1, "cents" : 7631, "columns" : ["id","price","listing"]}
+shopper
+{"pid" : 253, "sku" : 6192, "cents" : 7631}
+
+checkout
+{"pid" : 260, "ref" : "order-41", "sku" : 6192, "cents" : 7631}
+
+feed_a
+ERROR:  canceling statement due to user request
+
+feed_b
+ERROR:  canceling statement due to user request
+
+reindexer

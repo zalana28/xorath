@@ -1,0 +1,33 @@
+{
+  "run": "qp4",
+  "n": 20000,
+  "seed": 41,
+  "contract": {
+    "sku": 6192,
+    "cents": 7606,
+    "ref": "order-41"
+  },
+  "baseCents": 7631,
+  "actions": [
+    "b-commit",
+    "b-rollback",
+    "both-commit",
+    "both-rollback",
+    "neither-commit",
+    "neither-rollback",
+    "a-commit",
+    "a-rollback"
+  ],
+  "image": "docker.io/library/postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+  "fixture": [
+    -24,
+    -2
+  ],
+  "at": "2026-12-26T09:06:48.778Z",
+  "sha256": {
+    "../lab.mjs": "f43ebc1fdc10747588584965da44b025bd57ee391dd669e62189e04cf0f210c3",
+    "xq.sh": "0a9c912688c2f6316bc49ca3d454fdb4ac87208c2c3d4dcfa27bd6e80b7807c0",
+    "rule.mjs": "94bd42184a33663c1488c0b40b874f37c429ad0748768d1db4b10b35bc315a33",
+    "price.mjs": "abf3a4b411272519836d5651db4293e21e00fe8902a13d74c77e28ef08ce2a52"
+  }
+}

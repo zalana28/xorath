@@ -1,0 +1,22 @@
+ACTIONS
+{"victim" : "price_ddl", "pid" : 96, "sent" : true}
+{"victim" : "promo_ddl", "pid" : 90, "sent" : true}
+STATE
+{"start" : "2026-12-26T06:16:44.804161+00:00", "engine" : "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit", "dbid" : "7723492575600975909", "sessions" : [{"app" : "reindexer", "pid" : 60, "xid" : "746", "started" : "2026-12-26T06:16:45.794247+00:00", "txn" : "2026-12-26T06:16:45.840096+00:00", "issued" : "2026-12-26T06:16:46.027149+00:00", "state" : "idle in transaction", "type" : "Client", "event" : "ClientRead", "sql" : "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;", "mode" : "AccessShareLock", "granted" : true, "since" : null, "blockers" : []}]}
+{"count" : 0, "sum" : 0, "fingerprint" : "d41d8cd98f00b204e9800998ecf8427e", "published_by" : null, "writers" : 0}
+{"start" : "2026-12-26T06:16:44.804161+00:00", "engine" : "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit", "dbid" : "7723492575600975909", "sessions" : []}
+{"count" : 20000, "sum" : 242289677, "fingerprint" : "79823796fffe04bcad524df2d6c47238", "published_by" : "746", "writers" : 1}
+{"orders" : 1, "cents" : 2535, "columns" : ["id","price","listing"]}
+shopper
+{"pid" : 104, "sku" : 6343, "cents" : 2535}
+
+checkout
+{"pid" : 113, "ref" : "order-42", "sku" : 6343, "cents" : 2535}
+
+price_ddl
+ERROR:  canceling statement due to user request
+
+promo_ddl
+ERROR:  canceling statement due to user request
+
+reindexer

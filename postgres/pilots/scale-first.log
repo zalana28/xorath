@@ -1,0 +1,20 @@
+prepared 300000 23205 ms [
+  [ 'checkout', [ 1521, 1527 ] ],
+  [ 'price_ddl', [ 673, 1521 ] ],
+  [ 'promo_ddl', [ 673 ] ],
+  [ 'reindexer', [] ],
+  [ 'shopper', [ 1521, 1527 ] ]
+]
+point pnt_ffacc3c5932397fe1466 capture+stop ms 5831
+vm2 wait same true eligible false ms 14942
+vm3 cancel-worker same true eligible false ms 15043
+vm4 cancel-price same true eligible false ms 18046
+vm5 cancel-promo same true eligible false ms 19169
+vm6 commit-now same true eligible false ms 23980
+vm0 cancel-waiters same true eligible false ms 25131
+vm1 cancel-migrations same true eligible true ms 25426
+vm7 rollback-worker same true eligible false ms 25901
+winner mch_05162e8abdaa3f06d71b time 31987
+target cancel-migrations same true eligible true ms 5511
+sql cancel-migrations same false eligible true ms 46192
+binary cancel-migrations same false eligible true ms 13604

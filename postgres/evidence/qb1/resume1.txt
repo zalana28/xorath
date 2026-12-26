@@ -1,0 +1,18 @@
+ACTIONS
+STATE
+{"start" : "2026-12-26T08:54:46.340906+00:00", "engine" : "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit", "dbid" : "7723533524889468965", "sessions" : []}
+{"count" : 20000, "sum" : 242294156, "fingerprint" : "f9e4399c31cf06c743883b6e0b223a9c", "published_by" : "743", "writers" : 1}
+{"start" : "2026-12-26T08:54:46.340906+00:00", "engine" : "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit", "dbid" : "7723533524889468965", "sessions" : []}
+{"count" : 20000, "sum" : 242294156, "fingerprint" : "f9e4399c31cf06c743883b6e0b223a9c", "published_by" : "743", "writers" : 1}
+{"orders" : 1, "cents" : 2871, "columns" : ["id","price","listing","price_ddl","promo_ddl"]}
+shopper
+{"pid" : 268, "sku" : 7702, "cents" : 2871}
+
+checkout
+{"pid" : 275, "ref" : "order-51", "sku" : 7702, "cents" : 2871}
+
+price_ddl
+
+promo_ddl
+
+reindexer

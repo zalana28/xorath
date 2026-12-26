@@ -1,0 +1,53 @@
+<section id="prices" aria-labelledby="challenge">
+  <div class="opening">
+    <div>
+      <div class="cap"><i></i> PostgreSQL 17.12　/　Recorded on Boxd</div>
+      <h1 id="challenge">Which feed would<br>you <em>cancel?</em></h1>
+      <p>Two price updates block checkout. Keep <strong>20,000 rankings</strong> and charge the customer exactly <strong>$76.06</strong>.</p>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 500 150" role="img" aria-label="The ranking worker holds a lock. Two feeds wait for it, blocking the shopper and checkout.">
+        <defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#426058"/></pattern></defs>
+        <path fill="url(#dots)" d="M0 0h500v150H0z"/>
+        <g class="wires"><path d="M120 75H143Q156 75 156 62V46Q156 33 169 33H193M120 75H143Q156 75 156 88V104Q156 117 169 117H193"/>
+        <path class="moving" d="M120 75H143Q156 75 156 62V46Q156 33 169 33H193M120 75H143Q156 75 156 88V104Q156 117 169 117H193"/>
+        <path d="M305 33H380M305 117H380M305 33C354 33 332 117 380 117M305 117C354 117 332 33 380 33"/></g>
+        <g class="nodes"><rect x="2" y="44" width="118" height="62" rx="8"/><rect x="193" y="9" width="112" height="48" rx="7"/><rect x="193" y="93" width="112" height="48" rx="7"/>
+        <rect x="380" y="9" width="118" height="48" rx="7"/><rect x="380" y="93" width="118" height="48" rx="7"/></g>
+        <g text-anchor="middle"><text x="61" y="71">Worker</text><text class="status" x="61" y="90">HOLDS LOCK</text>
+        <text x="249" y="39">Feed A</text><text x="249" y="123">Feed B</text><text x="439" y="39">Shopper</text><text x="439" y="123">Checkout</text></g>
+        <path stroke="#ffc187" stroke-width="4" d="M366 25v16M366 109v16"/>
+      </svg>
+      <div>Both feeds request the same lock. Their price changes are hidden.</div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="lab">
+      <div class="casebar"><span class="cap">01　/　Incident</span><div id="situations" role="group" aria-label="Select a price case"></div></div>
+      <div class="forkhead"><h2>One Virtax Point. Eight VMs.</h2><p>Pick a VM to see what the original checkout received.</p></div>
+      <div class="matrix" id="matrix" role="group" aria-label="Select a feed action and worker transaction">
+        <span>Price feeds</span><span>Commit</span><span>Roll back</span>
+      </div>
+      <div class="mobilechoice">
+        <label>Price feeds<select id="cancel"><option value="neither">Keep both</option><option value="a">Cancel A</option><option value="b">Cancel B</option><option value="both">Cancel both</option></select></label>
+        <label>Ranking worker<select id="txn"><option value="commit">Commit</option><option value="rollback">Roll back</option></select></label>
+      </div>
+      <button type="button" id="reveal">Find the safe VM</button>
+      <p id="pick" role="status"></p>
+    </div>
+    <article class="paper ticket">
+      <div id="cost" aria-live="polite" aria-atomic="true">
+        <div class="head"><span id="ref"></span><b id="admit"></b></div>
+        <div class="balance"><div><span>Customer paid</span><h2 id="charge"></h2></div><div><span>Quoted</span><strong>$76.06</strong></div></div>
+        <p id="reason"></p>
+        <div id="amounts"></div>
+      </div>
+      <details><summary>Inspect VM receipt</summary><pre tabindex="0" id="observed"></pre><a id="record">Original branch on GitHub ↗</a></details>
+      <div class="tear"><div class="barcode" aria-hidden="true"></div><span id="order"></span></div>
+    </article>
+  </div>
+  <details id="inspect"><summary>Inspect the five waiting sessions and the decision rule</summary>
+    <p id="who"></p><p>The selector checks the promised amount, the five restored sessions and the observed outcomes. It gets no feed deltas or strategy labels as inputs. All clients run inside the VM. The source queue stayed intact and no price decision was applied to it.</p>
+    <pre id="queue" tabindex="0"></pre><a id="verdict">Original decision on GitHub ↗</a>
+  </details>
+</section>

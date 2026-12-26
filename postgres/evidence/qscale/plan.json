@@ -1,0 +1,26 @@
+{
+  "run": "qscale",
+  "n": 300000,
+  "seed": 46,
+  "kind": "all",
+  "sku": 6947,
+  "cents": 5251,
+  "ref": "order-46",
+  "actions": [
+    "cancel-waiters",
+    "cancel-migrations",
+    "wait",
+    "cancel-worker",
+    "cancel-price",
+    "cancel-promo",
+    "commit-now",
+    "rollback-worker"
+  ],
+  "image": "docker.io/library/postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+  "at": "2026-12-26T08:56:32.853Z",
+  "sha256": {
+    "xq.sh": "52d725465dfd610f209bf01e47544da893531d1181e449617242b77e6a5425c2",
+    "lab.mjs": "f43ebc1fdc10747588584965da44b025bd57ee391dd669e62189e04cf0f210c3",
+    "run.mjs": "37468f43d95731d11b42ef55f283a8887abf33ad044bcd817a2112d495d6b397"
+  }
+}

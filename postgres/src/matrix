@@ -1,0 +1,6 @@
+qa1 20000 41 all
+qa2 20000 42 all
+qa3 20000 43 all
+qa4 20000 44 live
+qa5 20000 45 drift
+qscale 300000 46 all

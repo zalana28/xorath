@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+[[ $1 != *"'"* ]]
+./remote "./inner 'set -eu; cd lab;source ./env; $1'"

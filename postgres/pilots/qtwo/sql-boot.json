@@ -1,0 +1,32 @@
+{
+  "m": {
+    "vm": "mch_3c69cf42a6d01c67a481",
+    "disk": "dsk_1a75600c68fc1e4761ae",
+    "network": "net_2cafbfffb6f6777e6ba6",
+    "point": "pnt_726f19e75a4fcd88c783",
+    "mode": "sql"
+  },
+  "stagedMs": 9291,
+  "graph": {
+    "start": "2026-12-26T06:13:17.827553+00:00",
+    "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "dbid": "7723491776975814695",
+    "sessions": []
+  },
+  "features": {
+    "count": 0,
+    "sum": 0,
+    "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+    "published_by": null,
+    "writers": 0
+  },
+  "orders": 0,
+  "wal": [
+    "2026-12-26 06:12:46.158 UTC [120] LOG:  database system is ready to accept connections",
+    "2026-12-26 06:13:17.915 UTC [33] LOG:  database system was interrupted; last known up at 2026-12-26 06:12:47 UTC",
+    "2026-12-26 06:13:18.159 UTC [33] LOG:  database system was not properly shut down; automatic recovery in progress",
+    "2026-12-26 06:13:18.169 UTC [33] LOG:  redo starts at 0/16E4070",
+    "2026-12-26 06:13:18.169 UTC [33] LOG:  redo done at 0/16E40D0 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s",
+    "2026-12-26 06:13:18.253 UTC [21] LOG:  database system is ready to accept connections"
+  ]
+}

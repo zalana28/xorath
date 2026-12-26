@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="A 90-second replay of the XØRATH 9.2 PostgreSQL experiments on Boxd and Virtax."
+    />
+    <meta
+      property="og:image"
+      content="https://zalana28.github.io/xorath/postgres/poster.jpg"
+    />
+    <title>XØRATH 9.2 · The $76.06 checkout</title>
+    <link rel="stylesheet" href="../../font.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #091817;
+        color: #f1fff7;
+        font:
+          450 1rem/1.5 "Public Sans",
+          system-ui,
+          sans-serif;
+        margin: auto;
+        width: min(92%, 1100px);
+        padding-bottom: 3rem;
+      }
+      a {
+        color: #a3f4c6;
+        text-underline-offset: 4px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+      }
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #ffc283;
+        outline-offset: 4px;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+      }
+      nav {
+        border-bottom: 1px solid #38584e;
+        padding: 16px 0;
+      }
+      nav strong {
+        font-size: 1.25rem;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+        margin: 26px 0 12px;
+      }
+      p {
+        color: #bed1ca;
+        margin: 0 0 22px;
+      }
+      video {
+        display: block;
+        aspect-ratio: 16/9;
+        width: 100%;
+        max-height: 72vh;
+        background: #050e0d;
+        border-radius: 9px;
+      }
+      footer {
+        margin: 12px 0 20px;
+        justify-content: flex-start;
+      }
+      details { max-width: 74ch; margin: 12px 0; }
+      summary { color: #a3f4c6; cursor:pointer; min-height:44px; font-weight:650; }
+      details b { color: white; padding-right: 10px; }
+      .jump { display:flex; gap:8px 24px; margin:16px 0 6px; flex-wrap:wrap; }
+      .jump button { background:none; border:0; font:inherit; cursor:pointer; color:#bed1ca; padding:0; min-height:44px; }
+      #cc { border: 1px solid #56776c; padding: 0 12px; border-radius: 6px; }
+      #cc[aria-pressed="true"] { background: #a3f4c6; color: #081916; }
+      .jump button:hover { color: white; }
+      .jump b { color: #a3f4c6; padding-right:6px; }
+      :focus-visible { outline:3px solid #ffc283; outline-offset:3px; }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="XØRATH">
+      <strong>XØRATH 9.2</strong><a href="../../">Try the four cases →</a>
+    </nav>
+    <main>
+      <h1>Two price feeds. Which one would you cancel?</h1>
+      <p>
+        90 seconds · Recorded Boxd and Virtax experiments · English narration and captions.
+      </p>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="../poster.jpg"
+        aria-label="XØRATH 9.2 demo"
+      >
+        <source src="../demo.mp4" type="video/mp4" />
+        <source src="../demo.webm" type="video/webm" />
+        <track kind="captions" src="../en.vtt" srclang="en" label="English" default />
+        <a href="../demo.mp4">Open the MP4</a>
+      </video>
+      <div class="jump" role="group" aria-label="Jump to a chapter">
+        <button id="cc" aria-pressed="false" aria-label="English captions">CC English</button>
+        <button data-time="0"><b>00:00</b> The lock queue</button>
+        <button data-time="22"><b>00:22</b> Virtax Point</button>
+        <button data-time="36"><b>00:36</b> Four outcomes</button>
+        <button data-time="66"><b>01:06</b> Migration benchmark</button>
+      </div>
+      <details><summary>Read the transcript</summary><p><b>00:00</b> You promised a customer seventy-six dollars and six cents. Two price feeds are stuck in the same Postgres lock queue. Which one do you cancel? Both show the same query. Their pending price changes are hidden. Restart the database, and you lose the very sessions you need to investigate. So on Boxd, we used Virtax to capture the whole machine, with five clients still connected.</p><p><b>00:30</b> From that single point, we tried eight different interventions in eight isolated machines. Keep both feeds, and checkout misses the quote by one cent. Cancel B and commit. The price is right. All twenty thousand rankings survive. Retry the order. There's still just one row. Now change the case. Same visible queue. This time, cancel A. In case three, keep both. In case four, nothing passes.</p><p><b>01:00</b> XØRATH checks what the clients actually received. If every option fails, it stops. We also tested a separate schema migration on three hundred thousand products, eight ways per method. Virtax finished in twenty-one seconds. SQL replay took a hundred and fifteen. Binary restore took fifty-seven. Both controls recovered the right data, using new connections. That's one batch on one host. Try all four cases. Check the receipts yourself.</p></details>
+      <script>
+        const film = document.querySelector("video");
+        const cc = document.getElementById("cc");
+        const track = film.querySelector("track").track;
+        function syncCaptions() {
+          cc.setAttribute("aria-pressed", String(track.mode === "showing"));
+        }
+        cc.addEventListener("click", () => {
+          if (track.mode === "showing") track.mode = "disabled";
+          else {
+            for (const t of Array.from(film.textTracks)) {
+              if (t !== track && t.mode === "showing") t.mode = "disabled";
+            }
+            track.mode = "showing";
+          }
+          syncCaptions();
+        });
+        film.textTracks.addEventListener("change", syncCaptions);
+        film.addEventListener("loadedmetadata", syncCaptions);
+        syncCaptions();
+        for (const button of document.querySelectorAll("[data-time]")) {
+          button.onclick = () => {
+            film.currentTime = Number(button.dataset.time);
+            film.play().catch(() => film.focus());
+          };
+        }
+      </script>
+    </main>
+    <footer>
+      <a href="../demo.mp4">Open MP4</a>
+      <a
+        href="https://github.com/zalana28/xorath/blob/main/postgres/VERIFYING.md"
+        >Evidence map</a
+      >
+      <a href="https://github.com/zalana28/xorath">GitHub</a>
+      <a href="../../v9/recovery/">v9.1 recovery lab</a>
+    </footer>
+  </body>
+</html>

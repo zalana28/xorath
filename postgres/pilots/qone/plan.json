@@ -1,0 +1,26 @@
+{
+  "run": "qone",
+  "n": 1500,
+  "seed": 17,
+  "kind": "smoke",
+  "sku": 1068,
+  "cents": 4335,
+  "ref": "order-17",
+  "actions": [
+    "wait",
+    "cancel-worker",
+    "cancel-price",
+    "cancel-promo",
+    "commit-now",
+    "rollback-worker",
+    "cancel-waiters",
+    "cancel-migrations"
+  ],
+  "image": "docker.io/library/postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+  "at": "2026-12-26T06:11:53.892Z",
+  "sha256": {
+    "xq.sh": "20f26184c03ea1038893db06c0b6356cc9edd9e1c0e4e8964abd2be484d5bd3b",
+    "lab.mjs": "f43ebc1fdc10747588584965da44b025bd57ee391dd669e62189e04cf0f210c3",
+    "run.mjs": "a6190fd713807ea63b360880fc5108df2e9d61eee431050b605703d53b72719d"
+  }
+}

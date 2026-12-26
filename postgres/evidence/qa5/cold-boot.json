@@ -1,0 +1,33 @@
+{
+  "m": {
+    "vm": "mch_efeecdedf7cac6658286",
+    "disk": "dsk_6896ef6ca384b8935198",
+    "network": "net_6730c806297bce2d06ca",
+    "point": "pnt_61c991ccb0164281a2d7",
+    "mode": "cold"
+  },
+  "stagedMs": 9145,
+  "graph": {
+    "start": "2026-12-26T06:20:32.706684+00:00",
+    "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "dbid": "7723493620326211618",
+    "sessions": []
+  },
+  "features": {
+    "count": 0,
+    "sum": 0,
+    "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+    "published_by": null,
+    "writers": 0
+  },
+  "orders": 0,
+  "wal": [
+    "ERROR:  snapshot \"00000001-00000002-1\" does not exist",
+    "2026-12-26 06:19:54.987 UTC [109] LOG:  database system is ready to accept connections",
+    "2026-12-26 06:20:32.777 UTC [28] LOG:  database system was interrupted; last known up at 2026-12-26 06:20:00 UTC",
+    "2026-12-26 06:20:33.015 UTC [28] LOG:  database system was not properly shut down; automatic recovery in progress",
+    "2026-12-26 06:20:33.025 UTC [28] LOG:  redo starts at 0/25E9118",
+    "2026-12-26 06:20:33.025 UTC [28] LOG:  redo done at 0/25E9178 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s",
+    "2026-12-26 06:20:33.086 UTC [18] LOG:  database system is ready to accept connections"
+  ]
+}

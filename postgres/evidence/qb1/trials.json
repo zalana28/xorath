@@ -1,0 +1,80 @@
+[
+  {
+    "method": "binary",
+    "elapsedMs": 35183,
+    "totalMs": 35183,
+    "winner": "mch_bd42810387c8fed22f56",
+    "op": "cancel-migrations",
+    "receipt": [
+      {
+        "orders": 1,
+        "cents": 2871,
+        "ref": "order-51",
+        "sku": 7702
+      },
+      {
+        "count": 20000,
+        "sum": 242294156,
+        "fingerprint": "f9e4399c31cf06c743883b6e0b223a9c",
+        "published_by": "746",
+        "writers": 1
+      },
+      {
+        "count": 1,
+        "sample": 2871
+      }
+    ]
+  },
+  {
+    "method": "resume",
+    "elapsedMs": 11175,
+    "totalMs": 12600,
+    "winner": "mch_7a0d088b4c1afd424057",
+    "op": "cancel-migrations",
+    "receipt": [
+      {
+        "orders": 1,
+        "cents": 2871,
+        "ref": "order-51",
+        "sku": 7702
+      },
+      {
+        "count": 20000,
+        "sum": 242294156,
+        "fingerprint": "f9e4399c31cf06c743883b6e0b223a9c",
+        "published_by": "743",
+        "writers": 1
+      },
+      {
+        "count": 1,
+        "sample": 2871
+      }
+    ]
+  },
+  {
+    "method": "sql",
+    "elapsedMs": 42231,
+    "totalMs": 42231,
+    "winner": "mch_83b853ba15e82df2149f",
+    "op": "cancel-migrations",
+    "receipt": [
+      {
+        "orders": 1,
+        "cents": 2871,
+        "ref": "order-51",
+        "sku": 7702
+      },
+      {
+        "count": 20000,
+        "sum": 242294156,
+        "fingerprint": "f9e4399c31cf06c743883b6e0b223a9c",
+        "published_by": "746",
+        "writers": 1
+      },
+      {
+        "count": 1,
+        "sample": 2871
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+for id in qp1 qp2 qp3 qp4;do
+ ./inner "cd pg/price;node price.mjs $id" || { ./collect;exit 1; }
+ ./collect
+done

@@ -1,0 +1,26 @@
+{
+  "run": "qtwo",
+  "n": 2000,
+  "seed": 18,
+  "kind": "all",
+  "sku": 719,
+  "cents": 6139,
+  "ref": "order-18",
+  "actions": [
+    "wait",
+    "cancel-worker",
+    "cancel-price",
+    "cancel-promo",
+    "commit-now",
+    "rollback-worker",
+    "cancel-waiters",
+    "cancel-migrations"
+  ],
+  "image": "docker.io/library/postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8",
+  "at": "2026-12-26T06:12:35.044Z",
+  "sha256": {
+    "xq.sh": "951ef1e388eb8157c0c8f435b6149d5e251f1a040a1e9460162937a6eb544c15",
+    "lab.mjs": "f43ebc1fdc10747588584965da44b025bd57ee391dd669e62189e04cf0f210c3",
+    "run.mjs": "cf4cef2f6861a71d902d622b6ced942233cf54f13c530a6f9866ade9172b7a6c"
+  }
+}

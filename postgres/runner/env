@@ -1,0 +1,12 @@
+: "${XR_TMP:?Set XR_TMP to the original absolute private operator directory}"
+XR_ID="$(python3 - "$XR_TMP" <<'PY'
+from pathlib import Path
+import json,re,sys
+d=Path(sys.argv[1]); m=json.load(open(d/'machine.json'));n=json.load(open(d/'lab.json'))
+assert m['id']==n['id'] and m['name']==n['name'] and re.fullmatch('xorath-v9-[a-f0-9]{10}',m['name'])
+assert n['sharing']=='private' and n['ssh_disabled'] and n['delete_after']
+print(m['id'])
+PY
+)"
+test -n "$XR_ID" || exit 2
+export XR_ID

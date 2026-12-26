@@ -1,0 +1,70 @@
+{
+  "m": {
+    "vm": "mch_ae5cc5012391ab3d45e8",
+    "disk": "dsk_db39745cd5eae11c9af2",
+    "network": "net_ad2679c8ad5e7a73aa9b",
+    "point": "pnt_218194eef9e2da3f5986",
+    "mode": "resume"
+  },
+  "op": "commit-now",
+  "matched": true,
+  "eligible": false,
+  "readyMs": 8519,
+  "wallMs": 12201,
+  "outcome": {
+    "acted": [],
+    "interim": {
+      "start": "2026-12-26T06:17:21.641099+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723492960485105703",
+      "sessions": []
+    },
+    "visible": {
+      "count": 20000,
+      "sum": 242147859,
+      "fingerprint": "16eebe5ee3f7fed87e2875fe553857b5",
+      "published_by": "743",
+      "writers": 1
+    },
+    "end": {
+      "start": "2026-12-26T06:17:21.641099+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723492960485105703",
+      "sessions": []
+    },
+    "features": {
+      "count": 20000,
+      "sum": 242147859,
+      "fingerprint": "16eebe5ee3f7fed87e2875fe553857b5",
+      "published_by": "743",
+      "writers": 1
+    },
+    "schema": {
+      "orders": 1,
+      "cents": 5139,
+      "columns": [
+        "id",
+        "price",
+        "listing",
+        "price_ddl",
+        "promo_ddl"
+      ]
+    },
+    "replies": {
+      "shopper": {
+        "pid": 263,
+        "sku": 6494,
+        "cents": 5139
+      },
+      "checkout": {
+        "pid": 268,
+        "ref": "order-43",
+        "sku": 6494,
+        "cents": 5139
+      },
+      "price_ddl": "",
+      "promo_ddl": "",
+      "reindexer": ""
+    }
+  }
+}

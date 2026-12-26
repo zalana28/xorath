@@ -45,3 +45,7 @@ bash scripts/stage-v9.sh
 node scripts/publish-v9.mjs _site
 node scripts/check-published.cjs _site
 node scripts/recovery-browser.cjs _site
+bash scripts/judge-v92.sh
+bash scripts/stage-postgres.sh _site
+XR_CHROMIUM_ONLY=1 node postgres/viewer/check.cjs _site/index.html 6 final
+node scripts/postgres-browser.cjs _site

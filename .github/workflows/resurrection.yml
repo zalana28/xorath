@@ -30,3 +30,5 @@ jobs:
           npm run judge:v9
           node --test paradox/*.test.mjs
           node paradox/verify.mjs
+      - name: Audit PostgreSQL receipts and rebuild the offline replay
+        run: bash scripts/judge-v92.sh

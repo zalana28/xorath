@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+source ./env
+umask 077
+dir=$(mktemp -d "$XR_TMP/save.XXXXXXXX")
+./remote "./inner 'set -eu;cd lab/pg;tar czf - runs' >pg-all.tgz; sha256sum pg-all.tgz" >"$dir/pg-all.sha256"
+boxd machine cp --region fra "$XR_ID:/tmp/xorath/pg-all.tgz" "$dir/pg-all.tgz"
+(cd "$dir" && shasum -a 256 -c pg-all.sha256 && tar xzf pg-all.tgz)
+echo "$dir" >"$XR_TMP/last"
+ls "$dir/runs"

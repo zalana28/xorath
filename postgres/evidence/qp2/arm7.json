@@ -1,0 +1,190 @@
+{
+  "op": "neither-rollback",
+  "m": {
+    "vm": "mch_77c61449cc4f247f906c",
+    "disk": "dsk_1327d3fdc8bd48e3400f",
+    "network": "net_2def1f10ee612719cf38",
+    "point": "pnt_e43b170a7b8e5d43d58c",
+    "mode": "resume"
+  },
+  "observed": {
+    "acted": [],
+    "interim": {
+      "start": "2026-12-26T09:05:34.207786+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723536309958848553",
+      "sessions": [
+        {
+          "app": "checkout",
+          "pid": 258,
+          "xid": null,
+          "started": "2026-12-26T09:05:38.771858+00:00",
+          "txn": "2026-12-26T09:05:38.780838+00:00",
+          "issued": "2026-12-26T09:05:38.780838+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "INSERT INTO orders SELECT 'order-41',id,price FROM catalog WHERE id=6192 RETURNING json_build_object('pid',pg_backend_pid(),'ref',ref,'sku',sku,'cents',cents)",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T09:05:38.780978+00:00",
+          "blockers": [
+            241,
+            246
+          ]
+        },
+        {
+          "app": "feed_a",
+          "pid": 241,
+          "xid": "745",
+          "started": "2026-12-26T09:05:38.629076+00:00",
+          "txn": "2026-12-26T09:05:38.636653+00:00",
+          "issued": "2026-12-26T09:05:38.637522+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "LOCK TABLE catalog IN ACCESS EXCLUSIVE MODE;",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T09:05:38.637805+00:00",
+          "blockers": [
+            174
+          ]
+        },
+        {
+          "app": "feed_b",
+          "pid": 246,
+          "xid": "746",
+          "started": "2026-12-26T09:05:38.678482+00:00",
+          "txn": "2026-12-26T09:05:38.686822+00:00",
+          "issued": "2026-12-26T09:05:38.687343+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "LOCK TABLE catalog IN ACCESS EXCLUSIVE MODE;",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T09:05:38.687463+00:00",
+          "blockers": [
+            174,
+            241
+          ]
+        },
+        {
+          "app": "reindexer",
+          "pid": 174,
+          "xid": "744",
+          "started": "2026-12-26T09:05:37.114787+00:00",
+          "txn": "2026-12-26T09:05:37.116249+00:00",
+          "issued": "2026-12-26T09:05:38.5085+00:00",
+          "state": "idle in transaction",
+          "type": "Client",
+          "event": "ClientRead",
+          "sql": "SELECT json_build_object('count',count(*),'sum',sum(score),\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;",
+          "mode": "AccessShareLock",
+          "granted": true,
+          "since": null,
+          "blockers": []
+        },
+        {
+          "app": "shopper",
+          "pid": 254,
+          "xid": null,
+          "started": "2026-12-26T09:05:38.745183+00:00",
+          "txn": "2026-12-26T09:05:38.748649+00:00",
+          "issued": "2026-12-26T09:05:38.748649+00:00",
+          "state": "active",
+          "type": "Lock",
+          "event": "relation",
+          "sql": "SELECT json_build_object('pid',pg_backend_pid(),'sku',id,'cents',price) FROM catalog WHERE id=6192",
+          "mode": "AccessShareLock",
+          "granted": false,
+          "since": "2026-12-26T09:05:38.74874+00:00",
+          "blockers": [
+            241,
+            246
+          ]
+        }
+      ]
+    },
+    "visible": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    },
+    "end": {
+      "start": "2026-12-26T09:05:34.207786+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "dbid": "7723536309958848553",
+      "sessions": []
+    },
+    "features": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    },
+    "schema": {
+      "price": 7605,
+      "adjustments": {
+        "feed_a": -1,
+        "feed_b": -25
+      },
+      "orders": 1,
+      "cents": 7605,
+      "columns": [
+        "id",
+        "price",
+        "listing"
+      ]
+    },
+    "replies": {
+      "shopper": {
+        "pid": 254,
+        "sku": 6192,
+        "cents": 7605
+      },
+      "checkout": {
+        "pid": 258,
+        "ref": "order-41",
+        "sku": 6192,
+        "cents": 7605
+      },
+      "feed_a": "",
+      "feed_b": "",
+      "reindexer": ""
+    }
+  },
+  "result": {
+    "shopper": {
+      "pid": 254,
+      "sku": 6192,
+      "cents": 7605
+    },
+    "checkout": {
+      "pid": 258,
+      "ref": "order-41",
+      "sku": 6192,
+      "cents": 7605
+    },
+    "features": {
+      "count": 0,
+      "sum": 0,
+      "fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "published_by": null,
+      "writers": 0
+    },
+    "price": 7605,
+    "total": 7605,
+    "orders": 1,
+    "columns": [
+      "id",
+      "price",
+      "listing"
+    ],
+    "open": 0
+  }
+}

@@ -33,7 +33,7 @@ const checkFit = async (p) =>
       page.on("console", (m) => {
         if (m.type() === "error") errors.push(m.text());
       });
-      for (const path of ["", "v9/"]) {
+      for (const path of remote ? ["v9/"] : ["", "v9/"]) {
         await page.goto(url(path));
         await page.evaluate(() => document.fonts.ready);
         await checkFit(page);
