@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Five controller crashes during a single PostgreSQL checkout on Boxd with Virtax."
+    />
+    <meta
+      property="og:image"
+      content="https://zalana28.github.io/xorath/checkout/poster.jpg"
+    />
+    <title>XØRATH 9.3 · Five crashes. One order.</title>
+    <link rel="stylesheet" href="../../font.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #091817;
+        color: #f1fff7;
+        font:
+          450 1rem/1.5 "Public Sans",
+          system-ui,
+          sans-serif;
+        margin: auto;
+        width: min(92%, 1040px);
+        padding-bottom: 3rem;
+      }
+      a {
+        color: #a3f4c6;
+        text-underline-offset: 4px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+      }
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #ffc283;
+        outline-offset: 4px;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+      }
+      nav {
+        border-bottom: 1px solid #38584e;
+        padding: 16px 0;
+      }
+      nav strong {
+        font-size: 1.25rem;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+        margin: 26px 0 12px;
+      }
+      p {
+        color: #bed1ca;
+        margin: 0 0 22px;
+      }
+      video {
+        display: block;
+        aspect-ratio: 16/9;
+        width: 100%;
+        max-height: 60vh;
+        background: #050e0d;
+        border-radius: 9px;
+      }
+      footer {
+        margin: 12px 0 20px;
+        justify-content: flex-start;
+      }
+      details {
+        max-width: 74ch;
+        margin: 12px 0;
+      }
+      summary {
+        color: #a3f4c6;
+        cursor: pointer;
+        min-height: 44px;
+        font-weight: 650;
+      }
+      details b {
+        color: white;
+        padding-right: 10px;
+      }
+      .jump {
+        display: flex;
+        gap: 8px 24px;
+        margin: 16px 0 6px;
+        flex-wrap: wrap;
+      }
+      .jump button {
+        background: none;
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+        color: #bed1ca;
+        padding: 0;
+        min-height: 44px;
+      }
+      #cc {
+        border: 1px solid #56776c;
+        padding: 0 12px;
+        border-radius: 6px;
+      }
+      #cc[aria-pressed="true"] {
+        background: #a3f4c6;
+        color: #081916;
+      }
+      .jump button:hover {
+        color: white;
+      }
+      .jump button[aria-current] {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        color: white;
+      }
+      .jump b {
+        color: #a3f4c6;
+        padding-right: 6px;
+      }
+      :focus-visible {
+        outline: 3px solid #ffc283;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="XØRATH">
+      <strong>XØRATH 9.3</strong><a href="../../">Try the replay →</a>
+    </nav>
+    <main>
+      <h1>Five crashes. One order.</h1>
+      <p>
+        80 seconds · Boxd × Virtax · Recorded case 2, with English narration and
+        captions.
+      </p>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="../poster.jpg"
+        aria-label="XØRATH 9.3 demo"
+      >
+        <source src="../demo.mp4" type="video/mp4" />
+        <source src="../demo.webm" type="video/webm" />
+        <track
+          kind="captions"
+          src="../en.vtt"
+          srclang="en"
+          label="English"
+          default
+        />
+        <a href="../demo.mp4">Open the MP4</a>
+      </video>
+      <div class="jump" role="group" aria-label="Jump to a chapter">
+        <button id="cc" aria-pressed="false" aria-label="English captions">
+          CC English
+        </button>
+        <button data-time="0"><b>00:00</b>Start</button>
+        <button data-time="25.25"><b>00:25</b>1 · Capture</button>
+        <button data-time="33.85"><b>00:33</b>2 · Collect</button>
+        <button data-time="47.65"><b>00:47</b>3 · Choose</button>
+        <button data-time="56"><b>00:56</b>4 · Check</button>
+        <button data-time="64.85"><b>01:04</b>5 · Commit</button>
+        <button data-time="69.15"><b>01:09</b>Retry</button>
+      </div>
+      <details>
+        <summary>Read the transcript</summary>
+        <p><b>00:00</b> We killed the controller five times.</p>
+        <p><b>00:03</b> Would you risk hitting buy again?</p>
+        <p><b>00:07</b> Two buyers. One item left.</p>
+        <p>
+          <b>00:10</b> The first buyer was promised seventy-six dollars and six
+          cents.
+        </p>
+        <p><b>00:15</b> On Boxd, six live Postgres sessions are waiting.</p>
+        <p>
+          <b>00:20</b> Virtax captures the running machine. We stop the
+          original.
+        </p>
+        <p><b>00:25</b> Crash one. The snapshot survives.</p>
+        <p>
+          <b>00:28</b> Eight machines resume the same queue, each trying
+          different discounts.
+        </p>
+        <p><b>00:33</b> Crash two. One branch stops.</p>
+        <p><b>00:36</b> We restore that branch from the very same snapshot.</p>
+        <p><b>00:40</b> Keep every discount, and we&#x27;re five cents off.</p>
+        <p><b>00:43</b> Only feed B gets the price exactly right.</p>
+        <p><b>00:47</b> Crash three. We even stop the winner.</p>
+        <p>
+          <b>00:51</b> A fresh machine repeats the sale and passes the retry
+          check.
+        </p>
+        <p>
+          <b>00:56</b> Crash four. The order still hasn&#x27;t been published.
+        </p>
+        <p>
+          <b>01:00</b> One atomic write records the order and takes the last
+          unit.
+        </p>
+        <p>
+          <b>01:04</b> Crash five. The controller never gets the confirmation.
+        </p>
+        <p><b>01:09</b> Try again. Same receipt. Still one order.</p>
+        <p><b>01:13</b> Change the amount by a cent? Rejected.</p>
+        <p><b>01:16</b> Replay all five crashes yourself in XØRATH.</p>
+      </details>
+      <p>
+        The five SIGKILL events come from a single recorded checkout. The broker
+        and etcd stayed up. Times in the film are compressed.
+      </p>
+      <script>
+        const film = document.querySelector("video");
+        const cc = document.getElementById("cc");
+        const track = film.querySelector("track").track;
+        function syncCaptions() {
+          cc.setAttribute("aria-pressed", String(track.mode === "showing"));
+        }
+        cc.addEventListener("click", () => {
+          if (track.mode === "showing") track.mode = "disabled";
+          else {
+            for (const t of Array.from(film.textTracks)) {
+              if (t !== track && t.mode === "showing") t.mode = "disabled";
+            }
+            track.mode = "showing";
+          }
+          syncCaptions();
+        });
+        film.textTracks.addEventListener("change", syncCaptions);
+        film.addEventListener("loadedmetadata", syncCaptions);
+        syncCaptions();
+        const chapters = Array.from(document.querySelectorAll("[data-time]"));
+        function follow() {
+          const active = chapters
+            .filter((b) => Number(b.dataset.time) <= film.currentTime)
+            .pop();
+          chapters.forEach((b) =>
+            b === active
+              ? b.setAttribute("aria-current", "time")
+              : b.removeAttribute("aria-current"),
+          );
+        }
+        const chapter = Number(location.hash.match(/^#crash-([1-5])$/)?.[1]);
+        if (chapter) {
+          const seek = () => {
+            film.currentTime = Number(chapters[chapter].dataset.time);
+          };
+          if (film.readyState) seek();
+          else film.addEventListener("loadedmetadata", seek, { once: true });
+        }
+        film.addEventListener("timeupdate", follow);
+        follow();
+        for (const button of chapters) {
+          button.onclick = () => {
+            film.currentTime = Number(button.dataset.time);
+            film.play().catch(() => film.focus());
+          };
+        }
+      </script>
+    </main>
+    <footer>
+      <a href="../demo.mp4">Open MP4</a>
+      <a href="https://github.com/zalana28/xorath/blob/main/checkout/RESULTS.md"
+        >Evidence map</a
+      >
+      <a href="https://github.com/zalana28/xorath">GitHub</a>
+      <a href="../../postgres/">v9.2 replay</a>
+    </footer>
+  </body>
+</html>

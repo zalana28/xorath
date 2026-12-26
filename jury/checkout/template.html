@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XØRATH 9.3 · Five crashes. One order.</title>
+<meta name="description" content="Kill a checkout controller five times. Follow one $76.06 order through a recorded PostgreSQL experiment on Boxd and Virtax.">
+<meta name="theme-color" content="#081917"><meta property="og:image" content="https://zalana28.github.io/xorath/checkout/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23081917'/%3E%3Cpath d='M5 25H15L20 10L28 38L33 25H43' stroke='%239deecb' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Fig;src:url(data:font/woff2;base64,{{FONT}}) format('woff2');font-weight:100 900;font-display:swap}
+{{CSS}}</style></head><body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></symbol>
+<symbol id="triangle" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="pulse" viewBox="0 0 32 24"><path d="M1 12h7l4-10 7 20 4-10h8"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="4"/></symbol>
+</defs></svg>
+<header><a href="#replay" class="brand">XØRATH <span>9.3</span></a>
+<nav aria-label="Explore"><a href="#replay">Crash replay</a><a href="#lab">Checkout lab</a><a href="#evidence">Evidence</a></nav>
+<a class="watch" href="https://zalana28.github.io/xorath/checkout/watch/"><svg aria-hidden="true"><use href="#triangle"/></svg>Watch film <span>1:20</span></a></header>
+<noscript>Enable JavaScript to play the recording or <a href="https://github.com/zalana28/xorath/blob/main/checkout/RESULTS.md">read the results</a>.</noscript>
+<main>
+<section id="replay" aria-labelledby="headline">
+<div class="intro"><h1 id="headline">Five crashes. <em>One order.</em></h1>
+<p>Two buyers want the last item. Kill the controller five times and watch the receipt.</p></div>
+<div class="desk">
+<div class="instrument">
+<div class="readout"><div><strong>Controller</strong><span id="health"></span></div><div id="counter"></div></div>
+<div class="scope"><svg id="trace" viewBox="0 0 800 172" preserveAspectRatio="none" role="img" aria-label="Illustration of the five recorded controller failures"></svg>
+<div id="marks" aria-label="Jump to a recorded crash"></div></div>
+<div class="narrative" aria-live="polite" aria-atomic="true"><div class="split"><h2 id="beat"></h2><span id="clock"></span></div><p id="story"></p></div>
+<div class="actions"><button class="ts-button hot" id="kill"><svg aria-hidden="true"><use href="#power"/></svg><span>Kill controller</span></button>
+<button id="play"><svg aria-hidden="true"><use href="#triangle"/></svg><span>Play all five</span></button><button id="reset"><svg aria-hidden="true"><use href="#again"/></svg>Reset</button></div>
+</div>
+<aside class="ticket" aria-label="Recorded order receipt">
+<div class="split mono"><span>XØRATH</span><span>SKU 41</span></div>
+<div class="amount"><span id="amount"></span><small id="state">Pending</small></div>
+<dl><div><dt>Orders</dt><dd id="orders">0</dd></div><div><dt>Units left</dt><dd id="units">1</dd></div><div><dt>Writer</dt><dd id="writer">Unassigned</dd></div></dl>
+<div id="slip"></div><div id="barcode" aria-hidden="true"></div><div class="serial mono">BOXD　·　QPROD2　·　41</div>
+</aside>
+</div>
+<div class="caption"><span><svg aria-hidden="true"><use href="#pulse"/></svg>Recorded on Boxd with Virtax <span class="optional">· Case 2 · Time compressed</span></span><button id="raw">Inspect event <svg aria-hidden="true"><use href="#out"/></svg></button></div>
+<details id="log"><summary>Follow the five handoffs <span>Epochs, timestamps and journal revisions</span></summary><div id="history"></div></details>
+<div id="conclusion" hidden><h2>One order survived all five crashes.</h2><p>Replay the HTTP responses from the buyer outside the VM.</p><div id="retryTools"></div><output id="answer"></output></div>
+</section>
+<section id="lab" hidden aria-labelledby="titleLab">
+<div class="intro"><h1 id="titleLab">Which discounts <em>stay?</em></h1><p>Try a combination. Every result comes from an isolated VM resumed from the same Virtax Point within its case.</p></div>
+<div id="cases" aria-label="Select a case"></div>
+<div class="desk labdesk"><div class="instrument"><div class="readout"><h2 id="labTitle"></h2><span>Quote $76.06</span></div>
+<div class="labbody"><p>Keep or cancel each discount. They can reduce the $76.31 price by up to 30¢ in total.</p>
+<div id="toggles"></div>
+<div class="split"><strong>Eight VM outcomes</strong><button id="reveal">Show decision</button></div>
+<div id="branches"></div>
+</div></div><aside class="ticket" aria-label="Simulated checkout from recorded branch"><div class="split mono"><span id="vm"></span><span>SKU 41</span></div>
+<div id="price"></div><p id="difference"></p><dl id="branchFacts"></dl><p id="decision" aria-live="polite"></p><button id="probe">Inspect SQL receipt <svg aria-hidden="true"><use href="#out"/></svg></button></aside></div>
+<div class="caption"><span>Only a unique match may proceed. A stale reservation still blocks publication.</span><a href="#evidence">View evidence</a></div>
+</section>
+<section id="evidence" hidden aria-labelledby="titleProof">
+<div class="intro"><h1 id="titleProof">Check the <em>receipts.</em></h1><p>Eight controlled checkouts produced five orders. Three requests were declined for different reasons.</p></div>
+<div class="proof"><article><h2>Why did three stop?</h2><div id="outcomes"></div>
+<h2>What survived?</h2><p>In case 2, Virtax captured a running PostgreSQL guest with six waiting or active clients. The original guest stopped. Each restored branch matched the transaction and lock graph and local socket identifiers before intervention.</p>
+<p>The controller died five times. The broker and etcd stayed up. A single revision check protects one synthetic reservation. The HTTP buyer runs outside the guest on the same host.</p><a href="#replay/5">Replay the last crash</a></article>
+<article><h2>Separate migration benchmark</h2><p>Median time for eight guests across ten paired trials per catalog size on five Boxd hosts.</p>
+<div class="sizes"><button data-n="20000">20k products</button><button data-n="300000">300k products</button></div><div id="chart"></div>
+<p id="speed"></p><p>Native CRIU also restored 80 of 80 branches at 20k products. Its 5.64 s median used a different PostgreSQL version and timing window.</p>
+<a href="https://github.com/zalana28/xorath/blob/main/checkout/bench/batches.csv">Read all 60 measurements ↗</a></article></div>
+<div class="sources"><h2>Verify without an account</h2><code>bash scripts/judge-v93.sh</code>
+<p>Run from the repository with Python 3.10–3.14 and Node 24.24+. The checks reconstruct the checkout and benchmark results from recorded data. The files are operator records, without independent provider attestation.</p>
+<a href="https://github.com/zalana28/xorath/blob/main/checkout/RESULTS.md">Results table ↗</a> <a href="https://github.com/zalana28/xorath/tree/main/checkout/evidence/qprod2">Case 2 files ↗</a> <a href="https://github.com/zalana28/xorath/blob/main/checkout/LAB.md">Lab guide ↗</a></div>
+</section>
+</main>
+<footer><span>PostgreSQL 17.12 · Recorded replay</span><div><a href="https://github.com/zalana28/xorath">GitHub ↗</a><a href="https://zalana28.github.io/xorath/postgres/">v9.2 archive</a><a href="https://zalana28.github.io/xorath/checkout/demo.mp4">MP4</a></div></footer>
+<dialog aria-labelledby="detail"><div class="split"><h2 id="detail">Evidence</h2><button id="close">Close</button></div><p id="info"></p><pre tabindex="0" id="json"></pre><a id="file" href="https://github.com/zalana28/xorath">Original file ↗</a></dialog>
+<script type="application/json" id="records">{{DATA}}</script><script>
+{{JS}}
+</script></body></html>

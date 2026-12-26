@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.400
+We killed the controller five times.
+
+00:00:03.850 --> 00:00:06.700
+Would you risk hitting buy again?
+
+00:00:07.100 --> 00:00:10.200
+Two buyers. One item left.
+
+00:00:10.600 --> 00:00:15.150
+The first buyer was promised seventy-six dollars and six cents.
+
+00:00:15.550 --> 00:00:19.550
+On Boxd, six live Postgres sessions are waiting.
+
+00:00:20.300 --> 00:00:24.900
+Virtax captures the running machine. We stop the original.
+
+00:00:25.300 --> 00:00:28.250
+Crash one. The snapshot survives.
+
+00:00:28.600 --> 00:00:33.450
+Eight machines resume the same queue, each trying different discounts.
+
+00:00:33.900 --> 00:00:36.150
+Crash two. One branch stops.
+
+00:00:36.300 --> 00:00:39.800
+We restore that branch from the very same snapshot.
+
+00:00:40.250 --> 00:00:43.350
+Keep every discount, and we're five cents off.
+
+00:00:43.750 --> 00:00:47.250
+Only feed B gets the price exactly right.
+
+00:00:47.700 --> 00:00:50.750
+Crash three. We even stop the winner.
+
+00:00:51.100 --> 00:00:55.600
+A fresh machine repeats the sale and passes the retry check.
+
+00:00:56.050 --> 00:00:59.600
+Crash four. The order still hasn't been published.
+
+00:01:00.220 --> 00:01:04.550
+One atomic write records the order and takes the last unit.
+
+00:01:04.900 --> 00:01:09.000
+Crash five. The controller never gets the confirmation.
+
+00:01:09.400 --> 00:01:12.600
+Try again. Same receipt. Still one order.
+
+00:01:13.050 --> 00:01:16.100
+Change the amount by a cent? Rejected.
+
+00:01:16.550 --> 00:01:19.650
+Replay all five crashes yourself in XØRATH.

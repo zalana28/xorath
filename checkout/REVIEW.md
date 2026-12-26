@@ -11,7 +11,7 @@ Run `bash scripts/judge-v93.sh` at the repository root. The offline checks read 
 | X18 · Does the speedup repeat? | [Twenty matched trials](bench/batches.csv), all six method orders at each size, [controller CPU and memory](bench/README.md). | Five hosts, two trials per size on each host. Cache and placement effects may remain. These timings cover the migration rehearsal only. |
 | X19 · Does anything happen without a release command? | [Live query](src/workload.sql), [original SQL sessions](evidence/qcpu3/source.json) and [outside HTTP client](evidence/qcpu3/external.json). [Deadlock](evidence/qprod2/deadlock.json) on a separate table. | The three CPU runs complement the controlled worker. The external client talks to the broker on loopback, outside the guest. SQL clients stay inside. |
 | X20 · Could native checkpointing do it? | [CRIU](native/series.py) restored eight process trees concurrently in each of ten 20k trials. All 80 passed the SQL checks. | PostgreSQL 18.7, private namespaces, privileged host operations. One successful pilot plus two failed setups are excluded from timing. |
-| X21 · Which parts are new? | [Release history](../README.md#what-we-built-during-the-hackathon), [v9.2](../V9.2.md), [v9.1](../V9.1.md), [lab instructions](LAB.md). | The public film and interactive replay depict v9.2. |
+| X21 · Which parts are new? | [Release history](../README.md#what-we-built-during-the-hackathon), [v9.2](../V9.2.md), [v9.1](../V9.1.md), [lab instructions](LAB.md). | The v9.3 film and interactive replay follow case 2. The v9.2 release has its own [archive](https://zalana28.github.io/xorath/postgres/). |
 
 ## How to read the comparison
 

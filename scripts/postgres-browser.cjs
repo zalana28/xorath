@@ -1,44 +1,16 @@
 // Exercise the staged site or the actual public Pages URL as an anonymous visitor.
 const { chromium, webkit } = require("playwright");
 const assert = require("node:assert/strict");
-const { createServer } = require("node:http");
-const { readFileSync } = require("node:fs");
-const { once } = require("node:events");
-const { resolve } = require("node:path");
-
+const { serve } = require('./replay-host.cjs');
 const target = process.argv[2] || "_site";
 const remote = target.startsWith("https://");
 let server;
 
 async function root() {
   if (remote) return new URL(target);
-  // The browser can seek only when the static host supports byte ranges.
-  const files = new Map([
-    ["/", ["index.html", "text/html"]],
-    ["/font.css", ["font.css", "text/css"]],
-    ["/postgres/watch/", ["postgres/watch/index.html", "text/html"]],
-    ["/postgres/en.vtt", ["postgres/en.vtt", "text/vtt"]],
-    ["/postgres/poster.jpg", ["postgres/poster.jpg", "image/jpeg"]],
-    ["/postgres/demo.mp4", ["postgres/demo.mp4", "video/mp4"]],
-    ["/postgres/demo.webm", ["postgres/demo.webm", "video/webm"]],
-  ].map(([path, [file, type]]) => [path, { type, data: readFileSync(resolve(target, file)) }]));
-  server = createServer((req, res) => {
-    const file = files.get(req.url);
-    if (!file) return res.writeHead(req.url === "/favicon.ico" ? 204 : 404).end();
-    const {type, data} = file;
-    const size = data.length;
-    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
-    const first = range ? Number(range[1]) : 0;
-    const last = Math.min(Number(range?.[2] || size - 1), size - 1);
-    if (first > last) return res.writeHead(416, {"Content-Range": "bytes */" + size}).end();
-    if (range) res.setHeader("Content-Range", "bytes " + first + "-" + last + "/" + size);
-    res.writeHead(range ? 206 : 200, {
-      "Content-Type": type, "Accept-Ranges": "bytes", "Content-Length": last - first + 1,
-    }).end(data.subarray(first, last + 1));
-  });
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  return new URL("http://127.0.0.1:" + server.address().port + "/");
+  const local = await serve(target);
+  server = local.server;
+  return local.base;
 }
 
 async function visit(engine, base) {
@@ -61,7 +33,7 @@ async function visit(engine, base) {
         await page.evaluate(() => document.fonts.ready);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       };
-      await page.goto(base.href);
+      await page.goto(remote ? new URL("postgres/",base).href : base.href);
       await fits();
       assert.equal(await page.innerText("#charge"), "$76.05");
       if (width > 730) {
@@ -124,7 +96,7 @@ async function visit(engine, base) {
       assert.match(await page.innerText("details"), /Check the receipts yourself/);
       await fits();
       await page.click("nav a");
-      await page.waitForURL(base.href);
+      await page.waitForURL(remote ? new URL("postgres/",base).href : base.href);
       assert.equal(await page.innerText("#charge"), "$76.05");
       assert.deepEqual(errors, []);
       console.log("PASS", engine.name(), width, media.url, "4 cases, evidence, migration, chapters, captions, return");

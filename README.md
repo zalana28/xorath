@@ -1,8 +1,12 @@
-# XØRATH 9.3 · One unit left
+# XØRATH 9.3 · Five crashes. One order.
 
 **Two buyers are waiting. Three discounts are stuck behind the same PostgreSQL lock. Can you honor a $76.06 quote exactly once, even if the controller dies after the sale?**
 
-[Inspect the 88 checkout outcomes](checkout/RESULTS.md) · [Follow the five crashes](checkout/evidence/qprod2/events.jsonl) · [Verify offline](#verify-offline) · [Run on Boxd](checkout/LAB.md)
+[**Kill the controller**](https://zalana28.github.io/xorath/) · [**Watch 80 seconds**](https://zalana28.github.io/xorath/checkout/watch/) · [Jump to crash five](https://zalana28.github.io/xorath/checkout/watch/#crash-5) · [Download MP4](https://zalana28.github.io/xorath/checkout/demo.mp4) · [Verify offline](#verify-offline)
+
+**Try it in 20 seconds.** Press **Play all five** in the [replay](https://zalana28.github.io/xorath/). Watch the order count when the fifth controller dies. Choose **Test the retry**, then **Try $76.07**. Compare the [actual HTTP replies](checkout/evidence/qprod2/external.json). No account or lab costs. The replay compresses the recorded run and labels each failure with its original elapsed time.
+
+[Explore eight discount combinations](https://zalana28.github.io/xorath/#lab) · [Read all 88 outcomes](checkout/RESULTS.md) · [Follow the five crashes](checkout/evidence/qprod2/events.jsonl) · [Run on Boxd](checkout/LAB.md)
 
 ## Start with the last order
 
@@ -16,7 +20,7 @@
 
 **New in v9.3** · A [six-session PostgreSQL checkout](checkout/src/xq.sh), a [shuffled test deck](checkout/src/deck.mjs), a [selector](checkout/src/decide.mjs) that receives the quote and SQL evidence without intervention labels, a [replaceable controller](checkout/src/controller.mjs), a [broker](checkout/src/run.mjs) with an external HTTP client, and an [independent Python audit](checkout/audit.py). This release also adds repeated migration timings, concurrent native restores and a check of how much one branch can predict.
 
-**Reused** · The [v9.2 Virtax guest launcher](postgres/src/lab.mjs), [v9.1 journal](resurrection/journal.mjs) and [private lab installer](resurrection/lab/provision.sh). Earlier experiments and their evidence stay intact. The public [interactive replay](https://zalana28.github.io/xorath/) and [film](https://zalana28.github.io/xorath/postgres/watch/) show [v9.2](V9.2.md), including its five-session checkout. [Tagged backup](https://github.com/zalana28/xorath/tree/v9.2.0).
+**Reused** · The [v9.2 Virtax guest launcher](postgres/src/lab.mjs), [v9.1 journal](resurrection/journal.mjs) and [private lab installer](resurrection/lab/provision.sh). Earlier experiments and their evidence stay intact. The [archived interactive replay](https://zalana28.github.io/xorath/postgres/) and [previous film](https://zalana28.github.io/xorath/postgres/watch/) show the [v9.2 five-session checkout](V9.2.md). [Tagged backup](https://github.com/zalana28/xorath/tree/v9.2.0).
 
 ## Eight cases, five sales
 
@@ -62,5 +66,7 @@ bash scripts/judge-v93.sh
 The command checks the file inventory, replays the SQL transcripts and controller history, recomputes the table and baselines, and tests the selector against altered evidence. See [the reproduction guide](checkout/LAB.md) for live tests and [the review checklist](checkout/REVIEW.md) for limits.
 
 **Scope** · One synthetic reservation per run. The authoritative external effect is one etcd record. The HTTP buyer runs outside the guest on the same host. The broker and journal must survive. This experiment covers neither host failure nor TCP migration, arbitrary cross-database writes or real payments. Operator records are locally verifiable and carry no independent Boxd attestation.
+
+To rebuild the [self-contained replay](jury/checkout/build.py), run `python3 -B jury/checkout/build.py /tmp/xorath93.html`. The video uses synthetic English narration, original audio and captures of the replay. [English captions](jury/checkout/en.vtt) · [Figtree license](jury/checkout/OFL.txt).
 
 Original XØRATH code is under [MIT](LICENSE). Third-party dependencies and assets retain their licenses, including [Public Sans](postgres/viewer/OFL.txt).

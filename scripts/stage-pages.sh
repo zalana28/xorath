@@ -49,3 +49,6 @@ bash scripts/judge-v92.sh
 bash scripts/stage-postgres.sh _site
 XR_CHROMIUM_ONLY=1 node postgres/viewer/check.cjs _site/index.html 6 final
 node scripts/postgres-browser.cjs _site
+bash scripts/judge-v93.sh
+bash scripts/stage-checkout.sh _site
+node scripts/checkout-browser.cjs _site
