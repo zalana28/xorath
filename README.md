@@ -4,9 +4,9 @@
 
 We paused a two-process Python importer with 64 uncommitted SQLite rows, four bytes waiting in a Unix socket and a fee still inside a quote worker. One [Virtax](https://github.com/boxd-sh/virtax) Point resumed in eight separate VMs on a private [Boxd](https://boxd.sh/) host. Only VM 4 earned the original port.
 
-[Open the offline replay](resurrection/index.html) · [Watch the 60-second demo](resurrection/demo.mp4) · [Inspect the crash log](resurrection/evidence/eight/events.jsonl) · [Repeat the Boxd lab](resurrection/LAB.md) · [Read the field notes](resurrection/REPORT.md)
+**[Try the interactive demo](https://zalana28.github.io/xorath/v9/)** · **[Watch the 60-second film](https://zalana28.github.io/xorath/v9/watch/)** · [Open MP4](https://zalana28.github.io/xorath/v9/demo.mp4) · [Inspect the crash log](resurrection/evidence/eight/events.jsonl) · [Repeat the Boxd lab](resurrection/LAB.md) · [Read the field notes](resurrection/REPORT.md)
 
-[![Two VMs finish with identical ledgers. One accepts a changed amount, the other refuses it.](resurrection/decision.png)](resurrection/demo.mp4)
+[![Two VMs finish with identical ledgers. One accepts a changed amount, the other refuses it.](resurrection/decision.png)](https://zalana28.github.io/xorath/v9/watch/)
 
 ## Check it in one command
 
@@ -60,6 +60,6 @@ A [fresh HTTP client](resurrection/evidence/eight/independent-request.json) chec
 
 **New in v9** — a [live quote worker](resurrection/workload.py), [retryable publication and writable service](resurrection/vmfork.py), [restartable controller](resurrection/controller.mjs), [serialized broker](resurrection/broker.mjs), [etcd journal](resurrection/journal.mjs), [Virtax lifecycle](resurrection/virtax.mjs), [process-group crash drill](resurrection/blackout.mjs), controls, verifier and fresh lab evidence.
 
-**Carried forward** — the cooperative Python barrier design, v8 lab installer and v7 guest-service transport. The [v8 README](V8.md), signed PARADOX archive and its 100 restored writers remain separate. Run `node paradox/verify.mjs` to check those earlier results.
+**Carried forward** — the cooperative Python barrier design, v8 lab installer and v7 guest-service transport. The [v8 interactive demo](https://zalana28.github.io/xorath/v8/), [v8 README](V8.md), [v8.0.0 release](https://github.com/zalana28/xorath/releases/tag/v8.0.0), signed PARADOX archive and its 100 restored writers remain separate. Run `node paradox/verify.mjs` to check those earlier results.
 
 This is a synthetic, cooperative lab on one physical failure domain. Recovery starts after the cohort has been saved. The broker and local etcd endpoint are trusted. Existing TCP sessions do not migrate. Requests can fail during handoff. [See the boundaries and exact timings.](resurrection/REPORT.md)

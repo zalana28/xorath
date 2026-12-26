@@ -42,3 +42,5 @@ node scripts/pages-nav.mjs
 node last-writer/browser.cjs _site/last-writer/index.html
 node scripts/paradox-browser.cjs _site
 bash scripts/stage-v9.sh
+node scripts/publish-v9.mjs _site
+node scripts/check-published.cjs _site

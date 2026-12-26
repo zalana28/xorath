@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="A 60-second replay of the XØRATH v9 payment and controller recovery experiments on Boxd and Virtax."
+    />
+    <meta
+      property="og:image"
+      content="https://zalana28.github.io/xorath/v9/decision.png"
+    />
+    <title>Watch XØRATH v9 · Resurrection</title>
+    <link rel="stylesheet" href="../../font.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #091817;
+        color: #f1fff7;
+        font:
+          450 1rem/1.5 "Public Sans",
+          system-ui,
+          sans-serif;
+        margin: auto;
+        width: min(92%, 1100px);
+        padding-bottom: 3rem;
+      }
+      a {
+        color: #a3f4c6;
+        text-underline-offset: 4px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+      }
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #ffc283;
+        outline-offset: 4px;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+      }
+      nav {
+        border-bottom: 1px solid #38584e;
+        padding: 16px 0;
+      }
+      nav strong {
+        font-size: 1.25rem;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+        margin: 26px 0 12px;
+      }
+      p {
+        color: #bed1ca;
+        margin: 0 0 22px;
+      }
+      video {
+        display: block;
+        aspect-ratio: 16/9;
+        width: 100%;
+        max-height: 72vh;
+        background: #050e0d;
+        border-radius: 9px;
+      }
+      footer {
+        margin: 12px 0 20px;
+        justify-content: flex-start;
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="XØRATH">
+      <strong>XØRATH v9</strong><a href="../">Explore the interactive demo</a>
+    </nav>
+    <main>
+      <h1>One payment. Eight VMs. Twelve controller crashes.</h1>
+      <p>
+        60 seconds · Recorded experiments on Boxd with Virtax · All explanations
+        appear on screen.
+      </p>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="../decision.png"
+        aria-label="XØRATH v9 demo"
+      >
+        <source src="../demo.mp4" type="video/mp4" />
+        <source src="../demo.webm" type="video/webm" />
+        <a href="../demo.mp4">Open the MP4</a>
+      </video>
+    </main>
+    <footer>
+      <a href="../demo.mp4">Open MP4</a>
+      <a
+        href="https://github.com/zalana28/xorath/blob/main/resurrection/REPORT.md"
+        >Field notes</a
+      >
+      <a href="https://github.com/zalana28/xorath">GitHub</a>
+      <a href="../../v8/">v8 archive</a>
+    </footer>
+  </body>
+</html>

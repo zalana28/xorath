@@ -8,3 +8,6 @@ mkdir -p "$target"
 node resurrection/export.mjs "$target/index.html"
 cmp "$target/index.html" resurrection/index.html
 cp resurrection/{demo.mp4,decision.png} "$target/"
+mkdir "$target/watch"
+cp jury/resurrection/watch.html "$target/watch/index.html"
+cp jury/resurrection/demo.webm "$target/"

@@ -14,7 +14,7 @@ const nav = `<nav aria-label="Project links">
 <a href="../watch/">Watch demo · 2:10</a>
 <a href="../immortal/">Four crashes</a>
 <a href="../forkline/">Forkline 3.1</a>
-<a href="../">PARADOX v8</a>
+<a href="../v8/">PARADOX v8</a>
 </nav>`;
 update(
   "last-writer/index.html",
@@ -45,7 +45,7 @@ update("watch/index.html", 'href="../"', 'href="../last-writer/"');
 update(
   "replay/index.html",
   "<span>Boxd Frankfurt · Offline replay</span>",
-  '<span>Recorded on Boxd · <a href="../">vmfork() home</a> · <a href="../paradox/">Watch demo</a></span>',
+  '<span>Recorded on Boxd · <a href="../v8/">vmfork() home</a> · <a href="../paradox/">Watch demo</a></span>',
 );
 update(
   "replay/index.html",
