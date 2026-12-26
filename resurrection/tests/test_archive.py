@@ -13,7 +13,9 @@ from workload import replay
 
 class Evidence(unittest.TestCase):
     def test_replay_both_controls_in_real_sqlite(self):
-        for folder in (ROOT / "evidence").glob("*/"):
+        folders = sorted(p for p in (ROOT / "evidence").iterdir() if p.is_dir())
+        self.assertEqual([p.name for p in folders], ["blackout", "chaos", "eight", "none"])
+        for folder in folders:
             def read(name):
                 return json.loads((folder / (name+".json")).read_bytes())
             raw = read("cohort")

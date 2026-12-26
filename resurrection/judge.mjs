@@ -57,7 +57,17 @@ export function authenticate(body, signature, publicKey) {
     "Invalid operator signature",
   );
   const manifest = JSON.parse(body);
-  assert.equal(manifest.version, "9.0.0");
+  assert.equal(manifest.version, "9.1.0");
+  assert.equal(manifest.base, "70a682ce089c1f53b1c86b1cbedb42ddbc0d2c9e");
+  const prior = file("original/manifest.json");
+  const issuer = file("original/issuer.pem");
+  assert.equal(sha(issuer),"e83a38bbf715b9935f2a62f38b3d333cdacb6df23a335c9edcd9de345928f1d9");
+  assert(verify(null,prior,issuer,Buffer.from(file("original/manifest.sig").toString().trim(),"base64")));
+  const original = JSON.parse(prior);
+  for(const [path, hash] of Object.entries(original.files)){
+    if (path.startsWith("evidence/") || ["demo.mp4","index.html"].includes(path))
+      assert.equal(sha(file(path)),hash,"Changed original recording: "+path);
+  }
   assert.deepEqual(manifest.files, inventory(), "The signed files changed");
 }
 export function checkCohort(raw, journal) {
@@ -79,7 +89,7 @@ if (
     Buffer.from(file("manifest.sig").toString().trim(), "base64"),
     file("issuer.pem"),
   );
-  console.log("XØRATH v9  ·  signed operator archive verified");
+  console.log("XØRATH v9.1  ·  signed build and original operator evidence verified");
   assert.deepEqual(
     readdirSync(root + "evidence", { withFileTypes: true })
       .filter((d) => d.isDirectory())
