@@ -3,13 +3,13 @@ const { readFileSync } = require("node:fs");
 const { once } = require("node:events");
 const { resolve } = require("node:path");
 
-exports.serve = async function serve(target, checkout = false) {
+exports.serve = async function serve(target, checkout = false, continuum = false) {
   // The browser can seek only when the static host supports byte ranges.
   const files = new Map(
     [
       ["/", ["index.html", "text/html"]],
       ["/font.css", ["font.css", "text/css"]],
-      ...["postgres", ...(checkout ? ["checkout"] : [])].flatMap((dir) => [
+      ...["postgres", ...(checkout ? ["checkout"] : []), ...(continuum ? ["continuum"] : [])].flatMap((dir) => [
         ["/" + dir + "/watch/", [dir + "/watch/index.html", "text/html"]],
         ["/" + dir + "/en.vtt", [dir + "/en.vtt", "text/vtt"]],
         ["/" + dir + "/poster.jpg", [dir + "/poster.jpg", "image/jpeg"]],

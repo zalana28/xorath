@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="A PostgreSQL checkout survives the loss of its source machine on Boxd with Virtax."
+    />
+    <meta
+      property="og:image"
+      content="https://zalana28.github.io/xorath/continuum/poster.jpg"
+    />
+    <title>XØRATH v10 · One lost host. One surviving order.</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../../font.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #091817;
+        color: #f1fff7;
+        font:
+          450 1rem/1.5 "Public Sans",
+          system-ui,
+          sans-serif;
+        margin: auto;
+        width: min(92%, 1040px);
+        padding-bottom: 3rem;
+      }
+      a {
+        color: #a3f4c6;
+        text-underline-offset: 4px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+      }
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid #ffc283;
+        outline-offset: 4px;
+      }
+      nav,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+      }
+      nav {
+        border-bottom: 1px solid #38584e;
+        padding: 16px 0;
+      }
+      nav strong {
+        font-size: 1.25rem;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+        margin: 26px 0 12px;
+      }
+      p {
+        color: #bed1ca;
+        margin: 0 0 22px;
+      }
+      video {
+        display: block;
+        aspect-ratio: 16/9;
+        width: 100%;
+        max-height: 60vh;
+        background: #050e0d;
+        border-radius: 9px;
+      }
+      footer {
+        margin: 12px 0 20px;
+        justify-content: flex-start;
+      }
+      details {
+        max-width: 74ch;
+        margin: 12px 0;
+      }
+      summary {
+        color: #a3f4c6;
+        cursor: pointer;
+        min-height: 44px;
+        font-weight: 650;
+      }
+      details b {
+        color: white;
+        padding-right: 10px;
+      }
+      .jump {
+        display: flex;
+        gap: 8px 24px;
+        margin: 16px 0 6px;
+        flex-wrap: wrap;
+      }
+      .jump button {
+        background: none;
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+        color: #bed1ca;
+        padding: 0;
+        min-height: 44px;
+      }
+      #cc {
+        border: 1px solid #56776c;
+        padding: 0 12px;
+        border-radius: 6px;
+      }
+      #cc[aria-pressed="true"] {
+        background: #a3f4c6;
+        color: #081916;
+      }
+      .jump button:hover {
+        color: white;
+      }
+      .jump button[aria-current] {
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        color: white;
+      }
+      .jump b {
+        color: #a3f4c6;
+        padding-right: 6px;
+      }
+      :focus-visible {
+        outline: 3px solid #ffc283;
+        outline-offset: 3px;
+      }
+      main p a {
+        display: inline;
+      }
+      video::cue {
+        font-size: 95%;
+      }
+      @media (max-width: 540px) {
+        .jump {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 4px 12px;
+        }
+        .jump button {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav aria-label="XØRATH">
+      <strong>XØRATH v10</strong><a href="https://github.com/zalana28/xorath/blob/main/V10.md">v10 guide →</a>
+    </nav>
+    <main>
+      <h1>One lost host. One surviving order.</h1>
+      <p>
+        CONTINUUM · 1 min 40 s · Boxd × Virtax · Recorded PostgreSQL recovery with English captions.
+      </p>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="../poster.jpg"
+        aria-label="XØRATH v10 demo"
+      >
+        <source src="../demo.mp4" type="video/mp4" />
+        <source src="../demo.webm" type="video/webm" />
+        <track
+          kind="captions"
+          src="../en.vtt"
+          srclang="en"
+          label="English"
+          default
+        />
+        <a href="../demo.mp4">Open the MP4</a>
+      </video>
+      <div class="jump" role="group" aria-label="Jump to a chapter">
+        <button id="cc" aria-pressed="false" aria-label="English captions">
+          CC English
+        </button>
+        <button data-chapter="start" data-time="0"><b>00:00</b>Start</button>
+        <button data-chapter="point" data-time="27"><b>00:27</b>Virtax Point</button>
+        <button data-chapter="loss" data-time="36"><b>00:36</b>Host loss</button>
+        <button data-chapter="disk" data-time="40"><b>00:40</b>Cold boot</button>
+        <button data-chapter="branches" data-time="48"><b>00:48</b>8 branches</button>
+        <button data-chapter="commit" data-time="67"><b>01:07</b>Commit</button>
+        <button data-chapter="retry" data-time="76.15"><b>01:16</b>Retry</button>
+        <button data-chapter="audit" data-time="89.6"><b>01:29</b>Audit</button>
+      </div>
+      <details>
+        <summary>Read the transcript and scene descriptions</summary>
+        <p><b>00:00</b> The machine running a checkout disappears. Can the open transaction survive?</p>
+        <p><b>00:04</b> “Would you risk hitting Buy again? Two buyers. One item left. The first buyer was promised seventy-six dollars and six cents.”</p>
+        <p><b>00:16</b> PostgreSQL transaction 743 holds a lock. Five other sessions wait behind it.</p>
+        <p><b>00:21</b> Three private Boxd machines share the work. A is the source, B takes over, and C observes and hosts shared storage.</p>
+        <p><b>00:27</b> “Virtax captures the running machine.” It pins the Point on B. “We stop the original.”</p>
+        <p><b>00:36</b> Boxd confirms A is absent. B still has the Point.</p>
+        <p><b>00:40</b> A disk-only copy starts PostgreSQL with zero original sessions, zero waiting locks and zero rankings. The live branches preserve six sessions and five waiting locks.</p>
+        <p><b>00:48</b> “Eight machines resume the same queue, each trying different discounts.” Each completes the original transaction with 20,000 correct rankings.</p>
+        <p><b>01:00</b> Only slot 3 matches the $76.06 quote.</p>
+        <p><b>01:07</b> “One atomic write records the order and takes the last unit.” The journal reaches revision 17 at +111.319 s.</p>
+        <p><b>01:12</b> The stop request follows one millisecond later. The broker exits at +111.334 s. The buyer has no reply.</p>
+        <p><b>01:16</b> “Try again. Same receipt. Still one order. Change the amount by a cent? Rejected.” The reconnected client receives HTTP 200 twice. A changed amount and a rival buyer each get HTTP 409.</p>
+        <p><b>01:23</b> All ten source removal trials recover. The median time from detected disconnect to a successful HTTP reply is 26.029 seconds. Shared storage and a journal majority survive.</p>
+        <p><b>01:29</b> The offline audit verifies 122 measured trials, including four deliberate refusals. Run bash scripts/judge-v10.sh from the repository root.</p>
+        <p><b>01:35</b> XØRATH 10 CONTINUUM. One lost host. One surviving order.</p>
+
+      </details>
+      <p>
+        Animated reconstruction of <a href="https://github.com/zalana28/xorath/blob/main/continuum/evidence/records/xloss10.json">trial xloss10</a>.
+        Recorded times are compressed. The checkout is synthetic, the HTTP client reconnects
+        and shared storage survives. The final figures cover the wider test series.
+      </p>
+      <script>
+        const film = document.querySelector("video");
+        const cc = document.getElementById("cc");
+        const track = film.querySelector("track").track;
+        function syncCaptions() {
+          cc.setAttribute("aria-pressed", String(track.mode === "showing"));
+        }
+        cc.addEventListener("click", () => {
+          if (track.mode === "showing") track.mode = "disabled";
+          else {
+            for (const t of Array.from(film.textTracks)) {
+              if (t !== track && t.mode === "showing") t.mode = "disabled";
+            }
+            track.mode = "showing";
+          }
+          syncCaptions();
+        });
+        film.textTracks.addEventListener("change", syncCaptions);
+        film.addEventListener("loadedmetadata", syncCaptions);
+        syncCaptions();
+        const chapters = Array.from(document.querySelectorAll("[data-time]"));
+        function follow() {
+          const active = chapters
+            .filter((b) => Number(b.dataset.time) <= film.currentTime)
+            .pop();
+          chapters.forEach((b) =>
+            b === active
+              ? b.setAttribute("aria-current", "time")
+              : b.removeAttribute("aria-current"),
+          );
+        }
+        function seekChapter() {
+          const target = chapters.find((button) => button.dataset.chapter === location.hash.slice(1));
+          if (target) film.currentTime = Number(target.dataset.time);
+        }
+        if (film.readyState) seekChapter();
+        else film.addEventListener("loadedmetadata", seekChapter, { once: true });
+        window.addEventListener("hashchange", seekChapter);
+        film.addEventListener("timeupdate", follow);
+        follow();
+        for (const button of chapters) {
+          button.onclick = () => {
+            film.currentTime = Number(button.dataset.time);
+            history.replaceState(null, "", "#" + button.dataset.chapter);
+            film.play().catch(() => film.focus());
+          };
+        }
+      </script>
+    </main>
+    <footer>
+      <a href="../demo.mp4">Open MP4</a>
+      <a href="https://github.com/zalana28/xorath/blob/main/V10.md#what-the-measurements-show"
+        >Evidence map</a
+      >
+      <a href="https://github.com/zalana28/xorath">GitHub</a>
+      <a href="../../">v9.3 replay</a>
+      <a href="../../checkout/watch/">v9.3 film</a>
+    </footer>
+  </body>
+</html>

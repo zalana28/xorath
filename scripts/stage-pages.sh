@@ -52,3 +52,6 @@ node scripts/postgres-browser.cjs _site
 bash scripts/judge-v93.sh
 bash scripts/stage-checkout.sh _site
 node scripts/checkout-browser.cjs _site
+bash scripts/judge-v10.sh
+bash scripts/stage-continuum.sh _site
+node scripts/continuum-browser.cjs _site
