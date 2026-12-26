@@ -1,0 +1,1 @@
+{"name":"winter-17","target":"etcd","cut":"published","started":1798262438361,"first":17867,"signal":"SIGKILL","lost":1798262466279,"replacement":18303,"returned":1798262467291,"winner":"mch_aa920d8f53ad8f567ea0","verified":1798262468560,"ok":true,"counts":{"machine":0,"port":0,"point":0,"disk":0,"network":0},"finished":1798262469171}

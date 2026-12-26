@@ -79,6 +79,38 @@ export class Broker {
       return epoch;
     });
   }
+  async replaceStopped(state, rev) {
+    const current = state.decision.winner;
+    const proof = await this.effects.stopped(current.vm, state.phase);
+    if (!proof) return;
+    assert.equal(proof.vm, current.vm);
+    assert.equal(proof.phase, "stopped");
+    assert(!state.admission, "writer already admitted; refusing stale standby");
+    const retired = [...(state.retired || []), proof];
+    const decision = decide(
+      this.cohort,
+      retired.map((r) => r.vm),
+    );
+    // Forget all effects of the previous owner atomically, including pending route.
+    const next = {
+      ...initial(this.cohort),
+      epoch: state.epoch + 1,
+      retired,
+      decision,
+      phase: decision.winner ? "chosen" : "abstained",
+    };
+    const saved = await this.store.replace(rev, next);
+    this.pending = null;
+    this.log({
+      kind: "retired",
+      proof,
+      replacement: decision.winner?.vm ?? null,
+      phase: state.phase,
+      rev: saved.rev,
+      epoch: next.epoch,
+    });
+    return true;
+  }
   request(bound, msg) {
     return this.serial(async () => {
       const { rev, state } = await this.store.read();
@@ -112,16 +144,51 @@ export class Broker {
       }
       const [effect, next] = transitions[phase] || [];
       assert(effect, "no effect in this phase");
+      assert.deepEqual(
+        state.decision,
+        decide(
+          this.cohort,
+          (state.retired || []).map((r) => r.vm),
+        ),
+      );
       if (op === "record") {
         assert(
           this.pending && this.pending.rev === rev,
           "effect missing or obsolete",
         );
-        return save({ ...state, [effect]: this.pending.result, phase: next });
+        const update = { ...state, [effect]: this.pending.result, phase: next };
+        if (effect === "write") {
+          const w = state.decision.winner;
+          assert.equal(state.admission, w.vm);
+          const base = this.cohort.branches.find((b) => b.vm === w.vm).reply
+            .result.rows;
+          const rows = [...base, this.pending.result.input];
+          assert.equal(digest(rows), this.pending.result.digest);
+          update.exported = {
+            machine: w.vm,
+            receipt: w.receipt,
+            rows,
+            digest: digest(rows),
+          };
+        }
+        return save(update);
       }
       assert.equal(op, effect);
       assert(!this.pending, "unacknowledged effect");
-      assert.deepEqual(state.decision, decide(this.cohort));
+      if (await this.replaceStopped(state, rev)) return { replaced: true };
+      if (op === "write" && !state.admission) {
+        // Persist an irreversible fence BEFORE the guest can accept any payment.
+        // If the acknowledgement is lost, a retry can only open this same VM.
+        const admission = state.decision.winner.vm;
+        const admitted = await this.store.replace(rev, { ...state, admission });
+        this.log({
+          kind: "admission",
+          epoch,
+          rev: admitted.rev,
+          vm: admission,
+        });
+        return { value: admitted.state, cut: "admission" };
+      }
       const result = await this.effects[op](state);
       this.pending = { rev, result };
       this.log({ kind: "effect", op, phase, epoch, rev, result });
@@ -132,7 +199,9 @@ export class Broker {
 
 export async function supervise(cohort, effects, log, drill = false) {
   const broker = new Broker(cohort, effects, log);
-  const remaining = new Set(drill ? cuts : []);
+  const single = process.env.XR_CONTROLLER_AT;
+  if (single) assert(cuts.includes(single));
+  const remaining = new Set(drill ? cuts : single ? [single] : []);
   async function spawn(standby = false) {
     const epoch = await broker.takeover();
     const child = fork(new URL("./controller.mjs", import.meta.url), [], {
@@ -165,14 +234,19 @@ export async function supervise(cohort, effects, log, drill = false) {
     });
     child.on("message", async (msg) => {
       try {
-        const { value, cut } = await broker.request(epoch, msg);
+        const { value, cut, replaced } = await broker.request(epoch, msg);
+        if (replaced) {
+          forced = "reselect";
+          assert(child.kill("SIGKILL"));
+          return;
+        }
         if (cut && remaining.delete(cut)) {
           forced = cut;
           assert(child.kill("SIGKILL"));
           return;
         }
         if (msg.op === "done") done = true;
-        deliver({ value });
+        deliver({ value, admitted: cut === "admission" });
       } catch (e) {
         if (!standby || e.message !== "FENCED") error = e;
         deliver({ error: e.message });

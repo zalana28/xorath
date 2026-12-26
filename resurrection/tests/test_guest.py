@@ -9,7 +9,7 @@ import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import vmfork as guest
-from workload import ledger
+from workload import ledger, payment
 
 
 class Publication(unittest.TestCase):
@@ -24,6 +24,7 @@ class Publication(unittest.TestCase):
         db.close()
         guest.state = dict(phase="proposed", machine="winner", nonce="fresh", receipt="proof")
         guest.policy = 7
+        guest.application = ("/pay", payment)
         self.cmd = dict(op="publish", machine="winner", receipt="proof", nonce="fresh", epoch=1)
         guest.dispatch(self.cmd)
         self.addCleanup(guest.listener.server_close)
@@ -50,6 +51,11 @@ class Publication(unittest.TestCase):
             with reply:
                 return reply.code, json.load(reply)
         self.assertEqual(post("/control", self.cmd)[0], 405)
+        self.assertEqual(post("/pay", ["a", "x", 219])[0], 405)
+        with self.assertRaises(ValueError):
+            guest.dispatch(dict(self.cmd, op="admit", nonce="wrong"))
+        for _ in range(2):
+            guest.dispatch(dict(self.cmd, op="admit"))
         self.assertEqual(post("/pay", ["a", "x", True])[0], 400)
         codes, hashes = [], set()
         for amount in [219, 219, 220]:

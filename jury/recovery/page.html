@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XØRATH 9.1 · What if the winner dies?</title>
+<meta name="description" content="Replay recorded Boxd failures. Check which Virtax VM took the next payment and when a standby must be refused.">
+<meta property="og:image" content="https://zalana28.github.io/xorath/v9/recovery/poster.jpg">
+<style>/* Public Sans under SIL OFL in OFL.txt */ <!--FONT--></style>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:15px}body{margin:0 auto;padding:0 30px 42px;max-width:1240px;background:#091817;color:#effff7;font:500 17px/1.5 "Public Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:root{--mint:#a3f4c6;--ink:#091817;--rule:#36584f;--dim:#bdd1c8;--gold:#ffc283}
+header,nav,footer,.spread,.rail,.actions,.list button,.stripe,.pick,.measure,.codes,.receipt-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,footer,.spread,.rail,.list button,.stripe,.receipt-top,.pick,.measure{justify-content:space-between}
+header,footer{border-bottom:1px solid var(--rule);padding:18px 0;gap:6px 18px}header strong{font-size:23px;letter-spacing:-1px}header span,b,a{color:var(--mint)}nav{gap:5px 22px}
+a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:680;text-underline-offset:5px}
+button,select{font:inherit;cursor:pointer;min-height:48px;background:transparent;color:inherit;border:1px solid #627f75;border-radius:7px;padding:10px 16px;font-weight:650}
+button:hover,select:hover{border-color:var(--mint);background:#17372e}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5.55vw,72px);font-weight:760;letter-spacing:-.057em;line-height:1.035;text-wrap:balance}
+h2{font-size:clamp(29px,3.1vw,43px);line-height:1.1;letter-spacing:-.046em}p,small{color:var(--dim)}small{font-size:15px}
+.intro{padding:40px 0 23px}.intro p{margin-top:14px;max-width:72ch;font-size:18px}
+.actions{gap:10px}.actions [aria-pressed=true],.primary{background:var(--mint);border-color:var(--mint);color:var(--ink)}.actions [aria-pressed=true]:hover,.primary:hover{background:#eafff4;color:#091817}.primary{padding:9px 15px;text-decoration:none;border-radius:6px}
+#score{font-size:16px;color:var(--mint);margin-left:auto}.pick{padding:18px 0 22px;gap:12px;color:var(--dim)}
+select{max-width:100%;padding:7px 32px 7px 11px;color:#effff7;font-size:16px;min-height:44px}option{color:#effff7;background:#091817}
+.grid{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0,1.18fr);gap:36px;align-items:start}
+.list,.receipt{min-width:0} .list button{width:100%;border:0;border-top:1px solid var(--rule);padding:15px 12px;border-radius:0;font-size:16px;gap:6px;text-align:left;display:grid;grid-template-columns:70px 1fr auto}
+.list button span:last-child{font-size:14px;color:var(--dim)}.list button[aria-pressed=true]{background:#204b40;box-shadow:inset 4px 0 var(--mint)}
+.list em{color:var(--gold);font-style:normal} .list h3{margin-bottom:13px;font-size:17px}
+.receipt{border-radius:10px;background:#effff5;color:var(--ink);padding:27px 32px;overflow-wrap:anywhere;min-height:340px}
+.receipt p,.receipt small{color:#37564f}.receipt-top{gap:4px 12px;margin-bottom:12px}.receipt-top small{font-weight:700}
+.receipt p{margin:15px 0}.codes{gap:6px;justify-content:space-between;border-top:2px dashed #9fbcad;padding:15px 0;margin-top:18px}.codes span{display:grid}
+.codes b{font-size:32px;color:var(--ink);letter-spacing:-.04em}.codes span:last-child b{color:#944116}
+.receipt button{border-color:#456c5d;color:#103b2b;font-size:16px;padding:9px 12px}.receipt button:hover{background:#caefd9}.receipt :focus-visible{outline-color:#0b6241}
+#result{padding:14px 0 0;min-height:54px;font-size:16px}summary{cursor:pointer;min-height:46px;padding-block:10px;color:var(--mint);font-weight:680}
+pre{background:#112923;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;max-height:350px;overflow:auto;font-size:14px}
+#evidence,.compare,footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:18px}#evidence nav{gap:7px 22px}
+.compare h2{margin:14px 0}.compare p{max-width:82ch}.meters{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:22px 0}.measure{gap:6px}
+progress{width:100%;height:18px;accent-color:var(--mint);margin-top:10px}.meters>div:first-child progress{accent-color:var(--gold)}
+table{border-collapse:collapse;width:100%;max-width:790px;margin:15px 0 24px}td,th{text-align:left;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px}td:last-child,th:last-child{text-align:right}
+footer{border-bottom:0;font-size:15px;color:var(--dim)}.play{animation:appear .38s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.grid{gap:20px}.receipt{padding:22px}.list button{grid-template-columns:55px 1fr}.list button span:last-child{display:none}#score{margin:0}.pick{align-items:start}}
+@media(max-width:720px){body{padding:0 16px 26px;font-size:16px}header nav{gap:4px 14px}header{padding:12px 0}.intro{padding:24px 0 17px}.intro p{font-size:16px}h1{font-size:clamp(35px,9vw,49px)}.grid{display:flex;flex-direction:column;gap:12px}.list,.receipt{width:100%}.receipt{order:-1;min-height:0}.receipt p{margin:10px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{padding:10px 5px;font-size:15px}#score{grid-column:1/-1}.pick{padding:10px 0 16px;gap:7px}.pick select{width:100%}.pick small{font-size:14px}.list button{padding-block:12px}.meters{grid-template-columns:1fr;gap:16px}td,th{font-size:14px}.receipt{padding:20px}.codes{padding:10px 0}.codes b{font-size:26px}#result{min-height:0}nav a,footer a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.play{animation:none}}
+</style></head>
+<body>
+<header><strong>XØRATH <span>9.1</span></strong><nav><a href="../">Eight VMs</a><a href="#csv">CSV test</a><a class="primary" href="watch/">Watch 90s</a></nav></header>
+<main>
+<section class="intro"><h1>What if the winner dies?</h1><p>Choose a failure to replay a recorded Boxd run. See which Virtax VM takes the next payment and when it’s too late to switch.</p></section>
+<div class="actions" aria-label="Recorded failure drills" role="group">
+<button data-target="winner" aria-pressed="true">Stop winner</button><button data-target="controller" aria-pressed="false">Kill controller</button><button data-target="broker" aria-pressed="false">Kill broker</button><button data-target="etcd" aria-pressed="false">Restart etcd</button><strong id="score"></strong></div>
+<div class="pick"><select id="trial" aria-label="Recorded trial"></select><small>Recorded on Boxd · No live infrastructure controls</small></div>
+<div class="grid">
+<div class="list"><h3 id="point"></h3><div id="machines"></div><p id="result"></p></div>
+<article class="receipt" id="receipt" aria-live="polite" aria-atomic="true"></article>
+</div>
+<section id="evidence"><details><summary>Inspect the recorded events</summary><pre id="data" tabindex="0"></pre></details>
+<nav><a id="raw">Raw run</a><a id="journal">Journal</a><a id="request">Client check</a><a href="https://github.com/zalana28/xorath/tree/main/resurrection/drills/locked">Why switching stops</a><button id="reset">Reset replay</button></nav>
+</section>
+<section class="compare" id="csv"><h2>When a checkpoint wins</h2>
+<p>Our separate CSV importer stopped on record 1,000. One field exceeded the Python parser limit. We raised it to 262,144 characters and checked that every successful method produced the same output.</p>
+<div class="meters"><div><div class="measure"><strong>Restart</strong><span id="rtime"></span></div><progress aria-label="Restart" id="cold" max="1000" value="0"></progress></div><div><div class="measure"><strong>Virtax Point</strong><span id="vtime"></span></div><progress aria-label="Virtax Point" id="warm" max="1000" value="999"></progress></div></div>
+<button id="race">Compare elapsed times</button>
+<p id="status" aria-live="polite"></p>
+<table><thead><tr><th>Method</th><th>Time in the same guest</th></tr></thead><tbody id="controls"></tbody></table>
+<p>Bars interpolate between measured endpoints. The Point includes capture and restore. A full transformed log and an application checkpoint were much faster here. The payment experiment addresses missing state across two processes and a socket.</p>
+<nav><a href="https://github.com/zalana28/xorath/tree/main/resurrection/drills/import">CSV evidence</a><a href="https://github.com/zalana28/xorath/blob/main/resurrection/RECOVERY.md">Method and limits</a></nav>
+</section></main>
+<footer><span>One private host · Synthetic payments · No host-loss guarantee</span><nav><a href="https://github.com/zalana28/xorath">GitHub</a><a href="../../v8/">v8 archive</a></nav></footer>
+<script type="application/json" id="records"><!--DATA--></script>
+<script>
+const {runs,prefix,total,pointMs,controls}=JSON.parse(document.getElementById("records").textContent);
+const get=id=>document.getElementById(id),buttons=[...document.querySelectorAll("[data-target]")];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const repo="https://github.com/zalana28/xorath/",folder="main/resurrection/drills/";
+const list=get("trial"),receipt=get("receipt"),labels={winner:"Winner",broker:"Broker",controller:"Controller",etcd:"etcd"};
+const targets={winner:"VM stopped",broker:"Broker killed",controller:"Controller killed",etcd:"etcd restarted"};
+const plans=["No retry key","Reference only","Partial retry check","Partial retry check","Partial retry check","Ignores amount","Importer stopped","Validated policy","Validated, slower"];
+const showms=n=>(n/1000).toFixed(3)+" s";
+get("score").textContent=runs.filter(r=>r.report.ok).length+" / "+runs.length+" trials passed";
+for(const [i,{report:r}] of runs.entries())list.add(new Option((i+1)+" · "+labels[r.target]+" · "+r.cut+(r.ok?"":" · Failed"),i));
+let selected=0,chosen,done=false;
+function draw(i,played=true){
+ selected=i;list.value=String(i);done=played;
+ const r=runs[i], {name,target,cut}=r.report;
+ buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.target===target)));
+ get("raw").href=repo+"tree/"+folder+name;get("journal").href=repo+"blob/"+folder+name+"/journal.json";
+ get("request").href=repo+"blob/"+folder+name+"/independent-request.json";
+ get("machines").replaceChildren();get("data").textContent=JSON.stringify(r,null,2);
+ const prior=r.vm.find(b=>b.vm===r.retired?.proof.vm);
+ const active=r.choice,leader=prior?.index??active;
+ chosen=played?active:leader;
+ get("point").textContent=r.vm.length+" VMs · Point "+r.point.slice(-8);
+ const heading=played?(target==="winner"?"VM "+active+" took the same port.":targets[target]+". VM "+active+" served."):"VM "+leader+" holds port "+r.port+".";
+ const detail=played?({
+  winner:"VM "+leader+" stopped at “"+cut+"”. The broker confirmed the stop, picked VM "+active+" and granted write access at revision "+r.admission.rev+".",
+  controller:"The controller died at “"+cut+"”. A new controller took over and finished the journal without a second debit.",
+  broker:"The supervisor restarted the broker from “"+cut+"”. Process "+r.watch[0].pid+" gave way to "+r.watch.at(-1).pid+".",
+  etcd:"The isolated journal process was killed at “"+cut+"”. Its replacement was ready in "+(r.report.returned-r.report.lost)+" ms using the same storage."
+ })[target]:"Two VMs passed the checks. VM "+active+" is standing by. The port has moved, but neither VM can accept a write yet.";
+ const codes=played?r.proof.map((code,k)=>'<span><b>'+code+'</b><small>'+["New charge","Retry","Conflict"][k]+'</small></span>').join(""):'';
+ receipt.innerHTML='<div class="receipt-top"><small>'+name+'</small><small>'+ (played?"Journal rev "+r.rev:"Before the first write")+'</small></div><h2>'+heading+'</h2><p>'+detail+'</p>'+(played?'<div class="codes">'+codes+'</div><small>One new row · '+r.rows+' in total · Port '+r.port+'</small>':'<button id="fire">Stop VM '+leader+' and replay</button>');
+ if(!played)get("fire").onclick=()=>{draw(0);buttons[0].focus({preventScroll:true})};
+ receipt.classList.remove('play');void receipt.offsetWidth;receipt.classList.add('play');
+ for(const b of r.vm){
+  const bt=document.createElement("button");bt.type="button";
+  const text=b.index===active?(played?"Serving on "+r.port:"Standby"):b.index===leader?(played?"Stopped":"Port "+r.port):b.codes?"Missed conflict":"Importer failed";
+  const tag=b.index===leader&&prior&&played?"em":b.index===active?"b":"span";
+  bt.innerHTML='<span>VM '+b.index+'</span><'+tag+'>'+text+'</'+tag+'><span>'+b.ms+' ms</span>';
+  bt.onclick=()=>inspect(b);get("machines").append(bt);
+ }
+ function inspect(b){
+  [...get("machines").children].forEach((n,k)=>n.setAttribute("aria-pressed",String(k===b.index)));
+  get("result").textContent="VM "+b.index+" · "+plans[b.strategy]+" · "+(b.codes?b.codes.join(" / "):b.reason);
+  get("data").textContent=JSON.stringify({selected:b,trial:r},null,2);
+ }
+ inspect(r.vm[chosen]);
+}
+buttons.forEach(b=>b.onclick=()=>draw(runs.findIndex(r=>r.report.target===b.dataset.target)));
+list.onchange=()=>draw(Number(list.value));
+get("reset").onclick=()=>draw(0,false);draw(0,false);
+const times=[["Restart",controls.restart],["Transformed log",controls.replay],["App checkpoint",controls.checkpoint],["Capture + resume",pointMs]];
+get("controls").innerHTML=times.map(([k,v])=>'<tr><td>'+k+'</td><td>'+showms(v)+'</td></tr>').join("");
+get("rtime").textContent=showms(controls.restart);get("vtime").textContent=showms(pointMs);
+let frame=0;get("race").onclick=()=>{
+ cancelAnimationFrame(frame);const start=performance.now();
+ function tick(now){
+ const t=reduced.matches?pointMs:now-start;
+ get("cold").value=Math.min(total,t/controls.restart*total);
+ get("warm").value=prefix+Math.min(1,t/pointMs)*(total-prefix);
+ get("status").textContent=t>=pointMs?"Both finished. Restart was faster.":t>=controls.restart?"Restart finished. Waiting for the Point.":"Replaying the measured intervals…";
+ if(t<pointMs)frame=requestAnimationFrame(tick);
+ }
+ tick(start);
+}
+</script></body></html>

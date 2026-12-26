@@ -69,7 +69,13 @@ export function audit(prefix, commitment, result) {
   assert.equal(count, rows.length, "unexplained rows");
 }
 
-export function decide({ source, point, prefix, parked, branches }) {
+export function decide(
+  { source, point, prefix, parked, branches },
+  stopped = [],
+) {
+  const excluded = new Set(stopped);
+  assert.equal(excluded.size, stopped.length);
+  for (const id of excluded) assert(branches.some((b) => b.vm === id && id));
   const cp = parked.checkpoint;
   assert.match(point, /^pnt_/);
   assert.equal(parked.phase, "parked");
@@ -122,7 +128,9 @@ export function decide({ source, point, prefix, parked, branches }) {
       assert.equal(b.events[0].commitment, parked.commitment);
       assert.equal(b.events[1].phase, "clone");
       audit(prefix, cp.quote, p.result);
-      eligible.push(index);
+      if (excluded.has(vm))
+        rejected.push({ index, reason: "confirmed stopped" });
+      else eligible.push(index);
     } catch (err) {
       rejected.push({
         index,

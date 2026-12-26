@@ -1,0 +1,17 @@
+[Unit]
+Description=XORATH recovery supervisor for %i
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=4
+
+[Service]
+Type=exec
+WorkingDirectory=%h/lab/resurrection
+ExecStart=/bin/bash -ec 'source ../env && exec node watch.mjs %i'
+Restart=on-failure
+RestartSec=3
+UMask=0077
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

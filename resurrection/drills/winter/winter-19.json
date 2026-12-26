@@ -1,0 +1,1 @@
+{"name":"winter-19","target":"etcd","cut":"prepared","started":1798262501449,"first":18934,"signal":"SIGKILL","lost":1798262528339,"replacement":19368,"returned":1798262528990,"winner":"mch_e50e7f918e403e20a747","verified":1798262530740,"ok":true,"counts":{"machine":0,"port":0,"point":0,"disk":0,"network":0},"finished":1798262531327}

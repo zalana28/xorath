@@ -124,3 +124,14 @@ for (const [label, change] of Object.entries({
     p.receipt = digest(p.result);
     assert.deepEqual(decide(raw).eligible, [1]);
   });
+
+test("only remaining legal owners qualify and exhausting them abstains", () => {
+  const raw = fixture([5, 8, 7]);
+  const first = decide(raw).winner;
+  const second = decide(raw, [first.vm]);
+  assert.deepEqual(second.eligible, [2]);
+  assert.equal(second.winner.index, 2);
+  assert.equal(decide(raw, [first.vm, second.winner.vm]).winner, null);
+  assert.throws(() => decide(raw, ["unowned"]));
+  assert.throws(() => decide(raw, [first.vm, first.vm]));
+});

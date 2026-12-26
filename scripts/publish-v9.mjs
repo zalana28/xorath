@@ -42,7 +42,7 @@ for (const [file, prefix, home] of [
     <style>
       header a,footer a {display:inline-flex;align-items:center;min-height:46px;color:var(--mint);font-weight:650;text-underline-offset:4px}
       header a {background:var(--mint);color:var(--dark);gap:9px;border-radius:7px;padding:9px 14px;text-decoration:none}
-      header a:hover {background:var(--text)}
+      header #film-link{background:none;border:1px solid #649788;color:var(--mint)}header .bar{flex-wrap:wrap}header #film-link:hover{background:#193e30}header a:hover {background:var(--text)}
       a:focus-visible {outline:3px solid var(--amber);outline-offset:3px}
       footer .bar {gap:0 22px}
       @media(max-width:650px){header{gap:10px}header .bar:last-child{width:100%;justify-content:start}header a {font-size:.9rem;padding:8px 10px}}
@@ -52,7 +52,7 @@ for (const [file, prefix, home] of [
   html = update(
     html,
     '<button id="export"',
-    `<a id="film-link" href="${prefix}watch/"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1L13 7 2 13Z" fill="currentColor"/></svg>Watch 60s</a><button id="export"`,
+    `<a id="rescue-link" href="${prefix}recovery/">Try failover</a><a id="film-link" href="${prefix}watch/"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1L13 7 2 13Z" fill="currentColor"/></svg>Watch 60s</a><button id="export"`,
   );
   html = update(
     html,

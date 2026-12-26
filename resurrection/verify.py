@@ -93,6 +93,27 @@ def audit(folder, closed=True):
             eligible.append(i)
         completed.append(i)
     d = state["decision"]
+    upgrade = (folder/"point.json").exists()
+    initial_eligible = list(eligible)
+    retired = state.get("retired", [])
+    if upgrade:
+        saved = read("point")
+        seed = saved["seed"]
+        assert seed["run"] == raw["run"] and seed["jobHash"] == digest(job)
+        assert seed["point"] == raw["point"] and seed["origin"] == raw["origin"]
+        assert int(saved["rev"]) < int(records("prepared")[0]["rev"])
+        for rebuild in records("rebuilt"):
+            assert rebuild["point"] == raw["point"]
+            assert not set(rebuild["discarded"]) & {raw["source"], raw["boot"], raw["point"]}
+        assert [e["proof"] for e in records("retired")] == retired
+        for event in records("retired"):
+            old = branches[eligible.pop(0)]["vm"]
+            assert event["proof"]["vm"] == old and event["proof"]["phase"] == "stopped"
+            assert event["phase"] in ("chosen","published","routed","pruned")
+            assert event["replacement"] == (branches[eligible[0]]["vm"] if eligible else None)
+            assert all(int(e["rev"])>int(event["rev"]) for e in records("admission"))
+    else:
+        assert not retired and not records("retired")
     assert eligible == d["eligible"]
     assert [r["index"] for r in d["rejected"]] == sorted(set(range(n)) - set(eligible))
     if closed:
@@ -106,9 +127,9 @@ def audit(folder, closed=True):
         assert not eligible and d["winner"] is None and state["phase"] == "abstained"
         assert not records("effect") and not records("served")
         return dict(run=folder.name, branches=n, eligible=[], result="ABSTAIN")
-    assert len(eligible) == (2 if intent["scenario"] == "chaos" else 1)
+    assert len(initial_eligible) == (2 if intent["scenario"] == "chaos" else 1)
     if intent["scenario"] == "chaos":
-        assert job["slow"] in eligible and branches[job["slow"]]["ms"] >= 2200
+        assert job["slow"] in initial_eligible and branches[job["slow"]]["ms"] >= 2200
     selected = branches[min(eligible)]
     winner = selected["vm"]
     proof = selected["reply"]["receipt"]
@@ -122,23 +143,45 @@ def audit(folder, closed=True):
         assert original[0]-original[1] != cold["replacement"][0]-cold["replacement"][1]
     assert records("served")[-1]["winner"] == winner
     statuses = [e["phase"] for e in records("record")]
+    if retired:
+        last = records("retired")[-1]
+        statuses = ["chosen"] + [e["phase"] for e in records("record") if int(e["rev"])>int(last["rev"])]
     assert statuses == ["chosen","published","routed","pruned","written","serving"]
     target = dict(raw["port"], machine=winner)
     effects = lambda op: [e["result"] for e in records("effect") if e["op"] == op]
     for op in ["publish","route","prune","write","verify"]:
         assert state[op] == effects(op)[-1]
-    for pub in effects("publish"):
-        assert pub["machine"] == winner and pub["receipt"] == proof and pub["binds"] == 1
-    for route in effects("route"):
-        assert route["current"] == target
-    assert effects("route")[0]["old"] == raw["source"]
-    for prune in effects("prune"):
-        assert prune["survivors"] == [winner] and winner not in prune["removed"]
+    active = list(initial_eligible)
+    route_owner = raw["source"]
+    for event in events:
+        if event["kind"]=="retired":
+            active.pop(0)
+        if event["kind"]!="effect": continue
+        chosen=branches[active[0]]
+        vm=chosen["vm"]
+        value=event["result"]
+        if event["op"]=="publish":
+            assert value["machine"]==vm and value["receipt"]==chosen["reply"]["receipt"] and value["binds"]==1
+        if event["op"]=="route":
+            assert value["current"]==dict(raw["port"],machine=vm)
+            assert value["old"]==route_owner
+            route_owner=vm
+        if event["op"]=="prune":
+            reserve=[branches[active[1]]["vm"]] if upgrade and len(active)>1 else []
+            assert sorted(value["survivors"])==sorted([vm,*reserve])
+            assert not set(value["removed"]) & set(value["survivors"])
+            if upgrade: assert value["reserve"]==(reserve or [None])[0]
     independent = read("independent-request")
     assert independent["rev"] == journal["rev"]
     assert independent["ts"] >= records("served")[-1]["ts"]
     expected = ["café","fresh-"+raw["run"],973]
     after = digest(selected["reply"]["result"]["rows"] + [expected])
+    if upgrade:
+        admission,=records("admission")
+        assert admission["vm"] == state["admission"] == winner
+        assert all(int(e["rev"]) >= int(admission["rev"]) for e in records("effect") if e["op"]=="write")
+        assert state["exported"] == dict(machine=winner,receipt=proof,rows=selected["reply"]["result"]["rows"]+[expected],digest=after)
+        assert next(i for i,e in enumerate(events) if e["kind"]=="record" and e["phase"]=="written") < next(i for i,e in enumerate(events) if e["kind"]=="effect" and e["op"]=="verify")
     def check(p, status):
         assert p["input"] == [*expected[:2], 974 if status == 409 else 973]
         assert p["status"] == status and p["writes"] == int(status == 201)
@@ -154,7 +197,8 @@ def audit(folder, closed=True):
     revisions = [int(e["rev"]) for e in events if e["kind"] in ("prepared","takeover","record")]
     assert revisions == sorted(set(revisions)) and revisions[-1] == int(journal["rev"])
     controllers = {e["epoch"]:e["pid"] for e in records("controller")}
-    assert list(controllers) == list(range(1, state["epoch"] + 1))
+    retired_epochs = {e["epoch"] for e in records("retired")}
+    assert list(controllers) == [e for e in range(1, state["epoch"]+1) if e not in retired_epochs]
     assert all(controllers[e["epoch"]] == e["pid"] for e in records("exit"))
     kills = [e for e in records("exit") if e["signal"] == "SIGKILL"]
     group_kill = (folder / "watchdog.json").exists()

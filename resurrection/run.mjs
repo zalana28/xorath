@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import {
+  existsSync,
   mkdirSync,
   writeFileSync,
   readFileSync,
@@ -42,6 +43,35 @@ function log(data) {
     flush: true,
   });
   console.log(line);
+  const cut =
+    {
+      captured: "captured",
+      restart: "restart",
+      prepared: "prepared",
+      admission: "admission",
+      served: "served",
+    }[data.kind] ||
+    (data.kind === "effect"
+      ? data.op + ":effect"
+      : data.kind === "record"
+        ? data.phase
+        : null);
+  if (
+    command === "run" &&
+    cut &&
+    process.env.XR_PAUSE_AT === cut &&
+    !existsSync(dir + "/resumed")
+  ) {
+    writeFileSync(dir + "/paused", cut, { flush: true });
+    const latch = new Int32Array(new SharedArrayBuffer(4));
+    const end = Date.now() + 30000;
+    while (!existsSync(dir + "/resumed")) {
+      assert(Date.now() < end, "etcd drill timeout");
+      Atomics.wait(latch, 0, 0, 50);
+    }
+  }
+  if (command === "run" && cut && process.env.XR_KILL_AT === cut)
+    process.kill(process.pid, "SIGKILL");
 }
 await exclusive(async () => {
   mkdirSync("runs", { recursive: true, mode: 0o700 });
@@ -84,10 +114,35 @@ await exclusive(async () => {
     }
     if (command === "run") {
       log({ kind: "start", run, scenario, count: job.plans.length, mode });
-      const raw = await x.prepare(job, log);
-      save("cohort", raw);
-      const first = await db.replace("0", initial(raw));
-      log({ kind: "prepared", rev: first.rev });
+    }
+    if (command !== "check") {
+      let { state, rev } = await db.read();
+      if (!existsSync(dir + "/cohort.json")) {
+        if (command === "resume")
+          assert.equal(state?.phase, "captured", "no recoverable Point yet");
+        const raw = await x.prepare(
+          job,
+          log,
+          async (seed) => {
+            const record = await db.replace("0", {
+              phase: "captured",
+              epoch: 0,
+              seed,
+            });
+            rev = record.rev;
+            save("point", { rev, seed });
+          },
+          state?.seed,
+        );
+        save("cohort", raw);
+      }
+      if (!state || state.phase === "captured") {
+        const raw = read("cohort");
+        assert.equal(raw.run, run);
+        if (state) assert.equal(raw.point, state.seed.point);
+        const first = await db.replace(rev, initial(raw));
+        log({ kind: "prepared", rev: first.rev });
+      }
     }
     const cohort = read("cohort");
     assert.equal(cohort.run, run);
@@ -101,8 +156,7 @@ await exclusive(async () => {
       log({ kind: "checked", winner: result.health.machine, rev });
       return;
     }
-    if (command === "resume" && !(await db.read()).state)
-      await db.replace("0", initial(cohort));
+
     const final = await supervise(
       cohort,
       effects,
@@ -112,7 +166,10 @@ await exclusive(async () => {
     save("journal", final);
     if (final.state.phase === "abstained") {
       log({ kind: "abstained", run, rejected: final.state.decision.rejected });
-      assert.equal(intent.scenario, "none", "no valid candidate");
+      assert(
+        intent.scenario === "none" || final.state.retired?.length,
+        "no valid candidate",
+      );
       return;
     }
     const { winner, eligible } = final.state.decision;

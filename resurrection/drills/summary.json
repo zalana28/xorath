@@ -1,0 +1,13 @@
+{
+  "passed": 20,
+  "trials": 20,
+  "finalInventory": {
+    "machine": 0,
+    "port": 0,
+    "disk": 0,
+    "point": 0,
+    "network": 0
+  },
+  "host": "Boxd FRA \u00b7 private \u00b7 8 vCPU",
+  "recorded": "2026-12-26"
+}

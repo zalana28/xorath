@@ -1,0 +1,13 @@
+{"ts":1798262679682,"kind":"start","run":"xr9-6ebac567-1536-464f-82b1-62fd38043f8d","scenario":"none","count":2,"mode":"normal"}
+{"ts":1798262691975,"kind":"parked","source":"mch_f1964befc0742ba79609","port":{"id":"prt_123cca8ba4c7f0e616de","port":31415,"machine":"mch_f1964befc0742ba79609","net":"main","guest":18401},"checkpoint":{"dealer":15,"queued":4,"quote":"1ef7ffb6d94009e05b3f5caf23c093faa249278334fe8b4579fb3d393c7dbfca","pending":64,"transaction":true,"prefix":"2788f542a079656158462c293dbc42a68273f2a31b7b39c0b735adf8c832ec79"}}
+{"ts":1798262693004,"kind":"captured","point":"pnt_03b49f243d352db2e831","captureMs":498}
+{"ts":1798262699980,"kind":"restart","coldMs":6639,"committed":0}
+{"ts":1798262705614,"kind":"branch","index":0,"vm":"mch_2bc9d00d0b0fba1e9e44","ms":5633}
+{"ts":1798262705925,"kind":"branch","index":1,"vm":"mch_135bba7984d2b9b06657","ms":5944}
+{"ts":1798262705935,"kind":"prepared","rev":"294"}
+{"ts":1798262705943,"kind":"takeover","epoch":1,"phase":"prepared","rev":"295"}
+{"ts":1798262705948,"kind":"controller","epoch":1,"pid":21842,"standby":false}
+{"ts":1798262705997,"kind":"record","phase":"abstained","epoch":1,"rev":"296"}
+{"ts":1798262706007,"kind":"exit","epoch":1,"pid":21842,"code":0,"signal":null,"cut":null}
+{"ts":1798262706012,"kind":"abstained","run":"xr9-6ebac567-1536-464f-82b1-62fd38043f8d","rejected":[{"index":0,"reason":"changed amount must conflict"},{"index":1,"reason":"duplicate insert"}]}
+{"ts":1798262706767,"kind":"closed","run":"xr9-6ebac567-1536-464f-82b1-62fd38043f8d","counts":{"machine":0,"port":0,"point":0,"disk":0,"network":0}}

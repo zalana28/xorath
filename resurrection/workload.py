@@ -111,6 +111,23 @@ def replay(job, quote):
     return receipts
 
 
+def payment(row, plan):
+    from vmfork import require
+    require(isinstance(row, list) and len(row) == 3)
+    require(all(isinstance(x, str) and 0 < len(x) <= 80 for x in row[:2]))
+    require(type(row[2]) is int and 0 < row[2] <= 10**9)
+    db = sqlite3.connect("file:payments.db?mode=rw", uri=True)
+    try:
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            status = charge(db, row, plan)
+            after = rows(db)
+            report = dict(rows=len(after), digest=digest(after), writes=db.total_changes)
+        return status, report
+    finally:
+        db.close()
+
+
 def main():
     import time
     started = time.monotonic_ns()
@@ -146,7 +163,7 @@ def main():
         quote = collect(pid, client, commitment)
         result = settle(db, prefix, quote, job["plans"][index])
         db.close()
-        win(result, job["plans"][index])
+        win(result, job["plans"][index], handler=("/pay", payment))
     result["elapsedUs"] = (time.monotonic_ns() - started) // 1000
     print(json.dumps(result))
 

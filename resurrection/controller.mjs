@@ -7,7 +7,7 @@ async function command(op, data = {}) {
   process.send({ epoch: start.epoch, op, ...data });
   const [r] = await once(process, "message");
   if (r.error) throw Error(r.error);
-  return r.value;
+  return r;
 }
 if (start.standby) {
   // A still-living former controller tries every mutation after takeover.
@@ -29,10 +29,10 @@ if (start.standby) {
     /FENCED/,
   );
 } else {
-  let state = await command("inspect");
+  let state = (await command("inspect")).value;
   if (state.phase === "prepared") {
     const decision = decide(start.cohort);
-    state = await command("choose", { decision });
+    state = (await command("choose", { decision })).value;
   }
   // An effect and its acknowledgement are deliberately separate broker calls.
   while (!["serving", "abstained"].includes(state.phase)) {
@@ -44,8 +44,10 @@ if (start.standby) {
       written: "verify",
     }[state.phase];
     assert(op, "unknown recovery phase");
-    await command(op);
-    state = await command("record");
+    const response = await command(op);
+    state = response.admitted
+      ? response.value
+      : (await command("record")).value;
   }
   await command("done");
 }

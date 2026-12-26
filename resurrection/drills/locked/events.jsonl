@@ -1,0 +1,26 @@
+{"ts":1798262712786,"kind":"start","run":"xr9-00730047-9913-44ed-b9a2-c6bef6af0731","scenario":"chaos","count":4,"mode":"normal"}
+{"ts":1798262724974,"kind":"parked","source":"mch_749ed89ba4244e7c9cbd","port":{"id":"prt_ca0a689d2cd9758a2f2c","port":31415,"machine":"mch_749ed89ba4244e7c9cbd","net":"main","guest":18401},"checkpoint":{"dealer":15,"queued":4,"quote":"58efecc5e1a95cfa9a799a5203a987c9cda3be52c85c01e3e4289cb65dee350c","pending":64,"transaction":true,"prefix":"4c4d5c6f56e46992a0e98d63f3e6eb93965495149fffe934a5d7c4032208ed4b"}}
+{"ts":1798262726057,"kind":"captured","point":"pnt_094e4b5428afdc46419a","captureMs":563}
+{"ts":1798262733928,"kind":"restart","coldMs":7528,"committed":0}
+{"ts":1798262745317,"kind":"branch","index":3,"vm":"mch_2ca25bdde99cbb4ce687","ms":11387}
+{"ts":1798262746002,"kind":"branch","index":2,"vm":"mch_0ab217ed08aadd41c10e","ms":12072}
+{"ts":1798262746104,"kind":"branch","index":0,"vm":"mch_c6455bc0b84ecb7fa332","ms":12174}
+{"ts":1798262751450,"kind":"branch","index":1,"vm":"mch_075d893765f53fda217e","ms":17520,"failure":"VM stopped before proposed"}
+{"ts":1798262751461,"kind":"prepared","rev":"300"}
+{"ts":1798262751471,"kind":"takeover","epoch":1,"phase":"prepared","rev":"301"}
+{"ts":1798262751482,"kind":"controller","epoch":1,"pid":22441,"standby":false}
+{"ts":1798262751612,"kind":"record","phase":"chosen","epoch":1,"rev":"302"}
+{"ts":1798262751849,"kind":"effect","op":"publish","phase":"chosen","epoch":1,"rev":"302","result":{"machine":"mch_0ab217ed08aadd41c10e","receipt":"8988b78d982aac0d77959cb887d5df449c065e834e2cc509e1b6a3e8efaf10ac","binds":1,"epoch":1}}
+{"ts":1798262751863,"kind":"record","phase":"published","epoch":1,"rev":"303"}
+{"ts":1798262751929,"kind":"effect","op":"route","phase":"published","epoch":1,"rev":"303","result":{"old":"mch_749ed89ba4244e7c9cbd","current":{"id":"prt_ca0a689d2cd9758a2f2c","port":31415,"machine":"mch_0ab217ed08aadd41c10e","net":"main","guest":18401}}}
+{"ts":1798262751941,"kind":"record","phase":"routed","epoch":1,"rev":"304"}
+{"ts":1798262752170,"kind":"effect","op":"prune","phase":"routed","epoch":1,"rev":"304","result":{"removed":["mch_749ed89ba4244e7c9cbd","mch_c6baccf7ddeedb042bda","mch_075d893765f53fda217e","mch_c6455bc0b84ecb7fa332"],"survivors":["mch_0ab217ed08aadd41c10e","mch_2ca25bdde99cbb4ce687"],"reserve":"mch_2ca25bdde99cbb4ce687"}}
+{"ts":1798262752178,"kind":"record","phase":"pruned","epoch":1,"rev":"305"}
+{"ts":1798262752187,"kind":"admission","epoch":1,"rev":"306","vm":"mch_0ab217ed08aadd41c10e"}
+{"ts":1798262752259,"kind":"effect","op":"write","phase":"pruned","epoch":1,"rev":"306","result":{"input":["café","fresh-xr9-00730047-9913-44ed-b9a2-c6bef6af0731",973],"machine":"mch_0ab217ed08aadd41c10e","phase":"published","receipt":"8988b78d982aac0d77959cb887d5df449c065e834e2cc509e1b6a3e8efaf10ac","rows":67,"digest":"2780459cdb6b3e06f70cc0613674218863f9dbb0489b3cfa5846e0843cebb4f2","writes":1,"status":201}}
+{"ts":1798262752266,"kind":"record","phase":"written","epoch":1,"rev":"307"}
+{"ts":1798262752439,"kind":"exit","epoch":1,"pid":22441,"code":1,"signal":null,"cut":null}
+{"ts":1798262752841,"kind":"takeover","epoch":2,"phase":"written","rev":"308"}
+{"ts":1798262752847,"kind":"controller","epoch":2,"pid":22484,"standby":false}
+{"ts":1798262752913,"kind":"exit","epoch":2,"pid":22484,"code":1,"signal":null,"cut":null}
+{"ts":1798262753742,"kind":"closed","run":"xr9-00730047-9913-44ed-b9a2-c6bef6af0731","counts":{"machine":0,"port":0,"point":0,"disk":0,"network":0}}

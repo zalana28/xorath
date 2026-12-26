@@ -12,6 +12,14 @@ export const sha = (body) => createHash("sha256").update(body).digest("hex");
 const fixtures = ["blackout", "chaos", "eight", "none"];
 export function inventory() {
   const files = [
+    ...[
+      "page.html",
+      "watch.html",
+      "poster.jpg",
+      "en.vtt",
+      "demo.mp4",
+      "demo.webm",
+    ].map((file) => "../jury/recovery/" + file),
     "../immortal/font.css",
     "../immortal/OFL.txt",
     ...["launch.sh", "install.sh", "prepare.sh"].map(
@@ -61,12 +69,29 @@ export function authenticate(body, signature, publicKey) {
   assert.equal(manifest.base, "70a682ce089c1f53b1c86b1cbedb42ddbc0d2c9e");
   const prior = file("original/manifest.json");
   const issuer = file("original/issuer.pem");
-  assert.equal(sha(issuer),"e83a38bbf715b9935f2a62f38b3d333cdacb6df23a335c9edcd9de345928f1d9");
-  assert(verify(null,prior,issuer,Buffer.from(file("original/manifest.sig").toString().trim(),"base64")));
+  assert.equal(
+    sha(issuer),
+    "e83a38bbf715b9935f2a62f38b3d333cdacb6df23a335c9edcd9de345928f1d9",
+  );
+  assert(
+    verify(
+      null,
+      prior,
+      issuer,
+      Buffer.from(file("original/manifest.sig").toString().trim(), "base64"),
+    ),
+  );
   const original = JSON.parse(prior);
-  for(const [path, hash] of Object.entries(original.files)){
-    if (path.startsWith("evidence/") || ["demo.mp4","index.html"].includes(path))
-      assert.equal(sha(file(path)),hash,"Changed original recording: "+path);
+  for (const [path, hash] of Object.entries(original.files)) {
+    if (
+      path.startsWith("evidence/") ||
+      ["demo.mp4", "index.html"].includes(path)
+    )
+      assert.equal(
+        sha(file(path)),
+        hash,
+        "Changed original recording: " + path,
+      );
   }
   assert.deepEqual(manifest.files, inventory(), "The signed files changed");
 }
@@ -89,7 +114,9 @@ if (
     Buffer.from(file("manifest.sig").toString().trim(), "base64"),
     file("issuer.pem"),
   );
-  console.log("XØRATH v9.1  ·  signed build and original operator evidence verified");
+  console.log(
+    "XØRATH v9.1  ·  signed build and original operator evidence verified",
+  );
   assert.deepEqual(
     readdirSync(root + "evidence", { withFileTypes: true })
       .filter((d) => d.isDirectory())
@@ -120,6 +147,19 @@ if (
     console.log(name.padEnd(10), r.point, " → ", d.winner?.vm || "ABSTAIN");
   }
   execute("python3", ["-B", "verify.py"]);
+  execute("python3", ["-B", "verify_drills.py"]);
+  for (const trial of json("drills/winter/plan.json")) {
+    const dir = "drills/" + trial.name + "/";
+    if (!json("drills/winter/" + trial.name + ".json").ok) continue;
+    const state = json(dir + "journal.json").state;
+    const raw = json(dir + "cohort.json");
+    const selected = decide(
+      raw,
+      (state.retired || []).map((x) => x.vm),
+    );
+    assert.deepEqual(selected, state.decision);
+    assert.equal(selected.winner.vm, state.admission);
+  }
   execute(process.execPath, [
     "--test",
     ...readdirSync(root + "tests")

@@ -1,0 +1,6 @@
+{"csvkit": "csvsql 2.1.0", "attempt": 1, "ms": 279, "exit": 1, "limitError": true, "raised": false}
+{"csvkit": "csvsql 2.1.0", "attempt": 2, "ms": 298, "exit": 1, "limitError": true, "raised": false}
+{"csvkit": "csvsql 2.1.0", "attempt": 3, "ms": 281, "exit": 1, "limitError": true, "raised": false}
+{"csvkit": "csvsql 2.1.0", "attempt": 4, "ms": 307, "exit": 1, "limitError": true, "raised": false}
+{"csvkit": "csvsql 2.1.0", "attempt": 5, "ms": 309, "exit": 1, "limitError": true, "raised": false}
+{"csvkit": "csvsql 2.1.0", "attempt": 6, "ms": 315, "exit": 0, "limitError": false, "raised": true, "rows": 1000, "longest": 160000}

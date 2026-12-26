@@ -4,18 +4,25 @@ import json
 import os
 import secrets
 import socket
-import sqlite3
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from workload import charge, compact, digest, rows
+import hashlib
+
+def compact(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def digest(value):
+    return hashlib.sha256(compact(value)).hexdigest()
 
 lock = threading.Lock()
 resume = threading.Event()
 state = {"phase": "starting"}
 listener = None
 policy = None
+application = None
 
 
 def require(condition):
@@ -55,22 +62,6 @@ class Control(Handler):
             self.send(409, {"error": "invalid operation for this fork phase"})
 
 
-def payment(row, plan):
-    require(isinstance(row, list) and len(row) == 3)
-    require(all(isinstance(x, str) and 0 < len(x) <= 80 for x in row[:2]))
-    require(type(row[2]) is int and 0 < row[2] <= 10**9)
-    db = sqlite3.connect("file:payments.db?mode=rw", uri=True)
-    try:
-        with db:
-            db.execute("BEGIN IMMEDIATE")
-            status = charge(db, row, plan)
-            after = rows(db)
-            report = dict(rows=len(after), digest=digest(after), writes=db.total_changes)
-        return status, report
-    finally:
-        db.close()
-
-
 class Public(Handler):
     def do_GET(self):
         if self.path != "/health":
@@ -78,10 +69,10 @@ class Public(Handler):
         self.send(200, self.server.view)
 
     def do_POST(self):
-        if self.path != "/pay" or self.server.plan is None:
+        if self.path != self.server.endpoint or not self.server.writable:
             return self.send(405, {})
         try:
-            status, data = payment(self.read(), self.server.plan)
+            status, data = self.server.application(self.read(), self.server.plan)
         except (ValueError, TypeError):
             return self.send(400, {})
         self.send(status, {**self.server.view, **data})
@@ -97,6 +88,8 @@ def expose(view, plan=None):
     require(address == "127.0.0.1" or address.startswith("10."))
     server = HTTPServer((address, int(os.getenv("XR_GUEST_PORT", "18401"))), Public)
     server.view, server.plan = view, plan
+    server.writable = False
+    server.endpoint, server.application = application or (None, None)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     listener = server
 
@@ -126,11 +119,15 @@ def dispatch(m):
         require(len(bytes.fromhex(m["nonce"])) == 32)
         state.update(phase="resuming", index=m["index"], machine=m["machine"], nonce=m["nonce"])
         resume.set()
-    elif op == "publish":
+    elif op in ("publish", "admit"):
         require(phase in ("proposed", "published") and state["machine"] == m["machine"])
         require(state["receipt"] == m["receipt"] and state["nonce"] == m["nonce"])
         require(type(m["epoch"]) is int and m["epoch"] >= state.get("epoch", 1))
-        if phase == "proposed":
+        if op == "admit":
+            require(phase == "published" and listener is not None and listener.application is not None)
+            listener.writable = True
+            state["writable"] = True
+        elif phase == "proposed":
             expose(dict(machine=m["machine"], phase="published", receipt=m["receipt"]), policy)
             state.update(phase="published", binds=1)
         state["epoch"] = m["epoch"]
@@ -157,11 +154,11 @@ def vmfork(n, *, checkpoint):
         return state["index"]
 
 
-def win(proposal, plan):
+def win(proposal, plan=None, *, handler=None):
     """Only the broker may publish a selected proposal."""
-    global policy
+    global policy, application
     with lock:
         require(state["phase"] == "running")
-        policy = plan
+        policy, application = plan, handler
         state.update(phase="proposed", result=proposal, receipt=digest(proposal))
     threading.Event().wait()

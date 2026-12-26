@@ -2,7 +2,7 @@
 
 ## Offline
 
-Use a clean checkout with Node 24.24+ and Python 3.10+ on macOS or Linux. Run from the repo root.
+Use a clean checkout with Node 24.24+ and Python 3.10–3.14 on macOS or Linux. Run from the repo root.
 
 ```sh
 npm run judge:v9
@@ -12,6 +12,14 @@ node resurrection/export.mjs /tmp/xorath-v9-new.html
 The first command checks the shipped archive, recreates the replay in memory and runs the tests. The second writes a new standalone file and refuses to overwrite a file. Open it directly or open [index.html](index.html). The Python check alone is `python3 -B resurrection/verify.py`. Add paths to individual run directories to audit complete new records without checking the shipped signature. New runs are unsigned.
 
 For the optional UI regression, install root dependencies using `npm ci --ignore-scripts`, run `npx playwright install chromium --only-shell`, then `node resurrection/ui.cjs`. Set `XR_WEBKIT` to a compatible Playwright WebKit launcher to add a second engine.
+
+## Automated 9.1 drill
+
+For the 20 randomized failures, start from the repo root. This provisions one new private Boxd host, runs the suite, saves receipts, checks the archive and removes the new host. Billing applies. Read [the prerequisites and failure handling](RECOVERY.md) first.
+
+```sh
+bash resurrection/lab/drill.sh --new-private-lab
+```
 
 ## Live lab
 

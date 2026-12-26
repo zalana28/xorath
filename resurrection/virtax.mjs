@@ -6,6 +6,8 @@ import { GiB } from "virtax";
 import { digest } from "./decide.mjs";
 const image =
   "docker.io/library/node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f";
+export const baseImage = image;
+export const cacheScope = { labels: { xorathImage: "xr91-pinned" } };
 const key = () => randomBytes(32).toString("hex");
 const timeout = (ms = 90000) => AbortSignal.timeout(ms);
 const elapsed = (start) => Math.round(performance.now() - start);
@@ -13,9 +15,13 @@ const guestPort = Number(process.env.XR_GUEST_PORT || 18401);
 const ingress = Number(process.env.XR_PORT || 31415);
 const upstream = Number(process.env.XR_UPSTREAM || 31416);
 const deadline = Number(process.env.XR_BRANCH_MS || 30000);
+const cpus = Number(process.env.XR_CPUS || 1);
+const memory = Number(process.env.XR_GIB || 1);
+assert(Number.isInteger(cpus) && cpus >= 1 && cpus <= 8);
+assert(Number.isInteger(memory) && memory >= 1 && memory <= 16);
 for (const p of [guestPort, ingress, upstream])
   assert(Number.isInteger(p) && p >= 1024 && p <= 65535);
-assert(Number.isInteger(deadline) && deadline > 0 && deadline <= 180000);
+assert(Number.isInteger(deadline) && deadline > 0 && deadline <= 3600000);
 
 export function workload(n, scenario) {
   assert(Number.isInteger(n) && n >= 2 && n <= 8);
@@ -40,7 +46,10 @@ export function workload(n, scenario) {
     Object.assign(job, { fail: plans.indexOf(6), slow: plans.indexOf(8) });
   return job;
 }
-export function lab(c, run) {
+export function lab(c, run, experiment = "payments") {
+  assert(["payments", "csv"].includes(experiment));
+  const csv = experiment === "csv";
+  const program = csv ? "import_job.py" : "workload.py";
   const labels = { xorath: run },
     scope = { labels };
   const opts = (role) => ({ name: run + "-" + role, labels });
@@ -59,17 +68,23 @@ export function lab(c, run) {
       await c.machine.until(m, "stopped", { signal: timeout(30000) });
     }
   }
-  async function removeLosers(winner) {
+  async function removeLosers(winner, reserve = null) {
     const machines = await c.machine.list(scope);
     if (winner)
       assert(machines.some((m) => m.id === winner && m.phase === "running"));
-    const losers = machines.filter((m) => m.id !== winner);
+    const keep = machines
+      .filter(
+        (m) => m.id === winner || (m.id === reserve && m.phase === "running"),
+      )
+      .map((m) => m.id)
+      .sort();
+    const losers = machines.filter((m) => !keep.includes(m.id));
     for (const m of losers) {
       await stop(m);
       await c.machine.remove(m);
     }
     const survivors = (await c.machine.list(scope)).map((m) => m.id);
-    assert.deepEqual(survivors, winner ? [winner] : []);
+    assert.deepEqual(survivors.sort(), keep);
     return { removed: losers.map((m) => m.id), survivors };
   }
   async function teardown() {
@@ -140,8 +155,8 @@ export function lab(c, run) {
     ];
     const fresh = {
       from: { ...base, disk: disk.id },
-      cpus: 1,
-      memory: GiB(1),
+      cpus,
+      memory: GiB(memory),
       services: cold ? [] : [{ service: "xorath-recorder" }],
       workdir: "/tmp",
       user: "10001",
@@ -152,7 +167,8 @@ export function lab(c, run) {
         "-c",
         cold
           ? "exec sleep infinity"
-          : "while [ ! -f /experiment/immortal ];do sleep 0.05;done;cd /experiment && exec python3 -Bu workload.py",
+          : "while [ ! -f /experiment/immortal ];do sleep 0.05;done;cd /experiment && exec python3 -Bu " +
+            program,
       ],
     };
     const mode =
@@ -199,12 +215,19 @@ export function lab(c, run) {
     }
     throw Error("ingress did not reach selected machine");
   }
-  async function prepare(job, log) {
+  async function capture(job, log, persist) {
     const begin = performance.now();
-    const base = await c.image.oci(image, {
-      ...opts("base"),
-      signal: timeout(240000),
-    });
+    const bases = (await c.disk.list(cacheScope)).filter(
+      (d) => d.ready && d.name === "xr91-image",
+    );
+    assert(bases.length <= 1);
+    const base = bases.length
+      ? await c.image.oci(bases[0])
+      : await c.image.oci(image, {
+          ...opts("base"),
+          signal: timeout(240000),
+        });
+    assert.equal(base.reference, image);
     const origin = await open("origin", base);
     const source = origin.vm;
     const root = async (command) => {
@@ -215,7 +238,7 @@ export function lab(c, run) {
     };
     await root("mkdir /experiment && chown 10001:10001 /experiment");
     const files = { "job.json": JSON.stringify(job) };
-    for (const f of ["workload.py", "vmfork.py"])
+    for (const f of [program, "vmfork.py"])
       files[f] = readFileSync(new URL(f, import.meta.url), "utf8");
     for (const [f, body] of Object.entries(files)) {
       const path = "/experiment/" + f;
@@ -231,16 +254,18 @@ export function lab(c, run) {
     await root("cd /experiment && chown 10001:10001 .key && mv .key immortal");
     const parked = (await phase(source, "parked")).reply;
     await rpc(source, "source", { machine: source });
-    const port = portInfo(
-      await c.port.allocate({
-        ...scope,
-        range: "ports",
-        protocol: "tcp",
-        port: ingress,
-        to: target(source),
-      }),
-    );
-    const before = await health(source);
+    const port = csv
+      ? null
+      : portInfo(
+          await c.port.allocate({
+            ...scope,
+            range: "ports",
+            protocol: "tcp",
+            port: ingress,
+            to: target(source),
+          }),
+        );
+    const before = csv ? null : await health(source);
     log({ kind: "parked", source, port, checkpoint: parked.checkpoint });
     assert.equal((await rpc(source, "drain")).reply.phase, "drained");
     const mark = performance.now();
@@ -252,8 +277,69 @@ export function lab(c, run) {
       point.ready && !point.failed && !point.doubtful && point.of === source,
     );
     const captureMs = elapsed(mark);
-    await stop(source);
+    const seed = {
+      run,
+      origin,
+      source,
+      base,
+      point: point.id,
+      boot: point.disks.boot,
+      port,
+      parked,
+      before,
+      captureMs,
+      startedMs: elapsed(begin),
+      jobHash: digest(job),
+    };
+    await persist(seed);
     log({ kind: "captured", point: point.id, captureMs });
+    return seed;
+  }
+  async function prepare(job, log, persist, previous) {
+    const seed = previous || (await capture(job, log, persist));
+    const { origin, source, base, port, parked, before, captureMs } = seed;
+    assert.equal(seed.run, run);
+    assert.equal(seed.jobHash, digest(job));
+    const point = await c.point.get(seed.point);
+    assert(
+      point.ready &&
+        !point.failed &&
+        !point.doubtful &&
+        point.of === source &&
+        point.disks.boot === seed.boot,
+    );
+    assert((await c.point.list(scope)).some((p) => p.id === point.id));
+    assert((await c.machine.list(scope)).some((m) => m.id === source));
+    await stop(source);
+    if (previous) {
+      // Owned, incomplete branches only. Never reclaim a routed or foreign VM.
+      assert.equal((await c.port.get(port.id)).to.machine, source);
+      const discarded = [];
+      for (const type of ["machine", "disk", "network"]) {
+        for (const r of await c[type].list(scope)) {
+          if (
+            !["disk", ...job.plans.map((_, i) => "fork" + i)].some(
+              (role) => r.name === run + "-" + role,
+            )
+          )
+            continue;
+          assert(
+            ![
+              source,
+              base.disk,
+              origin.network,
+              origin.disk,
+              seed.boot,
+            ].includes(r.id),
+          );
+          if (type === "machine") await stop(r.id);
+          await c[type].remove(r);
+          discarded.push(r.id);
+        }
+      }
+      log({ kind: "rebuilt", point: point.id, discarded });
+    }
+    const begin = performance.now();
     const coldStart = performance.now();
     const cold = await open("disk", base, point, true);
     const restart = await control(cold.vm, "restart");
@@ -315,11 +401,12 @@ export function lab(c, run) {
       captureMs,
       coldMs,
       forkMs: elapsed(start),
-      prepareMs: elapsed(begin),
+      prepareMs: seed.startedMs + elapsed(begin),
     };
   }
   function effects(cohort) {
     const { port } = cohort;
+    let injected = false;
     async function readPort() {
       const ports = await c.port.list(scope);
       assert.equal(ports.length, 1);
@@ -352,6 +439,23 @@ export function lab(c, run) {
       return { input, ...r };
     }
     return {
+      async stopped(vm, phase) {
+        const machines = await c.machine.list(scope);
+        const target = machines.find((m) => m.id === vm);
+        assert(target, "unconfirmed winner identity");
+        if (process.env.XR_STOP_AT === phase && !injected) {
+          injected = true;
+          await stop(vm);
+        }
+        const machine = await c.machine.get(vm);
+        if (machine.phase === "running") return null;
+        assert.equal(
+          machine.phase,
+          "stopped",
+          "unconfirmed stop; refusing replacement",
+        );
+        return { vm, phase: machine.phase, at: Date.now() };
+      },
       async publish({ decision: { winner: w }, epoch }) {
         const p = (
           await rpc(w.vm, "publish", {
@@ -376,7 +480,11 @@ export function lab(c, run) {
         const w = state.decision.winner;
         const old = await readPort();
         assert(
-          [cohort.source, w.vm].includes(old.machine),
+          [
+            cohort.source,
+            w.vm,
+            ...(state.retired || []).map((r) => r.vm),
+          ].includes(old.machine),
           "unexpected existing target",
         );
         if (old.machine !== w.vm) await c.port.point(port.id, target(w.vm));
@@ -385,16 +493,36 @@ export function lab(c, run) {
       },
       async prune(state) {
         await check(state);
-        return removeLosers(state.decision.winner.vm);
+        const reserve = cohort.branches.find(
+          (b) => b.index === state.decision.eligible[1],
+        )?.vm;
+        const info = await removeLosers(state.decision.winner.vm, reserve);
+        return {
+          ...info,
+          reserve: info.survivors.includes(reserve) ? reserve : null,
+        };
       },
       async write(state) {
         await check(state);
+        const w = state.decision.winner;
+        assert.equal(state.admission, w.vm);
+        const { reply } = await rpc(w.vm, "admit", {
+          machine: w.vm,
+          receipt: w.receipt,
+          nonce: w.nonce,
+          epoch: state.epoch,
+        });
+        assert.equal(reply.writable, true);
         const payment = await pay(state, 973);
         assert([201, 200].includes(payment.status));
         return payment;
       },
       async verify(state) {
         const health = await check(state);
+        assert.equal(state.exported.machine, health.machine);
+        assert.equal(state.exported.digest, state.write.digest);
+        assert.equal(digest(state.exported.rows), state.write.digest);
+        if (state.phase === "written") await removeLosers(health.machine);
         const retry = await pay(state, 973),
           conflict = await pay(state, 974);
         assert.equal(retry.status, 200);
@@ -405,5 +533,74 @@ export function lab(c, run) {
       },
     };
   }
-  return { prepare, effects, control, teardown };
+  async function benchmark(log) {
+    assert(csv);
+    const seed = await capture({ plans: [262144, 131072] }, log, () => {});
+    const point = await c.point.get(seed.point);
+    const start = performance.now();
+    await stop(seed.source);
+    const branch = await open("repair", seed.base, point);
+    const patch = { index: 0, limit: 262144 };
+    await c.machine.fs.write(
+      branch.vm,
+      "/experiment/repair.json",
+      JSON.stringify(patch),
+      { mode: 0o644 },
+    );
+    await rpc(branch.vm, "assign", {
+      index: 0,
+      machine: branch.vm,
+      nonce: key(),
+    });
+    const { reply, events } = await phase(branch.vm, "proposed");
+    assert.equal(reply.phase, "proposed");
+    assert.equal(reply.pid, seed.parked.pid);
+    assert.equal(reply.result.worker, seed.parked.checkpoint.worker);
+    assert.equal(digest(reply.marker), seed.parked.commitment);
+    assert.equal(digest(reply.result), reply.receipt);
+    const resumeMs = elapsed(start);
+    const controls = [];
+    for (const mode of [
+      "reference",
+      "restart",
+      "replay",
+      "checkpoint",
+      "fork",
+    ]) {
+      const response = await c.machine.exec(
+        branch.vm,
+        ["python3", "-B", program, mode],
+        {
+          cwd: "/experiment",
+          user: "10001",
+          signal: timeout(deadline),
+        },
+      );
+      assert.equal(
+        response.code,
+        0,
+        Buffer.from(response.errors).toString().slice(-300),
+      );
+      const report = JSON.parse(Buffer.from(response.output).toString());
+      assert.deepEqual(report.output, reply.result.output);
+      controls.push(report);
+    }
+    return {
+      run,
+      image,
+      point: seed.point,
+      source: seed.source,
+      parked: seed.parked,
+      branch,
+      patch,
+      reply,
+      events,
+      resumeMs,
+      captureMs: seed.captureMs,
+      controls,
+      cpus,
+      memory,
+    };
+  }
+  return { prepare, effects, control, teardown, benchmark };
 }

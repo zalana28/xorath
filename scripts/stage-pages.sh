@@ -44,3 +44,4 @@ node scripts/paradox-browser.cjs _site
 bash scripts/stage-v9.sh
 node scripts/publish-v9.mjs _site
 node scripts/check-published.cjs _site
+node scripts/recovery-browser.cjs _site
