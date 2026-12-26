@@ -1,0 +1,28 @@
+{
+  "start": 1798279588154,
+  "end": 1798279665585,
+  "first": {
+    "status": 422,
+    "body": {
+      "reason": "ambiguous"
+    }
+  },
+  "retry": {
+    "status": 422,
+    "body": {
+      "reason": "ambiguous"
+    }
+  },
+  "conflict": {
+    "status": 409,
+    "body": {
+      "reason": "conflict"
+    }
+  },
+  "rival": {
+    "status": 409,
+    "body": {
+      "reason": "reservation unavailable"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "ok": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false
+  ],
+  "pick": null,
+  "reason": "ambiguous"
+}

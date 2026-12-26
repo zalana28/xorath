@@ -1,0 +1,1365 @@
+{
+  "rev": "69",
+  "state": {
+    "intent": {
+      "ref": "buyer",
+      "sku": 41,
+      "cents": 7606
+    },
+    "phase": "done",
+    "epoch": 2,
+    "version": 1,
+    "units": 0,
+    "price": 7606,
+    "orders": [
+      {
+        "ref": "buyer",
+        "sku": 41,
+        "cents": 7606,
+        "writer": "mch_8eaa8233ea5a7c9e05bd"
+      }
+    ],
+    "point": {
+      "id": "pnt_6ad514a5fc2478de2eaf",
+      "of": "mch_7c32ec28360c21dfd976",
+      "boot": "dsk_cd4ca5871e3887bbbb51",
+      "status": "stopped"
+    },
+    "cut": {
+      "db": {
+        "start": "2026-12-26T09:56:07.455293+00:00",
+        "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+        "id": "7723549335592501280",
+        "sessions": [
+          {
+            "name": "buyer",
+            "pid": 132,
+            "xid": "749",
+            "state": "active",
+            "txn": "2026-12-26T09:56:08.044254+00:00",
+            "started": "2026-12-26T09:56:08.038508+00:00",
+            "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+            "event": "relation",
+            "mode": "AccessExclusiveLock",
+            "granted": false,
+            "since": "2026-12-26T09:56:08.044389+00:00",
+            "blocks": [
+              103,
+              112,
+              121,
+              127
+            ]
+          },
+          {
+            "name": "coupon",
+            "pid": 127,
+            "xid": "748",
+            "state": "active",
+            "txn": "2026-12-26T09:56:07.996555+00:00",
+            "started": "2026-12-26T09:56:07.989361+00:00",
+            "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+            "event": "relation",
+            "mode": "AccessExclusiveLock",
+            "granted": false,
+            "since": "2026-12-26T09:56:08.000516+00:00",
+            "blocks": [
+              103,
+              112,
+              121
+            ]
+          },
+          {
+            "name": "feed_a",
+            "pid": 112,
+            "xid": "746",
+            "state": "active",
+            "txn": "2026-12-26T09:56:07.800091+00:00",
+            "started": "2026-12-26T09:56:07.794557+00:00",
+            "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+            "event": "relation",
+            "mode": "AccessExclusiveLock",
+            "granted": false,
+            "since": "2026-12-26T09:56:07.80133+00:00",
+            "blocks": [
+              103
+            ]
+          },
+          {
+            "name": "feed_b",
+            "pid": 121,
+            "xid": "747",
+            "state": "active",
+            "txn": "2026-12-26T09:56:07.909299+00:00",
+            "started": "2026-12-26T09:56:07.907357+00:00",
+            "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+            "event": "relation",
+            "mode": "AccessExclusiveLock",
+            "granted": false,
+            "since": "2026-12-26T09:56:07.910599+00:00",
+            "blocks": [
+              103,
+              112
+            ]
+          },
+          {
+            "name": "rival",
+            "pid": 136,
+            "xid": "750",
+            "state": "active",
+            "txn": "2026-12-26T09:56:08.184717+00:00",
+            "started": "2026-12-26T09:56:08.110652+00:00",
+            "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+            "event": "relation",
+            "mode": "AccessExclusiveLock",
+            "granted": false,
+            "since": "2026-12-26T09:56:08.188299+00:00",
+            "blocks": [
+              103,
+              112,
+              121,
+              127,
+              132
+            ]
+          },
+          {
+            "name": "worker",
+            "pid": 103,
+            "xid": "745",
+            "state": "active",
+            "txn": "2026-12-26T09:56:07.653189+00:00",
+            "started": "2026-12-26T09:56:07.645566+00:00",
+            "request": "SELECT pg_sleep(28);",
+            "event": "PgSleep",
+            "mode": "AccessShareLock",
+            "granted": true,
+            "since": null,
+            "blocks": []
+          }
+        ]
+      },
+      "sockets": [
+        "worker 100 socket:[509] ",
+        "feed_a 108 socket:[518] ",
+        "feed_b 117 socket:[527] ",
+        "coupon 125 socket:[534] ",
+        "buyer 130 socket:[540] ",
+        "rival 134 socket:[546]"
+      ]
+    },
+    "first": "mch_f80e53432294fb99b89f",
+    "results": [
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7606,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7606,
+          "coupons": 0,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7606
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      },
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7631,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7631,
+          "coupons": 0,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7631
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      },
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7619,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7619,
+          "coupons": 0,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7619
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      },
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7610,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7610,
+          "coupons": 1,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7610
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      },
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7601,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7601,
+          "coupons": 1,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7601
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      },
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7618,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7618,
+          "coupons": 0,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7618
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      },
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7623,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7623,
+          "coupons": 1,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7623
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      },
+      {
+        "before": {
+          "db": {
+            "start": "2026-12-26T09:56:07.455293+00:00",
+            "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+            "id": "7723549335592501280",
+            "sessions": [
+              {
+                "name": "buyer",
+                "pid": 132,
+                "xid": "749",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.044254+00:00",
+                "started": "2026-12-26T09:56:08.038508+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.044389+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127
+                ]
+              },
+              {
+                "name": "coupon",
+                "pid": 127,
+                "xid": "748",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.996555+00:00",
+                "started": "2026-12-26T09:56:07.989361+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.000516+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121
+                ]
+              },
+              {
+                "name": "feed_a",
+                "pid": 112,
+                "xid": "746",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.800091+00:00",
+                "started": "2026-12-26T09:56:07.794557+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.80133+00:00",
+                "blocks": [
+                  103
+                ]
+              },
+              {
+                "name": "feed_b",
+                "pid": 121,
+                "xid": "747",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.909299+00:00",
+                "started": "2026-12-26T09:56:07.907357+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:07.910599+00:00",
+                "blocks": [
+                  103,
+                  112
+                ]
+              },
+              {
+                "name": "rival",
+                "pid": 136,
+                "xid": "750",
+                "state": "active",
+                "txn": "2026-12-26T09:56:08.184717+00:00",
+                "started": "2026-12-26T09:56:08.110652+00:00",
+                "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+                "event": "relation",
+                "mode": "AccessExclusiveLock",
+                "granted": false,
+                "since": "2026-12-26T09:56:08.188299+00:00",
+                "blocks": [
+                  103,
+                  112,
+                  121,
+                  127,
+                  132
+                ]
+              },
+              {
+                "name": "worker",
+                "pid": 103,
+                "xid": "745",
+                "state": "active",
+                "txn": "2026-12-26T09:56:07.653189+00:00",
+                "started": "2026-12-26T09:56:07.645566+00:00",
+                "request": "SELECT pg_sleep(28);",
+                "event": "PgSleep",
+                "mode": "AccessShareLock",
+                "granted": true,
+                "since": null,
+                "blocks": []
+              }
+            ]
+          },
+          "sockets": [
+            "worker 100 socket:[509] ",
+            "feed_a 108 socket:[518] ",
+            "feed_b 117 socket:[527] ",
+            "coupon 125 socket:[534] ",
+            "buyer 130 socket:[540] ",
+            "rival 134 socket:[546]"
+          ]
+        },
+        "buyer": {
+          "pid": 132,
+          "ref": "buyer",
+          "cents": 7611,
+          "status": "sold"
+        },
+        "rival": {
+          "pid": 136,
+          "ref": "rival",
+          "cents": null,
+          "status": "sold-out"
+        },
+        "ledger": {
+          "units": 0,
+          "price": 7611,
+          "coupons": 1,
+          "orders": [
+            {
+              "ref": "buyer",
+              "sku": 41,
+              "cents": 7611
+            }
+          ],
+          "ranked": 20000,
+          "wrong": 0,
+          "writer": "745",
+          "writers": 1
+        }
+      }
+    ],
+    "pick": 0,
+    "vm": "mch_8eaa8233ea5a7c9e05bd",
+    "writer": "mch_8eaa8233ea5a7c9e05bd",
+    "reason": "sold"
+  }
+}

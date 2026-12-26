@@ -1,71 +1,66 @@
-# XØRATH 9.2 · The $76.06 checkout
+# XØRATH 9.3 · One unit left
 
-**Two price feeds are blocking PostgreSQL. Both show the same SQL. Which one would you cancel?**
+**Two buyers are waiting. Three discounts are stuck behind the same PostgreSQL lock. Can you honor a $76.06 quote exactly once, even if the controller dies after the sale?**
 
-[**Try the four cases**](https://zalana28.github.io/xorath/) · [Watch 90 seconds](https://zalana28.github.io/xorath/postgres/watch/) · [Download MP4](https://zalana28.github.io/xorath/postgres/demo.mp4) · [Inspect all 128 outcomes](postgres/results.csv) · [Verify offline](#verify-offline)
+[Inspect the 88 checkout outcomes](checkout/RESULTS.md) · [Follow the five crashes](checkout/evidence/qprod2/events.jsonl) · [Verify offline](#verify-offline) · [Run on Boxd](checkout/LAB.md)
 
-[![A checkout for $76.06 and a choice between two blocked price feeds. Watch XØRATH 9.2 on Boxd with Virtax.](jury/postgres/poster.jpg)](https://zalana28.github.io/xorath/postgres/watch/)
+## Start with the last order
 
-A ranking worker has 20,000 uncommitted results. Two price feeds have staged invisible adjustments and are waiting for the same lock. A shopper and a checkout are stuck behind them. The catalog says **$76.31**. The customer was promised **$76.06**.
+1. [Six live sessions](checkout/evidence/qprod2/source.json) share one inventory row. A worker holds the lock. Two price feeds and a coupon wait ahead of both buyers. The catalog price is $76.31. Discounts stop at $76.01.
+2. [Boxd](https://boxd.sh/) provides the private 8-vCPU lab with nested KVM. [Virtax](https://github.com/boxd-sh/virtax) captures a Point of the running guest, including the database and its waiting clients. The source stops. Eight guests resume that Point with separate disks and networks. Each tries one subset of discounts.
+3. [Keeping everything](checkout/evidence/qprod2/vm2.txt) sells for $76.01. [Keeping only B](checkout/evidence/qprod2/retry.txt) honors the quote. Both produce one order and zero remaining units. Counting rows would miss the difference.
+4. We stop the winning VM. Its [replacement](checkout/evidence/qprod2/replacement.txt) must reproduce the result from the same Point. The broker then consumes the unit and records the writer and order in one conditional etcd update. The controller dies before it receives confirmation.
+5. [The customer gets HTTP 201](checkout/evidence/qprod2/external.json). A retry returns the same order with 200. A changed amount and a rival buyer each get 409. Even after the admitted VM stops, [the ledger](checkout/evidence/qprod2/final.json) still names one writer.
 
-**Try this in 30 seconds.** Open [the replay](https://zalana28.github.io/xorath/#prices). Keep both feeds and commit in Case 1. The checkout is one cent short. Cancel B and roll back instead. The price matches, but all 20,000 rankings disappear. Now commit. Switch to Case 2 with that same choice. Then ask XØRATH to find a safe VM in Case 4.
+## What we built during the hackathon
 
-## Why the VM matters
+**New in v9.3** · A [six-session PostgreSQL checkout](checkout/src/xq.sh), a [shuffled test deck](checkout/src/deck.mjs), a [selector](checkout/src/decide.mjs) that receives the quote and SQL evidence without intervention labels, a [replaceable controller](checkout/src/controller.mjs), a [broker](checkout/src/run.mjs) with an external HTTP client, and an [independent Python audit](checkout/audit.py). This release also adds repeated migration timings, concurrent native restores and a check of how much one branch can predict.
 
-The question is what these **already waiting clients** will receive. Restarting PostgreSQL loses their connections. Replaying the inputs on a fresh database can reproduce final rows while answering a different question.
+**Reused** · The [v9.2 Virtax guest launcher](postgres/src/lab.mjs), [v9.1 journal](resurrection/journal.mjs) and [private lab installer](resurrection/lab/provision.sh). Earlier experiments and their evidence stay intact. The public [interactive replay](https://zalana28.github.io/xorath/) and [film](https://zalana28.github.io/xorath/postgres/watch/) show [v9.2](V9.2.md), including its five-session checkout. [Tagged backup](https://github.com/zalana28/xorath/tree/v9.2.0).
 
-1. **[Boxd](https://boxd.sh/)** provided the private, nested-KVM lab where PostgreSQL 17.12, the worker and the four other clients ran together. The site replays saved lab records and needs no account.
-2. **[Virtax](https://github.com/boxd-sh/virtax)** captured a live Point. Each of eight isolated guests resumed the same five sessions, open transactions, lock waits and local socket identifiers. Compare the [source](postgres/evidence/qp1/source.json) and [VM 3 before intervention](postgres/evidence/qp1/arm3-before.json).
-3. **[XØRATH](postgres/src/price/rule.mjs)** tried four feed choices with either commit or rollback. Its selector checks the original client replies, order, schema, rankings and session identity. It sees neither the hidden changes nor strategy names. Only one passing candidate permits a selection. A separate client retried the order in each selected guest.
+## Eight cases, five sales
 
-<details>
-<summary><b>Reveal the four decisions and inspect the underlying receipts</b></summary>
+The [recorded cases](checkout/RESULTS.md) have six unique selections. Five commit. In [case 3](checkout/evidence/qprod3/events.jsonl), the quote changes from $76.06 to $76.07 and back. Revision 41 is stale at revision 43. The write fails even though the price matches again. [Case 1](checkout/evidence/qprod1/choice.json) has no safe choice. [Case 4](checkout/evidence/qprod4/choice.json) has two. Both abstain.
 
-The visible SQL and blocking relationships match across cases. Process IDs, times and hidden adjustments can differ. Each row below links to the recorded decision.
+| Test | What the records show |
+| --- | --- |
+| Original clients | All 64 evaluated branches match the recorded session graph, open transactions and local socket identifiers before intervention. Additional replacement attempts are recorded separately. |
+| Controller recovery | Eight actual SIGKILLs across two runs, including capture, partial collection, selection, validation and an unacknowledged final state. The broker rejected all 56 stale commands, including eight with a forged newer epoch. |
+| Lost VM | Interrupted branches are rebuilt from the Point. An admitted writer cannot be replaced. The committed receipt survives writer loss. |
+| Real work | The eight controlled cases hold the lock with a 28-second sleep. [Three additional cuts](checkout/evidence/qcpu3/source.json) use a live [320,000-input text ranking query](checkout/src/workload.sql) with no sleep or release command. All 24 branches passed. |
+| SQL failure | In a separate two-row [deadlock drill](checkout/evidence/qprod2/deadlock.json), PostgreSQL returned 40P01. A retry after rollback left both counters at two. |
 
-| Case | Feed A | Feed B | Safe response | Retry |
-| --- | ---: | ---: | --- | --- |
-| [01](postgres/evidence/qp1/decision.json) | −25¢ | −1¢ | Cancel B, commit · VM 3 | 1 order |
-| [02](postgres/evidence/qp2/decision.json) | −1¢ | −25¢ | Cancel A, commit · VM 0 | 1 order |
-| [03](postgres/evidence/qp3/decision.json) | −20¢ | −5¢ | Keep both, commit · VM 5 | 1 order |
-| [04](postgres/evidence/qp4/decision.json) | −24¢ | −2¢ | Abstain · no safe VM | No retry |
+### Could one observation tell us the answer?
 
-In Case 1, compare the [one-cent miss](postgres/evidence/qp1/arm7.txt), [correct price with lost rankings](postgres/evidence/qp1/arm4.txt) and [passing checkout](postgres/evidence/qp1/arm3.txt). All four source queues were rechecked after rehearsal. No price decision was applied to the source.
+In [v9.2](checkout/prior.py), the receipt exposed both adjustments. One branch predicted all four decisions and all 28 remaining prices. In this checkout the private amounts stay in temporary tables. A fixed subset can produce the same capped receipt in cases that require different decisions.
 
-</details>
+The [baseline](checkout/baseline.py) grants the best answer in hindsight for each observed price. Even the best single fixed intervention identifies only **5 of 8** choices or abstentions. Two fixed observations can distinguish all eight examples. Across all 24,389 allowed discount triples, three single-discount prices suffice to reconstruct the arithmetic. This last calculation is a model, separate from the Boxd measurements.
 
-## A second test catches a schema change
+Why run all eight? Each branch directly observes both waiting clients, the original transaction that wrote 20,000 rankings, and the remaining stock under one intervention. A price model alone cannot certify those outcomes. The eight examples are designed tests. The broker knows the deal, and the selector is blinded by its input interface. The baseline excludes timing, IDs and access to the fixture generator's private inputs.
 
-In [six migration incidents](https://zalana28.github.io/xorath/#migration), an early commit keeps the order and all rankings but admits two unintended columns. Cancelling both migrations was the only passing response in each set of eight. We separately tried applying the result to the original VM. A [matching queue](postgres/evidence/qa4/guard.json) allowed the action. A [changed waiter](postgres/evidence/qa5/guard.json) stopped it. This check and the action are separate operations, leaving a race.
+## Measured separately · migration rehearsal
 
-### What did eight rehearsals cost in time?
+Each time below covers a batch of **eight guests** on a new catalog. Five private Boxd hosts ran ten matched trials per size in randomized order. All 480 SQL transcripts passed. The 160 resumed guests retained the source state. The 320 cold guests rebuilt it with new sessions. Virtax time includes Point capture and stopping the source.
 
-| Migration workload | Virtax Point | SQL replay | Binary checkpoint |
-| --- | ---: | ---: | ---: |
-| [20,000 products](postgres/evidence/qb1/trials.json) | 12.600 s | 42.231 s | 35.183 s |
-| [300,000 products](postgres/evidence/qb2/trials.json) | **21.191 s** | 114.681 s | 57.338 s |
+| Products | Virtax median [min–max] | Cold SQL | Cold binary | Paired speedup vs SQL / binary |
+| ---: | ---: | ---: | ---: | ---: |
+| 20,000 | 13.43 s [12.16–17.23] | 42.66 s [39.82–48.18] | 38.53 s [36.15–39.51] | 3.21× / 2.84× |
+| 300,000 | 22.34 s [21.74–25.86] | 114.83 s [109.48–125.09] | 56.29 s [51.48–66.93] | **5.15× / 2.52×** |
 
-At 300,000 products, SQL replay took **5.41×** the Virtax time and binary restore took **2.71×**. Both controls recovered the expected data on new sessions. Each cell is one measured eight-guest batch on the same Boxd host, including startup. Point time includes capture and source shutdown. Cold controls received the prepared input disk for free. [Compare the timing boundaries](https://zalana28.github.io/xorath/#compare).
+Ratios are medians of ten within-trial ratios. At 300,000 products the median controller busy share and sampled peak memory were 84.8% and 3.36 GiB for Virtax, 98.7% and 6.30 GiB for SQL, and 97.9% and 4.63 GiB for binary restore. [All 60 batches](checkout/bench/batches.csv) · [Measurement boundaries](checkout/bench/README.md) · [Raw transcripts](checkout/evidence/benchmark.tar.gz).
 
-These are **migration timings**. The price challenge has no paired speed claim. A [separate CRIU control](postgres/evidence/ipc.json) restored one PostgreSQL process tree with private IPC. We did not measure eight concurrent CRIU restores. In an earlier [CSV test](resurrection/RECOVERY.md), an application checkpoint was faster than a VM.
+**Native CRIU also worked.** Ten fresh PostgreSQL 18.7 clusters yielded 80 successful native restores. Each set of eight ran concurrently with private namespaces and physical filesystem copies. The SQL graph survived and socket identifiers changed. Its median of 5.64 s at 20,000 products was lower. The guest tests used PostgreSQL 17.12, a full VM per action and a different clock boundary. [Native implementation](checkout/native/fanout.py) · [Records](checkout/evidence/native) · [Failed setups](checkout/evidence/excluded).
 
 ## Verify offline
 
-From this checkout with Python 3.10+ and Node.js 24.24+, run the following command. It needs no credentials, cloud calls or package installation.
+From a clean checkout with Node 24.24+ and Python 3.10–3.14 on macOS or Linux, run the following command. No Boxd credentials, package installation or server are required.
 
 ```sh
-bash scripts/judge-v92.sh
+bash scripts/judge-v93.sh
 ```
 
-The audit checks the inventory, raw transcripts and recorded results, challenges the selector, runs negative tests and rebuilds the self-contained [replay](postgres/index.html) byte for byte. Open that file locally for the full interactive experience. The 128 rows comprise **32 price branches + 48 migration branches + 48 timed branches**. Single-action controls and [excluded pilots](postgres/pilots/README.md) are counted separately.
+The command checks the file inventory, replays the SQL transcripts and controller history, recomputes the table and baselines, and tests the selector against altered evidence. See [the reproduction guide](checkout/LAB.md) for live tests and [the review checklist](checkout/REVIEW.md) for limits.
 
-[Evidence map](postgres/VERIFYING.md) · [Reproduce on a private Boxd lab](postgres/REPRODUCE.md) · [Indonesian report](postgres/HASIL.md) · [English captions](jury/postgres/en.vtt)
+**Scope** · One synthetic reservation per run. The authoritative external effect is one etcd record. The HTTP buyer runs outside the guest on the same host. The broker and journal must survive. This experiment covers neither host failure nor TCP migration, arbitrary cross-database writes or real payments. Operator records are locally verifiable and carry no independent Boxd attestation.
 
-**Scope.** Synthetic fixtures, a cooperative worker and local clients inside one guest per branch. External TCP sessions, payments and host-loss recovery are outside this experiment. These are operator records with consistency checks, without independent attestation from Boxd.
-
-## Previous experiments
-
-- [v9.1 tagged backup](https://github.com/zalana28/xorath/tree/v9.1.0) · [Failover lab](https://zalana28.github.io/xorath/v9/recovery/) · [Film](https://zalana28.github.io/xorath/v9/recovery/watch/) · [Recovery evidence and verifier](V9.1.md)
-- [v9 payment replay](https://zalana28.github.io/xorath/v9/) · [v8 archive](V8.md) · [v8 replay](https://zalana28.github.io/xorath/v8/)
-
-Original XØRATH code is under [MIT](LICENSE). Third-party assets and dependencies retain their licenses, including [Public Sans](postgres/viewer/OFL.txt). The film uses synthetic English narration, original music and captures of the recorded replay.
+Original XØRATH code is under [MIT](LICENSE). Third-party dependencies and assets retain their licenses, including [Public Sans](postgres/viewer/OFL.txt).

@@ -1,0 +1,60 @@
+{
+  "engine": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)",
+  "criu": "Version: 4.2",
+  "kernel": "7.0.0-48-generic",
+  "source": "{\"start\" : \"2026-12-26T09:44:33.397313+00:00\", \"engine\" : \"PostgreSQL 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit\", \"dbid\" : \"7723546370468413091\", \"sessions\" : [{\"app\" : \"checkout\", \"pid\" : 7916, \"xid\" : null, \"started\" : \"2026-12-26T09:44:34.932575+00:00\", \"txn\" : \"2026-12-26T09:44:34.934485+00:00\", \"issued\" : \"2026-12-26T09:44:34.934485+00:00\", \"state\" : \"active\", \"type\" : \"Lock\", \"event\" : \"relation\", \"sql\" : \"INSERT INTO orders SELECT 'order-41',id,price FROM catalog WHERE id=6192 RETURNING json_build_object('pid',pg_backend_pid(),'ref',ref,'sku',sku,'cents',cents)\", \"mode\" : \"AccessShareLock\", \"granted\" : false, \"since\" : \"2026-12-26T09:44:34.934773+00:00\", \"blockers\" : [7903,7907]}, {\"app\" : \"price_ddl\", \"pid\" : 7903, \"xid\" : \"758\", \"started\" : \"2026-12-26T09:44:34.884709+00:00\", \"txn\" : \"2026-12-26T09:44:34.886645+00:00\", \"issued\" : \"2026-12-26T09:44:34.886645+00:00\", \"state\" : \"active\", \"type\" : \"Lock\", \"event\" : \"relation\", \"sql\" : \"ALTER TABLE catalog ADD COLUMN price_ddl integer\", \"mode\" : \"AccessExclusiveLock\", \"granted\" : false, \"since\" : \"2026-12-26T09:44:34.886901+00:00\", \"blockers\" : [7871]}, {\"app\" : \"promo_ddl\", \"pid\" : 7907, \"xid\" : \"759\", \"started\" : \"2026-12-26T09:44:34.898903+00:00\", \"txn\" : \"2026-12-26T09:44:34.900943+00:00\", \"issued\" : \"2026-12-26T09:44:34.900943+00:00\", \"state\" : \"active\", \"type\" : \"Lock\", \"event\" : \"relation\", \"sql\" : \"ALTER TABLE catalog ADD COLUMN promo_ddl integer\", \"mode\" : \"AccessExclusiveLock\", \"granted\" : false, \"since\" : \"2026-12-26T09:44:34.901113+00:00\", \"blockers\" : [7871,7903]}, {\"app\" : \"reindexer\", \"pid\" : 7871, \"xid\" : \"757\", \"started\" : \"2026-12-26T09:44:33.665988+00:00\", \"txn\" : \"2026-12-26T09:44:33.670618+00:00\", \"issued\" : \"2026-12-26T09:44:34.818048+00:00\", \"state\" : \"idle in transaction\", \"type\" : \"Client\", \"event\" : \"ClientRead\", \"sql\" : \"SELECT json_build_object('count',count(*),'sum',sum(score),\\n 'fingerprint',md5(string_agg(id::text||'='||score::text,',' ORDER BY id)),\\n 'published_by',pg_current_xact_id()::text,'writers',count(distinct xmin::text)) FROM features;\", \"mode\" : \"AccessShareLock\", \"granted\" : true, \"since\" : null, \"blockers\" : []}, {\"app\" : \"shopper\", \"pid\" : 7911, \"xid\" : null, \"started\" : \"2026-12-26T09:44:34.914534+00:00\", \"txn\" : \"2026-12-26T09:44:34.919+00:00\", \"issued\" : \"2026-12-26T09:44:34.919+00:00\", \"state\" : \"active\", \"type\" : \"Lock\", \"event\" : \"relation\", \"sql\" : \"SELECT json_build_object('pid',pg_backend_pid(),'sku',id,'cents',price) FROM catalog WHERE id=6192\", \"mode\" : \"AccessShareLock\", \"granted\" : false, \"since\" : \"2026-12-26T09:44:34.919273+00:00\", \"blockers\" : [7903,7907]}]}\nreindexer 7869 socket:[38197] ;price_ddl 7901 socket:[39084] ;promo_ddl 7905 socket:[35516] ;shopper 7909 socket:[40083] ;checkout 7914 socket:[38214] ;\n{\"count\" : 20000, \"sum\" : 242196952, \"fingerprint\" : \"00f061024b747a113405e66a4f047fb6\", \"published_by\" : \"757\", \"writers\" : 1}\n{\"count\" : 0, \"sum\" : 0, \"fingerprint\" : \"d41d8cd98f00b204e9800998ecf8427e\", \"published_by\" : null, \"writers\" : 0}\n1194\nb03165f5-5327-44a0-a589-3474f1dfdba3\n5968e172db977b5ea7a7d3ed9095290ea4cdab4b4c7f775c464de288a10c2b18\n360021\n00000002-00000002-1\n0",
+  "dumpMs": 280,
+  "ready": 0,
+  "releaseMs": 4017,
+  "branches": [
+    {
+      "op": "wait",
+      "startMs": 2,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/0/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3995
+    },
+    {
+      "op": "cancel-worker",
+      "startMs": 3,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/1/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3937
+    },
+    {
+      "op": "cancel-price",
+      "startMs": 4,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/2/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3972
+    },
+    {
+      "op": "cancel-promo",
+      "startMs": 4,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/3/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3995
+    },
+    {
+      "op": "commit-now",
+      "startMs": 5,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/4/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3993
+    },
+    {
+      "op": "rollback-worker",
+      "startMs": 6,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/5/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3910
+    },
+    {
+      "op": "cancel-waiters",
+      "startMs": 9,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/6/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3991
+    },
+    {
+      "op": "cancel-migrations",
+      "startMs": 9,
+      "error": "[('$LAB/base/store/.s.PGSQL.5432', '$LAB/7/fs/store/.s.PGSQL.5432', \"[Errno 6] No such device or address: '$LAB/base/store/.s.PGSQL.5432'\")]",
+      "endMs": 3979
+    }
+  ],
+  "elapsedMs": 4299
+}

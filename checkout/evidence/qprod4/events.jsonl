@@ -1,0 +1,15 @@
+{"kind":"request","at":1798278843932,"rev":"45","epoch":0,"phase":"requested"}
+{"kind":"owner","at":1798278843949,"rev":"46","epoch":1,"phase":"requested"}
+{"kind":"takeover","at":1798278843958,"rev":"47","epoch":2,"phase":"requested"}
+{"kind":"fenced","at":1798278843981,"op":"capture","claimed":1,"bound":1}
+{"kind":"fenced","at":1798278843982,"op":"collect","claimed":1,"bound":1}
+{"kind":"fenced","at":1798278843982,"op":"select","claimed":1,"bound":1}
+{"kind":"fenced","at":1798278843983,"op":"check","claimed":1,"bound":1}
+{"kind":"fenced","at":1798278843983,"op":"commit","claimed":1,"bound":1}
+{"kind":"fenced","at":1798278843984,"op":"finish","claimed":1,"bound":1}
+{"kind":"fenced","at":1798278843984,"op":"commit","claimed":2,"bound":1}
+{"kind":"captured","at":1798278857975,"rev":"48","epoch":2,"phase":"captured"}
+{"kind":"partial","at":1798278890362,"rev":"49","epoch":2,"phase":"partial"}
+{"kind":"collected","at":1798278892988,"rev":"50","epoch":2,"phase":"collected"}
+{"kind":"decision","at":1798278892996,"choice":{"ok":[false,true,false,false,true,false,false,false],"pick":null,"reason":"ambiguous"},"armVms":["mch_97257c1a4df778111352","mch_16bb654d52fce9d2bec8","mch_4e61e503db2f68f316f9","mch_a1ea3566e18852b60a93","mch_9e763ac0bcb5ce7abce3","mch_95a2146de834cfa3ff17","mch_f5a17ea52f7fd9604860","mch_8b2ce03f96c62649aa1b"]}
+{"kind":"abstained","at":1798278893001,"rev":"51","epoch":2,"phase":"done"}

@@ -1,0 +1,34 @@
+{
+  "start": 1798279189206,
+  "end": 1798279235316,
+  "first": {
+    "status": 201,
+    "body": {
+      "ref": "buyer",
+      "sku": 41,
+      "cents": 7606,
+      "writer": "mch_02e7cd7521fa06fda057"
+    }
+  },
+  "retry": {
+    "status": 200,
+    "body": {
+      "ref": "buyer",
+      "sku": 41,
+      "cents": 7606,
+      "writer": "mch_02e7cd7521fa06fda057"
+    }
+  },
+  "conflict": {
+    "status": 409,
+    "body": {
+      "reason": "conflict"
+    }
+  },
+  "rival": {
+    "status": 409,
+    "body": {
+      "reason": "reservation unavailable"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "origin": "Redacted operator summary from Boxd machine usage and inventory",
+  "prior_inventory_unchanged": true,
+  "labs": [
+    {
+      "host": "b1",
+      "empty_before_deletion": true,
+      "vcpu": 8,
+      "running_seconds": 1089,
+      "currency": "usd",
+      "cost_micro": 156686,
+      "status": "deleted",
+      "complete": true
+    },
+    {
+      "host": "b2",
+      "empty_before_deletion": true,
+      "vcpu": 8,
+      "running_seconds": 1248,
+      "currency": "usd",
+      "cost_micro": 186793,
+      "status": "deleted",
+      "complete": false
+    },
+    {
+      "host": "b3",
+      "empty_before_deletion": true,
+      "vcpu": 8,
+      "running_seconds": 1005,
+      "currency": "usd",
+      "cost_micro": 140657,
+      "status": "deleted",
+      "complete": true
+    },
+    {
+      "host": "b4",
+      "empty_before_deletion": true,
+      "vcpu": 8,
+      "running_seconds": 1049,
+      "currency": "usd",
+      "cost_micro": 153492,
+      "status": "deleted",
+      "complete": true
+    },
+    {
+      "host": "b5",
+      "empty_before_deletion": true,
+      "vcpu": 8,
+      "running_seconds": 937,
+      "currency": "usd",
+      "cost_micro": 132922,
+      "status": "deleted",
+      "complete": true
+    },
+    {
+      "host": "int",
+      "empty_before_deletion": true,
+      "vcpu": 8,
+      "running_seconds": 1030,
+      "currency": "usd",
+      "cost_micro": 100799,
+      "status": "deleted",
+      "complete": true
+    },
+    {
+      "host": "smoke",
+      "empty_before_deletion": true,
+      "vcpu": 8,
+      "running_seconds": 260,
+      "currency": "usd",
+      "cost_micro": 17436,
+      "status": "deleted",
+      "complete": false
+    }
+  ],
+  "usd_micro": 888785,
+  "note": "Boxd machine usage estimates as read on 2026-12-26 at 10:10–10:11 UTC. Two windows still provisional. Not an invoice."
+}

@@ -1,3 +1,4 @@
 # The lab records exact SHA-256 digests, including the original line endings.
 postgres/** -text
 postgres/results.csv whitespace=cr-at-eol
+checkout/** -text

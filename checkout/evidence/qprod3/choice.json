@@ -1,0 +1,14 @@
+{
+  "ok": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "pick": 2,
+  "reason": "unique"
+}

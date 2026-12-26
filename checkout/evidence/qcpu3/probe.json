@@ -1,0 +1,19 @@
+[
+  {
+    "pid": 390,
+    "ref": "buyer",
+    "cents": 7606,
+    "status": "retry"
+  },
+  {
+    "pid": 392,
+    "ref": "buyer",
+    "cents": 7606,
+    "status": "conflict"
+  },
+  {
+    "orders": 1,
+    "total": 7606,
+    "units": 0
+  }
+]

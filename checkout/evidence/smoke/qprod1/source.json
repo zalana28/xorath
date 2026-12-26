@@ -1,0 +1,136 @@
+{
+  "source": {
+    "vm": "mch_a55d73c2096f6fa39aa1",
+    "disk": "dsk_961a8258b25c991451e2",
+    "network": "net_8883f1453bb4611b50db",
+    "point": null,
+    "mode": "origin"
+  },
+  "cut": {
+    "db": {
+      "start": "2026-12-26T10:06:39.77086+00:00",
+      "engine": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "id": "7723552053625319459",
+      "sessions": [
+        {
+          "name": "buyer",
+          "pid": 120,
+          "xid": "749",
+          "state": "active",
+          "txn": "2026-12-26T10:06:40.204584+00:00",
+          "started": "2026-12-26T10:06:40.199381+00:00",
+          "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+          "event": "relation",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T10:06:40.204694+00:00",
+          "blocks": [
+            98,
+            106,
+            111,
+            115
+          ]
+        },
+        {
+          "name": "coupon",
+          "pid": 115,
+          "xid": "748",
+          "state": "active",
+          "txn": "2026-12-26T10:06:40.159017+00:00",
+          "started": "2026-12-26T10:06:40.146988+00:00",
+          "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+          "event": "relation",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T10:06:40.166229+00:00",
+          "blocks": [
+            98,
+            106,
+            111
+          ]
+        },
+        {
+          "name": "feed_a",
+          "pid": 106,
+          "xid": "746",
+          "state": "active",
+          "txn": "2026-12-26T10:06:40.057014+00:00",
+          "started": "2026-12-26T10:06:40.050062+00:00",
+          "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+          "event": "relation",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T10:06:40.061388+00:00",
+          "blocks": [
+            98
+          ]
+        },
+        {
+          "name": "feed_b",
+          "pid": 111,
+          "xid": "747",
+          "state": "active",
+          "txn": "2026-12-26T10:06:40.107022+00:00",
+          "started": "2026-12-26T10:06:40.097229+00:00",
+          "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+          "event": "relation",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T10:06:40.109351+00:00",
+          "blocks": [
+            98,
+            106
+          ]
+        },
+        {
+          "name": "rival",
+          "pid": 125,
+          "xid": "750",
+          "state": "active",
+          "txn": "2026-12-26T10:06:40.369068+00:00",
+          "started": "2026-12-26T10:06:40.289214+00:00",
+          "request": "LOCK TABLE inventory IN ACCESS EXCLUSIVE MODE;",
+          "event": "relation",
+          "mode": "AccessExclusiveLock",
+          "granted": false,
+          "since": "2026-12-26T10:06:40.372358+00:00",
+          "blocks": [
+            98,
+            106,
+            111,
+            115,
+            120
+          ]
+        },
+        {
+          "name": "worker",
+          "pid": 98,
+          "xid": "745",
+          "state": "active",
+          "txn": "2026-12-26T10:06:39.936964+00:00",
+          "started": "2026-12-26T10:06:39.930056+00:00",
+          "request": "SELECT pg_sleep(28);",
+          "event": "PgSleep",
+          "mode": "AccessShareLock",
+          "granted": true,
+          "since": null,
+          "blocks": []
+        }
+      ]
+    },
+    "sockets": [
+      "worker 96 socket:[508] ",
+      "feed_a 104 socket:[516] ",
+      "feed_b 109 socket:[522] ",
+      "coupon 113 socket:[528] ",
+      "buyer 118 socket:[534] ",
+      "rival 122 socket:[540]"
+    ]
+  },
+  "point": {
+    "id": "pnt_d6b7735bdae7cf557d13",
+    "of": "mch_a55d73c2096f6fa39aa1",
+    "boot": "dsk_25282b2a1cf806256a47",
+    "status": "stopped"
+  }
+}
