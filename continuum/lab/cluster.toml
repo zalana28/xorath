@@ -1,0 +1,49 @@
+[release]
+url = "https://storage.googleapis.com/virtax-releases"
+version = "0.1.16"
+
+[cluster]
+name_servers = ["10.0.2.3"]
+dead_after = 12
+raise_after = 0
+
+[cluster.worker.storage]
+local = "/var/lib/virtax/storage"
+
+[cluster.worker.storage.target]
+paths = ["192.168.72.13:4420"]
+subsystem = "nqn.2026-12.dev.xorath:continuum"
+
+[cluster.worker.storage.pools.orders]
+nguid = "786f7261-7468-4000-8000-000000000010"
+
+[[control]]
+name = "ctl-c"
+ssh = "ubuntu@192.168.72.13"
+at = "192.168.72.13"
+
+[[control]]
+name = "ctl-b"
+ssh = "ubuntu@192.168.72.12"
+at = "192.168.72.22"
+
+[[control]]
+name = "ctl-a"
+ssh = "ubuntu@192.168.72.11"
+at = "192.168.72.21"
+
+[[worker]]
+name = "worker-a"
+ssh = "ubuntu@192.168.72.11"
+at = "192.168.72.11"
+[worker.storage.target]
+host_nqn = "nqn.2026-12.dev.xorath:worker-a"
+host_id = "786f7261-7468-4000-8000-000000000011"
+
+[[worker]]
+name = "worker-b"
+ssh = "ubuntu@192.168.72.12"
+at = "192.168.72.12"
+[worker.storage.target]
+host_nqn = "nqn.2026-12.dev.xorath:worker-b"
+host_id = "786f7261-7468-4000-8000-000000000012"

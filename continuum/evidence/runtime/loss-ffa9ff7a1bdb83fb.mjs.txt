@@ -1,0 +1,49 @@
+// C holds the HTTP client and the independent transcript. Only the local
+// operator can delete A. No cloud credentials exist in this driver.
+import assert from 'node:assert/strict';
+import {jobFor} from './jobs.mjs';
+import {archive,supervise} from './watch.mjs';
+import {control} from './control.mjs';
+const [run,seed,when='safe',fixture='unique']=process.argv.slice(2);
+assert(['safe','committed','captured','source'].includes(when));
+const job=jobFor(run,Number(seed),fixture);
+const files=archive(job,{type:'host',when});
+let held=false,second=false;
+await supervise(job,files,{
+  host:'a',fallback:'b',
+  async hook({p,attempt,admin,ledger,save,log,client}){
+    if(!attempt&&!held&&p.event===when){
+      const row=await ledger.read();
+      assert.equal(row.rev,p.rev);
+      const a=await admin.api.node.get(job.source),b=await admin.api.node.get(job.destination);
+      assert(a.health==='alive'&&b.health==='alive');
+      if(when==='safe'||when==='committed'){
+        const point=await admin.point(row.state.point.id);
+        const origin=await admin.api.machine.get(row.state.source.id);
+        assert.equal(origin.phase,'paused');
+        assert.equal(origin.on,job.source);
+        assert(point.pinned.on.includes(b.name));
+      }
+      held=true;
+      log('hold-for-removal',{host:p.host,when,rev:p.rev});
+      save('barrier',{when,at:Date.now(),rev:row.rev,state:row.state,
+        workers:[a,b].map(n=>({name:n.name,at:n.at,health:n.health,build:n.build}))});
+      return true; // The SSH session must drop. Never release the held operation.
+    }
+    if(held&&p.event==='committed'&&p.host==='b'&&!second){
+      second=true;
+      log('inject',{victim:'broker',when:'committed',epoch:p.epoch});
+      client.send({kill:'broker'});
+      return true;
+    }
+    return false;
+  },
+  async after(args){
+    const {admin,save}=args;
+    assert(held);
+    const a=await admin.api.node.get(job.source),b=await admin.api.node.get(job.destination);
+    if(when==='safe'||when==='committed')await control(args);
+    const current=await admin.api.node.get(job.source);
+    save('survivors',{a:a.health,b:b.health,afterControl:current.health});
+  }
+});
