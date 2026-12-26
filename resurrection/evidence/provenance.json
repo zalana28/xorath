@@ -1,0 +1,33 @@
+{
+  "provider": "Boxd",
+  "region": "fra",
+  "vcpu": 8,
+  "memoryGiB": 32,
+  "virtax": "0.1.16",
+  "etcd": "3.6.5",
+  "node": "24.24.0",
+  "labCreatedUtc": "2026-12-26T03:26:44Z",
+  "ttlMinutes": 45,
+  "finalInventory": [
+    "No machines.",
+    "No disks.",
+    "No networks.",
+    "No points.",
+    "No public ports."
+  ],
+  "hostStatus": "destroyed",
+  "runtimeFiles": {
+    "run.mjs": "16fe3de5969817b0ea781eaf3c148dda15cfb46f668767d4f618c63e083ba1a3",
+    "broker.mjs": "256d3a4cc882cfb362fffd688813b6e8de6e3fe20f50d3e8ba3ecf174d22b71f",
+    "controller.mjs": "75081a477c3eb31c855f7bd100cf07d9dfdf3276ffa926760eee77a55e0e76bd",
+    "decide.mjs": "02a485c26c40305519445dbf48c8a75deed260a6399765049f037978ba58ac83",
+    "journal.mjs": "52333c4fc4eb3ad38c77ea8d7d6de15783f0f6098aafecf9e12377833eec66ac",
+    "virtax.mjs": "81834462b0bdaa6bebdf68b117df3a0261b1ae9e98aab94882fd97164c399da1",
+    "vmfork.py": "95f8a5c25c387265502489b1dd6ac2e81990945bddab07fc76122566e49a16ff",
+    "workload.py": "98f92844cea4ccf005d688d749940bc57061638f4945a29734e3c5f527eb9415",
+    "package.json": "08dcca41d1377469f9c7be0350628ec117c4da7703871b318e9ba8e83d164291",
+    "package-lock.json": "48d90d7af137a0e8078b6af38d268ff2bf5935c3d836dd9f68dc014a7b3b4f8b",
+    "blackout.mjs": "a5c016ae8a29e8e8f98d50bd397fd5fc9597d4faed4d669e3e48ec3e95b1f144"
+  },
+  "watchdogOnly": "blackout.mjs"
+}

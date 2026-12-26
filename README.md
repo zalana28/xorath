@@ -1,77 +1,65 @@
-# XØRATH v8.0 PARADOX · `vmfork()`
+# XØRATH v9 · RESURRECTION
 
-**One Python call. Eight virtual machines. One port.**
+**Kill the controller after it picks a winner. Can that VM still take the next payment?**
 
-`vmfork(8)` pauses a Python payment importer halfway through the “é” in “café”, with **64 uncommitted SQLite inserts**. Eight VMs resume from the same [Virtax](https://github.com/boxd-sh/virtax) Point. Each returns from the same call with a different index. Only one gets the original TCP port.
+We paused a two-process Python importer with 64 uncommitted SQLite rows, four bytes waiting in a Unix socket and a fee still inside a quote worker. One [Virtax](https://github.com/boxd-sh/virtax) Point resumed in eight separate VMs on a private [Boxd](https://boxd.sh/) host. Only VM 4 earned the original port.
 
-**[Try the eight branches](https://zalana28.github.io/xorath/)** · **[Watch the 2:17 demo](https://zalana28.github.io/xorath/paradox/)** · [Inspect the replay](https://zalana28.github.io/xorath/replay/) · [Read the field report](paradox/REPORT.md)
+[Open the offline replay](resurrection/index.html) · [Watch the 60-second demo](resurrection/demo.mp4) · [Inspect the crash log](resurrection/evidence/eight/events.jsonl) · [Repeat the Boxd lab](resurrection/LAB.md) · [Read the field notes](resurrection/REPORT.md)
 
-[![One Virtax Point fans out to eight VM branches. VM 4 earns port 31415. Open the interactive comparison.](jury/paradox/vmfork.png)](https://zalana28.github.io/xorath/)
+[![Two VMs finish with identical ledgers. One accepts a changed amount, the other refuses it.](resurrection/decision.png)](resurrection/demo.mp4)
 
-## Two VMs wrote 66 rows. Why did only one win?
+## Check it in one command
 
-[VM 4](https://zalana28.github.io/xorath/replay/#forks-4) and [VM 5](https://zalana28.github.io/xorath/replay/#forks-5) finished with the same row count. A customer reused a payment reference with a different amount. One branch caught the conflict. The other silently accepted it as a retry.
-
-| From the same Python frame | VM 4 | VM 5 |
-| --- | --- | --- |
-| Exact retry | 200 · Replay | 200 · Replay |
-| **Changed amount** | **409 · Conflict** | **200 · Replay** |
-| Same reference, different tenant | 201 · Insert | 201 · Insert |
-| Final rows | 66 | 66 |
-| Controller decision | Served on port 31415 | Rejected |
-
-The controller compared all five decisions and every row before moving the original Virtax port. A fresh HTTP request returned the winning ledger after the seven other VMs had been removed. [Inspect the eight recorded continuations.](paradox/evidence/python/eight.json)
-
-## How `vmfork()` works
-
-```python
-from vmfork import vmfork, win
-
-# Simplified interface inside a prepared guest
-i = vmfork(8)
-win(import_payments(plans[i]))
-```
-
-The [runnable importer](paradox/vmfork/example.py) tests eight combinations of tenant scoping, amount comparison and deduplication. The [Python helper](paradox/vmfork/vmfork.py) parks the calling thread. The [controller](paradox/vmfork/race.mjs) publishes a result only when exactly one proposal qualifies.
-
-1. **Capture.** Drain the listener, capture the running machine as a Virtax Point and stop the source.
-2. **Resume.** Each VM gets a separate boot disk and network. A guest-service hook observes the restore. The controller supplies one index and a fresh seed. Python continues with its file cursor, partial line, stack and open transaction.
-3. **Publish.** The controller reserves ownership in etcd and calls the Virtax port API. The winning VM serves new connections. The lab verifies the response, then cleans up.
-
-The control generator produced the same random sample in all eight VMs. Reseeding produced eight different samples. See the [two-VM pilot](paradox/evidence/python/two.json) and [packaged rerun](paradox/evidence/python/packaged.json) for separate runs with different winners.
-
-## Verify locally
-
-With Node.js 24.24+ and Python 3.10+, run the following command from the repository root. It works offline without an account, package install or running database.
+From a clean checkout on Linux or macOS with Node.js 24.24+ and Python 3.10+, run
 
 ```sh
-node paradox/judge.mjs
+npm run judge:v9
 ```
 
-Open the printed HTML path and choose **vmfork()**. The command checks the operator signature, verifies the recorded results in Node and Python, and exports a standalone replay.
+Open `resurrection/index.html` in a browser after downloading the repo. Select any of the 16 VMs, step through the 12 crashes or compare the disk and replay controls. The JSON download is for exploration. The signed originals live under `resurrection/evidence/`.
 
-For a fresh run, follow the [Boxd lab guide](paradox/LAB.md). The packaged installer and two live checks took **5 minutes 35 seconds** once three private machines were available. That is [one recorded run](paradox/evidence/provenance/packaged.json). Live runs incur infrastructure charges.
+No package install, cloud account or running database is needed. The command checks the operator signature, re-evaluates the candidates, reconstructs the incident from raw JSON in a [separate Python verifier](resurrection/verify.py), and repeats both replay controls in SQLite. The lab evidence is operator-recorded. Boxd has not attested to it.
 
-## Beyond the fork · 100 Ghost Writers
+## The one-cent test
 
-In a separate experiment, a payment commits and its HTTP response disappears. Writer B takes over. We restore writer A **100 times from one Point**. Each copy retries P and asks for a fresh debit. A deduplication table alone would miss the second request.
+A customer retried a $263.91 charge as $263.92. Two branches produced the **same 66 rows and $16,516.60 total**. Only one of the two refused the changed amount. Both the decision and the absence of a write matter.
 
-| Boxd experiment | Observed outcome |
+| From the [same cut](resurrection/evidence/eight/cohort.json) | VM 3 | VM 4 |
+| --- | --- | --- |
+| Same tenant, reference and cents | 200 | 200 |
+| Same tenant and reference, one cent more | 200 | **409** |
+| Different tenant, same reference | 201 | 201 |
+| Disposition | Rejected | Port 31415 |
+
+The [validator](resurrection/decide.mjs) inspects observed decisions, writes and the ledger before and after each request. It never gets the strategy bits or an answer from a reference importer. It verifies the guest hooks and continuation identity. A tie goes to the lowest eligible branch index. A failed importer is isolated. If every candidate fails, the broker abstains.
+
+## Why use a VM?
+
+A second payment in the batch depends on a one-shot synthetic quote. The durable job has the input rows and a commitment to that quote. Its actual price and fee live across an importer, a socket and a second process.
+
+| [Eight-strategy experiment](resurrection/REPORT.md) | Original receipts reproduced |
+| --- | ---: |
+| Cold boot a copy of the same Point disk, reload the inputs and request a new quote | 0 / 8 |
+| Restore the live Virtax Point, including both processes | 8 / 8 retained the original quote |
+| Give ordinary SQLite replay the original quote **after** the race | 8 / 8 |
+
+The restarted job settled $163.76. Each restored VM continued with $781.90. A complete input log also works and is much cheaper to replay. Virtax helps when the application has no such log at the cut. A matching replay can reproduce a wrong decision too. Only the business checks authorize a winner.
+
+## Kill it, then use it
+
+| Recorded on Boxd | What survived |
 | --- | --- |
-| [100 restored writers](https://zalana28.github.io/xorath/replay/#ghosts) | **200 explicit refusals**, zero stale debits. Up to six VM restores per wave. Two concurrent ownership checks at peak. |
-| [Loss of a primary](paradox/evidence/outer/host.json) | A first attempt stopped on HTTP 503. After a fix, B recovered through a second election. C confirmed a balance of 65,000 cents. |
-| [One distinguishing question](paradox/REPORT.md#what-did-the-question-buy) | A symbolic selector resolved 24/24 cases with a trusted quote, versus 12/24 for first fit. Six abstentions. Qwen alone found 0/3 distinguishing inputs. |
+| [Eight VMs](resurrection/evidence/eight/events.jsonl) | 12 controller kills, including the gaps between effects and journal acknowledgements. Nine commands from a live former controller refused. |
+| [One failed importer and a slow candidate](resurrection/evidence/chaos/journal.json) | Two valid answers. VM 1 won over VM 3. All 12 cuts and nine stale commands repeated. |
+| [Controller and broker killed together](resurrection/evidence/blackout/watchdog.json) | The port timed out. A fresh process recovered the exact decision at etcd revision 58. The watchdog completed in 2.658 s including the timeout. |
+| [No valid candidate](resurrection/evidence/none/journal.json) | Zero publications, zero port moves. |
 
-## What we built during the hackathon
+A [fresh HTTP client](resurrection/evidence/eight/independent-request.json) checked the winner after the race process exited. The winning VM accepted a new $9.73 payment, replayed the same request and refused $9.74. The ledger grew by one row. Only a separate operator command removed that VM after the receipts were exported.
 
-**New in v8** — the Python continuation API, Virtax port handoff, three-member journal, restored-writer workload, fault drills, bounded repair study, verification tools and offline replay in [paradox/](paradox/).
+## What changed during the hackathon
 
-**Reused from earlier XØRATH editions** — the [Virtax lifecycle helper](immortal/infra.mjs), [guest recorder](immortal/recorder/), model loader and visual assets. The earlier receipt learner runs unchanged as a comparison. The v8 results use fresh lab runs. Earlier metrics are excluded. The [v7 documentation and earlier editions](https://github.com/zalana28/xorath/tree/v7.0.0) remain available separately.
+**New in v9** — a [live quote worker](resurrection/workload.py), [retryable publication and writable service](resurrection/vmfork.py), [restartable controller](resurrection/controller.mjs), [serialized broker](resurrection/broker.mjs), [etcd journal](resurrection/journal.mjs), [Virtax lifecycle](resurrection/virtax.mjs), [process-group crash drill](resurrection/blackout.mjs), controls, verifier and fresh lab evidence.
 
-## Limits
+**Carried forward** — the cooperative Python barrier design, v8 lab installer and v7 guest-service transport. The [v8 README](V8.md), signed PARADOX archive and its 100 restored writers remain separate. Run `node paradox/verify.mjs` to check those earlier results.
 
-This is a cooperative research prototype using synthetic workloads on private Boxd machines in Frankfurt. The application must cooperate at a safe point. Existing TCP sessions do not migrate. The winner reservation and port change are separate operations. We tested controlled failures. Physical site loss remains untested. Evidence is signed by the operator. Boxd has not attested to it. The [field report](paradox/REPORT.md) includes failed attempts, timings and the limits of each claim.
-
-## Previous editions
-
-[The Last Writer v7](https://zalana28.github.io/xorath/last-writer/) · [IMMORTAL v7](https://zalana28.github.io/xorath/immortal/) · [PHOENIX v6](https://zalana28.github.io/xorath/phoenix/) · [Multiverse v5](https://zalana28.github.io/xorath/multiverse/) · [Debugger v4](debugger/) · [Forkline v3.1](https://zalana28.github.io/xorath/forkline/) · [All releases](https://github.com/zalana28/xorath/releases)
+This is a synthetic, cooperative lab on one physical failure domain. Recovery starts after the cohort has been saved. The broker and local etcd endpoint are trusted. Existing TCP sessions do not migrate. Requests can fail during handoff. [See the boundaries and exact timings.](resurrection/REPORT.md)

@@ -41,3 +41,4 @@ node scripts/paradox-pages.mjs
 node scripts/pages-nav.mjs
 node last-writer/browser.cjs _site/last-writer/index.html
 node scripts/paradox-browser.cjs _site
+bash scripts/stage-v9.sh

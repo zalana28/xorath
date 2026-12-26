@@ -38,3 +38,4 @@ jobs:
           npm ci --ignore-scripts
           npx playwright install --with-deps chromium --only-shell
           node paradox/browser.cjs "$RUNNER_TEMP/paradox.html"
+          node resurrection/ui.cjs

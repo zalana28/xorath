@@ -1,0 +1,28 @@
+--- a/run.mjs
++++ b/run.mjs
+@@ -135,2 +135,6 @@
+-    // The fixture's exact failure and tie counts are checked offline by the judge.
+-    // Unrelated branch failures cannot turn a serving handoff into an operator error.
++    assert.equal(
++      completed.length,
++      job.plans.length - (job.fail === undefined ? 0 : 1),
++    );
++    if (job.fail !== undefined) assert(cohort.branches[job.fail].failure);
++    assert.equal(eligible.length, intent.scenario === "chaos" ? 2 : 1);
+--- a/workload.py
++++ b/workload.py
+@@ -2 +1,0 @@
+-from contextlib import closing
+@@ -107,5 +106,2 @@
+-    receipts = []
+-    for plan in job["plans"]:
+-        with closing(ledger(":memory:", job["prefix"])) as db:
+-            receipts.append(digest(settle(db, job["prefix"], quote, plan)))
+-    return receipts
++    return [digest(settle(ledger(":memory:", job["prefix"]), job["prefix"], quote, plan))
++            for plan in job["plans"]]
+@@ -120,2 +116,2 @@
+-        with closing(sqlite3.connect("file:payments.db?mode=rw", uri=True)) as db:
+-            persisted = rows(db)
++        db = sqlite3.connect("file:payments.db?mode=rw", uri=True)
++        persisted = rows(db)

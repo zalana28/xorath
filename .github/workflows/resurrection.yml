@@ -1,0 +1,25 @@
+name: XØRATH v9 recovery evidence
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Verify the signed archives with Node and Python
+        run: |
+          for script in resurrection/lab/*.sh; do bash -n "$script"; done
+          npm run judge:v9
+          node --test paradox/*.test.mjs
+          node paradox/verify.mjs

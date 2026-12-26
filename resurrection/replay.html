@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:"
+    />
+    <title>XØRATH v9 · Resurrection replay</title>
+    <!--FONT-->
+    <!--OFL-->
+    <style>
+      :root {
+        --dark: #091817;
+        --text: #f1fff7;
+        --mint: #a3f4c6;
+        --dim: #bed1ca;
+        --line: #38584e;
+        --pick: #244d40;
+        --amber: #ffc283;
+        --warn: #ffdfbb;
+        --rust: #903700;
+        --deep: #00623e;
+        --gray: #365249;
+        --rule: #b7d0c3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        width: min(90%, 1170px);
+        padding-bottom: 50px;
+        background: var(--dark);
+        color: var(--text);
+        font:
+          450 1rem/1.45 "Public Sans",
+          system-ui,
+          sans-serif;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        min-height: 46px;
+        border: 0;
+        background: none;
+        padding: 8px 12px;
+        transition:
+          background-color 0.15s,
+          color 0.15s,
+          opacity 0.15s;
+      }
+      button:active {
+        opacity: 0.76;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+      }
+      button:hover:not(:disabled) {
+        background: var(--pick);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header,
+      footer,
+      .bar,
+      .line,
+      .tools,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 26px 0 19px;
+        border-bottom: 1px solid var(--line);
+        color: var(--dim);
+      }
+      header strong {
+        color: var(--text);
+        letter-spacing: -0.045em;
+        font-size: 1.3rem;
+      }
+      header b,
+      .ok,
+      .link {
+        color: var(--mint);
+      }
+      header .bar {
+        gap: 12px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        letter-spacing: -0.047em;
+        text-wrap: balance;
+        line-height: 1.05;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 4.25vw, 3.75rem);
+        margin: 38px 0 13px;
+      }
+      h2 {
+        font-size: clamp(1.65rem, 2.35vw, 2.15rem);
+      }
+      h3 {
+        font-size: 1.48rem;
+      }
+      p {
+        font-size: 1.06rem;
+        color: var(--dim);
+        text-wrap: pretty;
+      }
+      nav {
+        justify-content: start;
+        gap: 16px;
+        margin: 22px 0 25px;
+        border-bottom: 1px solid var(--line);
+      }
+      nav button {
+        font-weight: 615;
+        padding: 11px 8px 14px;
+        border-bottom: 3px solid transparent;
+      }
+      nav button[aria-pressed="true"] {
+        color: var(--mint);
+        border-color: var(--mint);
+      }
+      .tools {
+        justify-content: start;
+        gap: 8px;
+      }
+      .border,
+      select {
+        border: 1px solid #638578;
+        border-radius: 7px;
+        background: var(--dark);
+        color: var(--text);
+      }
+      .filled {
+        background: var(--mint);
+        color: var(--dark);
+        font-weight: 680;
+        border-radius: 7px;
+      }
+      .filled:hover:not(:disabled) {
+        background: #c8ffdf;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: clamp(22px, 4vw, 53px);
+        align-items: start;
+      }
+      .line,
+      .branch {
+        border-bottom: 1px solid var(--line);
+      }
+      .line {
+        padding: 13px 0;
+      }
+      .branch {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.54fr 14px;
+        gap: 8px;
+        align-items: center;
+        text-align: left;
+        min-height: 51px;
+      }
+      .branch span:nth-child(3) {
+        text-align: right;
+      }
+      .branch[aria-pressed="true"] {
+        background: var(--pick);
+        box-shadow: inset 3px 0 var(--mint);
+      }
+      .branch[aria-pressed="true"] span:last-child:after {
+        content: "‹";
+      }
+      .branch[aria-pressed="false"] span:last-child:after {
+        content: "›";
+      }
+      .branch .ok {
+        font-weight: 710;
+      }
+      .warn {
+        color: var(--amber);
+      }
+      .mono,
+      code,
+      pre {
+        font:
+          0.94rem/1.45 Menlo,
+          Consolas,
+          monospace;
+        letter-spacing: -0.026em;
+        overflow-wrap: anywhere;
+      }
+      aside {
+        background: var(--text);
+        color: var(--dark);
+        border-radius: 11px;
+        padding: clamp(19px, 2.5vw, 32px);
+      }
+      aside h2 {
+        margin: 12px 0 18px;
+      }
+      aside p {
+        margin: 10px 0;
+        color: var(--gray);
+        font-size: 1rem;
+      }
+      aside .line,
+      aside summary {
+        border-color: var(--rule);
+      }
+      aside .mono {
+        font-size: 0.9rem;
+      }
+      aside .ok {
+        color: var(--deep);
+      }
+      aside .warn {
+        color: var(--rust);
+      }
+      aside h3 {
+        margin-top: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 10px 7px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 0.96rem;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td:not(:first-child) {
+        font-variant-numeric: tabular-nums;
+      }
+      tr.diff {
+        background: var(--warn);
+        color: var(--rust);
+        font-weight: 680;
+      }
+      .notes {
+        margin: 22px 0 0;
+        font-size: 0.95rem;
+      }
+      .wide {
+        margin-top: 25px;
+        padding-top: 15px;
+      }
+      .slider {
+        width: 100%;
+        accent-color: var(--mint);
+        margin: 3px 0;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      summary {
+        cursor: pointer;
+        padding: 12px 0;
+        font-weight: 640;
+        min-height: 46px;
+      }
+      summary:hover {
+        text-decoration: underline;
+      }
+      aside summary:focus-visible {
+        outline-color: var(--deep);
+      }
+      details {
+        margin-top: 12px;
+      }
+      pre {
+        font-size: 0.85rem;
+        white-space: pre-wrap;
+        max-height: 330px;
+        overflow: auto;
+      }
+      footer {
+        margin-top: 36px;
+        border-top: 1px solid var(--line);
+        padding: 18px 0;
+        color: var(--dim);
+        font-size: 0.91rem;
+      }
+      .stages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .stages button {
+        text-align: left;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      .stages button[aria-pressed="true"] {
+        color: var(--mint);
+        background: var(--pick);
+        border-color: var(--mint);
+      }
+      .subhead {
+        margin: 18px 0 14px;
+      }
+      #run {
+        max-width: 100%;
+      }
+      .data {
+        font-size: clamp(1.65rem, 3vw, 2.55rem);
+        font-weight: 680;
+        letter-spacing: -0.045em;
+      }
+      output {
+        display: block;
+        margin-top: 16px;
+      }
+      .ticket {
+        font-weight: 550;
+        line-height: 1.4;
+      }
+      .ticket strong {
+        color: var(--deep);
+      }
+      @media (max-width: 850px) {
+        section {
+          grid-template-columns: 1fr;
+        }
+        .branch {
+          min-height: 48px;
+        }
+        .lead {
+          order: -1;
+        }
+        header {
+          padding: 16px 0;
+        }
+        .tools {
+          gap: 6px;
+        }
+        .replay {
+          display: none;
+        }
+        header strong {
+          font-size: 1.15rem;
+        }
+        h1 {
+          margin-top: 24px;
+        }
+        nav {
+          gap: 7px;
+          justify-content: space-between;
+          margin-top: 18px;
+        }
+        nav button {
+          padding: 8px 4px;
+          font-size: 0.95rem;
+        }
+        #list {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 5px;
+        }
+        .branch {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: start;
+          gap: 1px;
+          border: 1px solid var(--line);
+          border-radius: 6px;
+        }
+        .branch span:nth-child(2),
+        .branch span:last-child {
+          display: none;
+        }
+        .branch span:nth-child(3) {
+          font-size: 0.84rem;
+          text-align: left;
+        }
+        #crash section > div {
+          display: contents;
+        }
+        #crash section {
+          gap: 12px;
+        }
+        #crash .stages {
+          grid-row: 4;
+        }
+        #crash .notes {
+          grid-row: 5;
+        }
+        #modes {
+          display: grid;
+          gap: 8px;
+        }
+        #modes .branch {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .bar,
+        .line {
+          gap: 8px;
+        }
+        .line {
+          padding: 10px 0;
+        }
+        .compact {
+          display: none;
+        }
+        .notes {
+          margin: 12px 0;
+        }
+        table th,
+        table td {
+          padding: 8px 4px;
+          font-size: 0.91rem;
+        }
+        aside {
+          padding: 19px;
+        }
+        .stages button {
+          font-size: 0.91rem;
+        }
+        .stages {
+          margin-bottom: 8px;
+        }
+        .pane {
+          scroll-margin: 18px;
+        }
+        footer {
+          gap: 10px;
+        }
+        select {
+          font-size: 1rem;
+        }
+      }
+      @media (max-width: 440px) {
+        header .bar {
+          gap: 6px;
+        }
+        header .bar span {
+          display: none;
+        }
+        nav {
+          gap: 3px;
+        }
+        nav button {
+          font-size: 0.88rem;
+        }
+        header button {
+          font-size: 0.88rem;
+        }
+        .line,
+        .tools {
+          font-size: 0.95rem;
+        }
+        p {
+          font-size: 1rem;
+        }
+        body {
+          width: 91%;
+        }
+        h1 {
+          font-size: 2.21rem;
+        }
+        .mono,
+        code {
+          font-size: 0.83rem;
+        }
+        td,
+        th {
+          overflow-wrap: anywhere;
+        }
+        .stages button {
+          padding: 8px;
+        }
+        #run {
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <strong>XØRATH　<b>v9</b></strong
+        ><span>/　Resurrection</span>
+      </div>
+      <div class="bar">
+        <span class="replay">Boxd × Virtax　 /　Recorded runs</span
+        ><button id="export" class="border">Save run JSON</button>
+      </div>
+    </header>
+    <main>
+      <h1 id="title"></h1>
+      <p id="intro"></p>
+      <nav aria-label="Explore the lab">
+        <button data-view="compare">Compare VMs</button>
+        <button data-view="crash">Crash timeline</button>
+        <button data-view="why">Why a VM?</button>
+      </nav>
+      <div id="compare">
+        <section>
+          <div>
+            <div class="line">
+              <label for="run"><strong>Choose a run</strong></label>
+              <select id="run">
+                <option value="eight">8 VMs · One winner</option>
+                <option value="chaos">4 VMs · Crash and tie</option>
+                <option value="blackout">2 VMs · Broker restart</option>
+                <option value="none">2 VMs · No winner</option>
+              </select>
+            </div>
+            <div id="list"></div>
+            <p id="summary" class="notes"></p>
+          </div>
+          <aside class="pane" id="detail" aria-live="polite"></aside>
+        </section>
+      </div>
+      <div id="crash" hidden>
+        <section>
+          <div>
+            <div class="bar">
+              <div class="tools">
+                <button class="filled" id="play">Play cuts</button
+                ><button class="border" id="back">Previous</button
+                ><button class="border" id="next">Next</button>
+              </div>
+              <strong id="position"></strong>
+            </div>
+            <input
+              type="range"
+              class="slider"
+              min="1"
+              max="12"
+              value="2"
+              id="slider"
+              aria-label="Select a controller crash"
+            />
+            <div class="stages" id="stages"></div>
+            <p class="notes">
+              These are the 12 interruptions from the eight-VM run. The journal
+              also refused nine commands from a former controller.
+            </p>
+          </div>
+          <aside class="pane" id="step" aria-live="polite"></aside>
+        </section>
+        <details class="wide" id="blackout">
+          <summary>What if the controller and broker both die?</summary>
+          <div id="watch"></div>
+        </details>
+      </div>
+      <div id="why" hidden>
+        <section>
+          <div>
+            <h2 class="subhead">One quote, three ways to resume.</h2>
+            <p>
+              At the cut, the importer had 64 pending inserts. The gross price
+              was queued in a Unix socket. The fee was still in a second
+              process. Only the quote’s fingerprint reached disk.
+            </p>
+            <div id="modes" style="margin-top: 24px"></div>
+            <p class="notes">
+              Each match compares a strategy with its own recorded result. Even
+              an incorrect strategy can be reproduced faithfully.
+            </p>
+          </div>
+          <aside class="pane" id="metric" aria-live="polite"></aside>
+        </section>
+      </div>
+      <details id="raw" class="wide">
+        <summary>Inspect the recorded evidence</summary>
+        <pre id="json" tabindex="0"></pre>
+      </details>
+    </main>
+    <footer>
+      <span
+        >Recorded in Frankfurt on 26 Dec 2026 · Synthetic payments · Offline
+        replay</span
+      ><code>npm run judge:v9</code>
+    </footer>
+    <script type="application/json" id="records">
+      <!--DATA-->
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        runs = JSON.parse($("records").textContent),
+        eight = runs.eight,
+        events = eight.events,
+        kills = events.filter((e) => e.signal === "SIGKILL"),
+        cost = (n) =>
+          "$" +
+          (n / 100).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+      const captions = {
+        compare: [
+          "Which VM should take the next payment?",
+          "Two ledgers match down to the last cent. Check what happened when a customer changed the amount.",
+        ],
+        crash: [
+          "Kill the controller. Keep the decision.",
+          "Step through the real process exits and the next controller’s first durable state. Playback is slowed for inspection.",
+        ],
+        why: [
+          "What did Virtax preserve?",
+          "A copy of the disk can restart the job. A live Point also keeps the quote that was in flight.",
+        ],
+      };
+      let view = "compare",
+        run = "eight",
+        selected = 3,
+        step = 1,
+        mode = 1,
+        timer;
+      const status = [
+        "Exact retry",
+        "Changed amount",
+        "Other tenant",
+        "New settlement",
+        "Settlement retry",
+      ];
+      function json(record) {
+        $("json").textContent = JSON.stringify(record, null, 2);
+      }
+      function show(name) {
+        pause();
+        view = name;
+        for (const b of document.querySelectorAll("[data-view]")) {
+          const on = b.dataset.view === name;
+          b.setAttribute("aria-pressed", on);
+          $(b.dataset.view).hidden = !on;
+        }
+        $("raw").open = false;
+        [$("title").textContent, $("intro").textContent] = captions[name];
+        if (name === "compare") inspect(selected);
+        else if (name === "crash") showStep(step);
+        else price(mode);
+      }
+      document
+        .querySelectorAll("[data-view]")
+        .forEach((b) => (b.onclick = () => show(b.dataset.view)));
+      function label(b, d) {
+        if (b.failure) return "Importer stopped";
+        if (d.winner?.vm === b.vm) return "Port " + runs[run].cohort.port.port;
+        if (d.eligible.includes(b.index)) return "Valid · tied";
+        const reason = d.rejected.find((r) => r.index === b.index).reason;
+        return (
+          {
+            "duplicate insert": "Duplicate insert",
+            "unknown reference for this tenant": "Wrong tenant",
+            "changed amount must conflict": "Missed conflict",
+          }[reason] || reason
+        );
+      }
+      function list() {
+        const {
+            cohort: r,
+            journal: { state: s },
+          } = runs[run],
+          d = s.decision;
+        $("list").innerHTML = r.branches
+          .map(
+            (b) =>
+              '<button class="branch" data-index="' +
+              b.index +
+              '"><strong>VM ' +
+              b.index +
+              '</strong><span class="mono">' +
+              (b.reply ? b.reply.result.rows.length + " rows" : "No rows") +
+              '</span><span class="' +
+              (d.eligible.includes(b.index) ? "ok" : b.failure ? "warn" : "") +
+              '">' +
+              label(b, d) +
+              '</span><span aria-hidden="true"></span></button>',
+          )
+          .join("");
+        for (const button of $("list").children)
+          button.onclick = () => {
+            inspect(+button.dataset.index);
+            if (
+              matchMedia("(max-width:850px)").matches &&
+              $("detail").getBoundingClientRect().top > innerHeight * 0.58
+            )
+              $("detail").scrollIntoView({ block: "start" });
+          };
+        $("summary").textContent = {
+          eight:
+            "Compare VM 3 with VM 4. Both finished with 66 rows. Only VM 4 passed all five checks.",
+          chaos:
+            "VM 2 stopped. VM 3 was deliberately delayed. VMs 1 and 3 both qualified, so the lower index won.",
+          blackout:
+            "Both control processes died after the claim. A new broker recovered VM 0 from the journal.",
+          none: "Neither proposal was safe. The broker abstained without publishing or moving the port.",
+        }[run];
+      }
+      function inspect(i) {
+        selected = i;
+        const pairText = captions.compare;
+        const runText =
+          {
+            chaos: [
+              "What if two candidates qualify?",
+              "One importer stopped and another took longer. Inspect both valid candidates and the tie-break.",
+            ],
+            blackout: [
+              "Can a new broker keep the same winner?",
+              "The controller and broker went down together. The crash timeline includes the watchdog’s recovery record.",
+            ],
+            none: [
+              "When should the broker refuse to publish?",
+              "Both candidates failed a payment rule. The journal records an abstention and no port move.",
+            ],
+          }[run] || pairText;
+        [$("title").textContent, $("intro").textContent] = runText;
+        const {
+            cohort: r,
+            journal: { state: s },
+          } = runs[run],
+          b = r.branches[i],
+          winner = s.decision.winner,
+          w = winner && r.branches[winner.index];
+        for (const el of $("list").children)
+          el.setAttribute("aria-pressed", +el.dataset.index === i);
+        json(b);
+        const target = $("detail");
+        const heading =
+          '<div class="bar mono"><span>VM ' +
+          i +
+          "</span><strong>" +
+          label(b, s.decision) +
+          "</strong></div>";
+        if (!b.reply) {
+          target.innerHTML =
+            heading +
+            '<h2>No proposal arrived.</h2><p>This importer stopped before it could finish. The other three branches were evaluated independently.</p><p class="mono">' +
+            b.vm +
+            "</p>";
+          return;
+        }
+        const result = b.reply.result;
+        const pair = w && b.vm === w.vm ? null : w;
+        const sum = result.rows.reduce((s, row) => s + row[2], 0);
+        const amount = result.trace[0].input[2];
+        const same =
+          pair &&
+          JSON.stringify(result.rows) ===
+            JSON.stringify(pair.reply.result.rows);
+        const tn = label(b, s.decision);
+        const explain =
+          {
+            "Missed conflict":
+              "The amount changed under the same tenant and reference. A replay hides the mismatch. The correct response is 409 with zero writes.",
+            "Duplicate insert":
+              "The original payment already existed. This candidate inserted a duplicate on the first retry.",
+            "Wrong tenant":
+              "The new tenant can reuse this reference. This candidate treated it as another customer’s existing charge.",
+            "Valid · tied":
+              "Both implementations satisfied all checks. The lower branch index won, independent of arrival order.",
+          }[tn] ||
+          "A new payment added one row. The retry and changed amount produced no additional writes.";
+        const cells = result.trace
+          .map((t, k) => {
+            const other = pair ? pair.reply.result.trace[k].status : t.writes;
+            const invalid = t.status !== [200, 409, 201, 201, 200][k];
+            return (
+              '<tr class="' +
+              (invalid ? "diff" : "") +
+              '"><td>' +
+              status[k] +
+              "</td><td>" +
+              t.status +
+              "</td><td>" +
+              other +
+              "</td></tr>"
+            );
+          })
+          .join("");
+        target.innerHTML =
+          heading +
+          "<h2>" +
+          cost(amount) +
+          " → " +
+          cost(amount + 1) +
+          '</h2><p class="ticket">' +
+          result.rows.length +
+          " rows　 /　" +
+          cost(sum) +
+          '</p><table aria-label="Payment decisions"><thead><tr><th>Request</th><th>VM ' +
+          i +
+          "</th><th>" +
+          (pair ? "VM " + pair.index : "Writes") +
+          "</th></tr></thead><tbody>" +
+          cells +
+          "</tbody></table><h3>" +
+          (same && tn === "Missed conflict"
+            ? "Same rows. Wrong decision."
+            : tn) +
+          "</h3><p>" +
+          explain +
+          "</p>" +
+          (b.vm === winner?.vm
+            ? '<p class="ticket"><strong>POST /pay　201 → 200 → 409</strong><br>66 → 67 rows after recovery.</p>'
+            : "") +
+          '<details><summary>Machine and receipt</summary><p class="mono">' +
+          b.vm +
+          '</p><p class="mono">' +
+          b.reply.receipt +
+          "</p></details>";
+      }
+      $("run").onchange = (e) => {
+        run = e.target.value;
+        list();
+        inspect({ eight: 3, chaos: 2, blackout: 0, none: 1 }[run]);
+      };
+      const cuts = [
+        [
+          "Prepared",
+          "All proposals are saved. The replacement checks the cohort and chooses a winner.",
+        ],
+        [
+          "Chosen",
+          "VM 4 owns the decision in etcd. The next controller must publish that VM, even though the port still points at the stopped origin.",
+        ],
+        [
+          "Publish sent",
+          "The guest opened its listener. The controller died before recording the acknowledgement. Repeating publish leaves one listener.",
+        ],
+        [
+          "Published",
+          "The journal knows that the winner is listening. The replacement can now move the existing port.",
+        ],
+        [
+          "Port moved",
+          "The port already points at VM 4. Reading it back prevents a second allocation after the lost reply.",
+        ],
+        [
+          "Routed",
+          "A new connection reached VM 4. The broker can remove the other machines without touching the winner.",
+        ],
+        [
+          "Losers removed",
+          "The next prune finds only the winner. No machine is removed twice.",
+        ],
+        [
+          "Pruned",
+          "One VM remains. The next request tests whether the restored application can really write.",
+        ],
+        [
+          "Payment sent",
+          "The payment committed before the acknowledgement. Retrying the same reference returned 200 with no second write.",
+        ],
+        [
+          "Written",
+          "The charge is in the journal. A changed amount must still return 409.",
+        ],
+        [
+          "Probe sent",
+          "Both checks finished. They can be repeated safely because neither changes the ledger.",
+        ],
+        [
+          "Serving",
+          "The winner survived the final controller. A separate client confirmed the same port, receipt and 67 rows.",
+        ],
+      ];
+      $("stages").innerHTML = cuts
+        .map(
+          ([name], i) =>
+            '<button data-cut="' +
+            i +
+            '">' +
+            (i + 1) +
+            ". " +
+            name +
+            "</button>",
+        )
+        .join("");
+      function showStep(i) {
+        step = i;
+        const e = kills[i],
+          j = events.indexOf(e),
+          takeover = events.slice(j + 1).find((x) => x.kind === "takeover");
+        const prior = events
+          .slice(0, j)
+          .findLast((x) => x.kind === "record" || x.kind === "prepared");
+        const action = events
+          .slice(j + 1)
+          .find((x) => x.kind === "effect" || x.kind === "served");
+        const info = (k, v) =>
+          '<div class="line"><span>' +
+          k +
+          "</span><strong>" +
+          v +
+          "</strong></div>";
+        $("slider").value = i + 1;
+        $("position").textContent = i + 1 + " / 12";
+        $("back").disabled = i === 0;
+        $("next").disabled = i === 11;
+        for (const el of $("stages").children)
+          el.setAttribute("aria-pressed", +el.dataset.cut === i);
+        $("step").innerHTML =
+          '<div class="mono warn">SIGKILL　 /　PID ' +
+          e.pid +
+          "</div><h2>" +
+          cuts[i][0] +
+          "</h2><p>" +
+          cuts[i][1] +
+          "</p>" +
+          info("Last saved phase", prior.phase || "prepared") +
+          info("Next generation", takeover.epoch) +
+          info("Journal revision", takeover.rev) +
+          info("Next recorded action", action.op || action.kind) +
+          '<p class="mono">Cut at +' +
+          (e.ts - events[0].ts) +
+          " ms</p>";
+        json({ exit: e, takeover, next: action });
+      }
+      function pause() {
+        clearInterval(timer);
+        timer = null;
+        $("play").textContent = "Play cuts";
+      }
+      for (const b of $("stages").children)
+        b.onclick = () => {
+          pause();
+          showStep(+b.dataset.cut);
+        };
+      $("back").onclick = () => {
+        pause();
+        showStep(step - 1);
+      };
+      $("next").onclick = () => {
+        pause();
+        showStep(step + 1);
+      };
+      $("slider").oninput = (e) => {
+        pause();
+        showStep(e.target.value - 1);
+      };
+      $("play").onclick = () => {
+        if (timer) return pause();
+        if (step === 11) showStep(0);
+        $("play").textContent = "Pause";
+        timer = setInterval(() => {
+          showStep(step + 1);
+          if (step === 11) pause();
+        }, 3000);
+      };
+      const watch = runs.blackout.watchdog;
+      $("watch").innerHTML =
+        "<p>In the two-VM run the watchdog killed process group " +
+        watch.pid +
+        " after etcd revision " +
+        watch.claim.rev +
+        ". The health request timed out. Process " +
+        watch.replacement +
+        " resumed the saved decision. The watchdog finished in " +
+        ((watch.recoveredAt - watch.lostAt) / 1000).toFixed(3) +
+        " seconds including that probe.</p>";
+      const modes = [
+        [
+          "Cold boot",
+          "Disk only",
+          "The job still contained the input rows, but the open transaction rolled back. A new quote changed the settlement.",
+        ],
+        [
+          "Virtax Point",
+          "VM memory + disk",
+          "The VM resumed the live socket, both processes and the open transaction. All eight branches recovered the original quote.",
+        ],
+        [
+          "Full replay",
+          "Original quote supplied",
+          "After publication we supplied the original quote to ordinary SQLite replay. All eight outcomes matched. A complete input log is enough for this workload.",
+        ],
+      ];
+      $("modes").innerHTML = modes
+        .map(
+          ([name], i) =>
+            '<button data-mode="' +
+            i +
+            '" class="branch"><strong>' +
+            name +
+            "</strong><span></span><span>" +
+            [0, 8, 8][i] +
+            ' / 8</span><span aria-hidden="true"></span></button>',
+        )
+        .join("");
+      for (const b of $("modes").children)
+        b.onclick = () => price(+b.dataset.mode);
+      function price(i) {
+        mode = i;
+        const c = eight.cohort;
+        const q =
+          i === 0 ? c.restart.replacement : c.branches[0].reply.result.quote;
+        const receipts = [
+          c.restart.digests,
+          c.branches.map((b) => b.reply.receipt),
+          eight.transcript.digests,
+        ][i];
+        const matches = c.branches.filter(
+          (b) => b.reply.receipt === receipts[b.index],
+        ).length;
+        for (const el of $("modes").children)
+          el.setAttribute("aria-pressed", +el.dataset.mode === i);
+        $("metric").innerHTML =
+          '<div class="mono">' +
+          modes[i][1] +
+          "</div><h2>" +
+          matches +
+          " of 8 matches</h2><p>" +
+          modes[i][2] +
+          '</p><div class="line">Gross<strong>' +
+          cost(q[0]) +
+          '</strong></div><div class="line">Fee<strong>− ' +
+          cost(q[1]) +
+          '</strong></div><div class="line">Net settlement<span class="data">' +
+          cost(q[0] - q[1]) +
+          "</span></div><p>Times for these three methods cover different work. The comparison checks receipt equality.</p>";
+        json({ quote: q, proposalReceipts: receipts, point: c.point });
+      }
+      $("export").onclick = () => {
+        const name = view === "compare" ? run : "eight";
+        const a = document.createElement("a");
+        a.download = "xorath-v9-" + name + ".json";
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(runs[name])], { type: "application/json" }),
+        );
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      };
+      list();
+      show("compare");
+    </script>
+  </body>
+</html>
