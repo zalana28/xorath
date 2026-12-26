@@ -1,0 +1,668 @@
+{
+  "excludedFromMeasuredSuite": true,
+  "notes": [
+    {
+      "phase": "pilot",
+      "detail": "The first three single-tenant isolated hosts could not form a cluster. No application trial."
+    },
+    {
+      "phase": "xfirst",
+      "detail": "The stop path referred to the wrong machine field. The first attempt and its manual recovery share one transcript."
+    },
+    {
+      "phase": "xdrill1",
+      "detail": "Port contention prevented the test process from serving. Excluded."
+    },
+    {
+      "phase": "xdrill2",
+      "detail": "The checkout recovered, but the cold twin could not start. The guest now syncs before capture."
+    },
+    {
+      "phase": "xdrill3",
+      "detail": "Completed six disruptions and a cold boot on the original timed fixture. Excluded from the new suite."
+    },
+    {
+      "phase": "xloss01",
+      "detail": "An absent worker could not acknowledge a final VM phase. Corrected desired-state cleanup and resumed."
+    },
+    {
+      "phase": "lane1, loss02, loss03",
+      "detail": "The operator was interrupted. One early lane receipt was recovered. No complete host-loss receipts. All seven outer machines expired."
+    },
+    {
+      "phase": "xloss04",
+      "detail": "Two setup calls used the same temporary path. Restarted one journal member. The timed PostgreSQL lock advanced before inspection. Resumed separately."
+    },
+    {
+      "phase": "xloss05",
+      "detail": "The timed PostgreSQL lock advanced before inspection. Resumed separately."
+    },
+    {
+      "phase": "xloss06..09",
+      "detail": "Four timed-fixture runs completed. These hosts are outside the ten final trials."
+    },
+    {
+      "phase": "xf20261226",
+      "detail": "The first sweep stopped each lane on error. Four early passes and eight failures. After fixing the fixture and guest recovery, all 100 seeded cases used new xq keys."
+    },
+    {
+      "phase": "xfence setup",
+      "detail": "Peer identity validation rejected the relay configuration. Removed that configuration and confirmed healthy direct peer TLS. The measured experiment pauses the dedicated journal process."
+    },
+    {
+      "phase": "loss14, loss15 setup",
+      "detail": "A local path variable was missing during journal setup. Both clusters started their journal before any checkout. No application result was retried here."
+    },
+    {
+      "phase": "xdrill10",
+      "detail": "Nine actions were requested. Three controller exits were observed instead of five because two requests were issued before a replacement controller was dispatched. The verifier rejected the experiment despite the single order. A new schedule enforces distinct live processes between interventions.",
+      "witnessSHA256": "ce7e180bdd3ce9ed14b16a567a4a13e9e86dadb6b11cf357cebac1d4d5f5da5f"
+    }
+  ],
+  "legacy": [
+    {
+      "witnessSHA256": "703aa460f0cf28e5ea8216426a756e1ad40d378bb0df4d78c243a5abcf6b5154",
+      "run": "xdrill1",
+      "trial": "gate",
+      "events": 25,
+      "observedFaults": [],
+      "http": [],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null
+    },
+    {
+      "witnessSHA256": "449d8027a80446555a2f35d87980fcf3ff65e6d61b26745b1103fcb7574658a4",
+      "run": "xdrill2",
+      "trial": "gate",
+      "events": 82,
+      "observedFaults": [
+        "controller",
+        "broker",
+        "branch",
+        "controller",
+        "winner",
+        "broker"
+      ],
+      "http": [
+        0,
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "c2f114405803f26f930da4fa8b4164cdaaa1e21f6b7a869126b2d8995dc1d03e",
+      "run": "xdrill3",
+      "trial": "gate",
+      "events": 82,
+      "observedFaults": [
+        "controller",
+        "broker",
+        "branch",
+        "controller",
+        "winner",
+        "broker"
+      ],
+      "http": [
+        0,
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "d53a7d157b7848ea9c9500455bb372d91baf078c06b82c53e6088dcc8f4c1b0d",
+      "run": "xfirst",
+      "trial": "gate",
+      "events": 81,
+      "observedFaults": [
+        "controller",
+        "broker",
+        "branch",
+        "controller"
+      ],
+      "http": [
+        0,
+        503,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "failure",
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "07775bc5d1fbfbba3872634b8c74325a2c85b7e4a93a8ea0a02daf29a2a96972",
+      "run": "xloss01",
+      "trial": "gate",
+      "events": 64,
+      "observedFaults": [
+        "broker"
+      ],
+      "http": [
+        0,
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "finalOrderCount": 1,
+      "phase": "done",
+      "manualResume": {
+        "witnessSHA256": "8407e808345cf62b8d1144a2a063ec5d8f8a85585968a255b36154af07f3d59b",
+        "run": "xloss01",
+        "trial": "gate",
+        "events": 75,
+        "observedFaults": [
+          "broker"
+        ],
+        "http": [
+          0,
+          0,
+          200,
+          200,
+          409,
+          409,
+          200,
+          200,
+          409,
+          409
+        ],
+        "outcomes": [
+          "failure",
+          "accepted"
+        ],
+        "zeroInventory": true,
+        "finalOrderCount": 1,
+        "phase": "done"
+      }
+    },
+    {
+      "witnessSHA256": "a6ed4828238e6d1260bae0ddcf2c3e0f9c35b11f77470ebb950834d708a3a866",
+      "run": "xf20261226n000",
+      "trial": "lane1",
+      "events": 55,
+      "observedFaults": [
+        "controller"
+      ],
+      "http": [
+        201,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "1167fd19a8f1d32ef2490eeae511467a9fe10e4c539aa5d2b238753082a69747",
+      "run": "xloss04",
+      "trial": "loss04",
+      "events": 32,
+      "observedFaults": [],
+      "http": [
+        0,
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "manualResume": {
+        "witnessSHA256": "c4571e5b4f5b1cafdf50c73f286352e91ac955bae13f00b209cd6e20f6b10c61",
+        "run": "xloss04",
+        "trial": "loss04",
+        "events": 81,
+        "observedFaults": [],
+        "http": [
+          0,
+          503,
+          200,
+          200,
+          409,
+          409
+        ],
+        "outcomes": [
+          "failure",
+          "accepted"
+        ],
+        "zeroInventory": true,
+        "finalOrderCount": 1,
+        "phase": "done"
+      }
+    },
+    {
+      "witnessSHA256": "4529dd0f382c0dacc531c37252d3d2158243fcca524b5b6d279608c398524b1a",
+      "run": "xloss05",
+      "trial": "loss05",
+      "events": 32,
+      "observedFaults": [],
+      "http": [
+        0,
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "manualResume": {
+        "witnessSHA256": "c4e8a45362685dbb650f295c868d9359a60efb64d8ff524cce364d093cf794ad",
+        "run": "xloss05",
+        "trial": "loss05",
+        "events": 81,
+        "observedFaults": [],
+        "http": [
+          0,
+          503,
+          200,
+          200,
+          409,
+          409
+        ],
+        "outcomes": [
+          "failure",
+          "accepted"
+        ],
+        "zeroInventory": true,
+        "finalOrderCount": 1,
+        "phase": "done"
+      }
+    },
+    {
+      "witnessSHA256": "f395ffb9230e1cde3d46bf4c7854c775ea3f9cc28e036a8a75eb0d92010d7bdb",
+      "run": "xloss06",
+      "trial": "loss06",
+      "events": 64,
+      "observedFaults": [
+        "broker"
+      ],
+      "http": [
+        0,
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "410c02e39bc9e8930ba917492ec74741332ca63e7b32bef12985bd217a9c04d8",
+      "run": "xloss07",
+      "trial": "loss07",
+      "events": 64,
+      "observedFaults": [
+        "broker"
+      ],
+      "http": [
+        0,
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "f1d4b46aaa93166ad16bcac43cc154c9fff09f3e821c8a14b9f1e6451e84657b",
+      "run": "xloss08",
+      "trial": "loss08",
+      "events": 64,
+      "observedFaults": [
+        "broker"
+      ],
+      "http": [
+        0,
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "8389fad6b64e7c6d25f154bc8ecd07e9273d1e5cb9524ccf1ca35a215abf4d0a",
+      "run": "xloss09",
+      "trial": "loss09",
+      "events": 64,
+      "observedFaults": [
+        "broker"
+      ],
+      "http": [
+        0,
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    }
+  ],
+  "timedSweep": [
+    {
+      "witnessSHA256": "67b4a07806be475ad2c84875d6356bfbdc20b712ed67887d6fbb40f1000c32bf",
+      "run": "xf20261226n000",
+      "trial": "l1",
+      "events": 55,
+      "observedFaults": [
+        "controller"
+      ],
+      "http": [
+        201,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "085fcc20030546855029e4d74db785ca4546c9cb7005cd1df2fc9005d015f300",
+      "run": "xf20261226n001",
+      "trial": "l1",
+      "events": 64,
+      "observedFaults": [
+        "broker"
+      ],
+      "http": [
+        0,
+        200,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "9d759eb21d2d13be18b1463eefdcf1aa8830d6ac9e85ccf63243893763d5435b",
+      "run": "xf20261226n002",
+      "trial": "l1",
+      "events": 54,
+      "observedFaults": [
+        "winner"
+      ],
+      "http": [
+        201,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "b605d24ce7001667552290b67c2a0e5294f47da2d4ef4a43a527dd4194132560",
+      "run": "xf20261226n003",
+      "trial": "l1",
+      "events": 41,
+      "observedFaults": [
+        "branch"
+      ],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "control connection dropped",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    },
+    {
+      "witnessSHA256": "572b270d859f1c3419901b1d80feaf95c9cbe40dc83750ccbf2ff7bbf270a6af",
+      "run": "xf20261226n013",
+      "trial": "l2",
+      "events": 24,
+      "observedFaults": [],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "unreachable guest",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    },
+    {
+      "witnessSHA256": "950abfc6abdc6d8d1b70448c4954e8944cc9ab5f8e21f08b2f5a9eb460dc1197",
+      "run": "xf20261226n026",
+      "trial": "l3",
+      "events": 28,
+      "observedFaults": [
+        "branch"
+      ],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "changed session set before inspection",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    },
+    {
+      "witnessSHA256": "6a9a652986da7f8762a537fadbc36961dd3d70fb62315a55584ec4cfe068640b",
+      "run": "xf20261226n039",
+      "trial": "l4",
+      "events": 24,
+      "observedFaults": [],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "changed session set before inspection",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    },
+    {
+      "witnessSHA256": "fe6abaa063e3755729a32cbc87896e8638a4ca9649a248c5e513cee22e4cad33",
+      "run": "xf20261226n052",
+      "trial": "l5",
+      "events": 24,
+      "observedFaults": [],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "changed session set before inspection",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    },
+    {
+      "witnessSHA256": "227adf553c5e4c1288dee4a570dc59f56aea27349c9beb4868cf9cd0ec1c4eb1",
+      "run": "xf20261226n064",
+      "trial": "l6",
+      "events": 27,
+      "observedFaults": [
+        "controller"
+      ],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "unreachable guest",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    },
+    {
+      "witnessSHA256": "0961634f90840d06ca350c94c129da0792d7306beb9dbd904f1ac4b4cb2a680d",
+      "run": "xf20261226n076",
+      "trial": "l7",
+      "events": 24,
+      "observedFaults": [],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "changed session set before inspection",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    },
+    {
+      "witnessSHA256": "f9d93c5ac218496ee9d98fed6b0ba53110af1fb60f5977ed529e706d96ad78cf",
+      "run": "xf20261226n088",
+      "trial": "l8",
+      "events": 54,
+      "observedFaults": [
+        "winner"
+      ],
+      "http": [
+        201,
+        200,
+        409,
+        409
+      ],
+      "outcomes": [
+        "accepted"
+      ],
+      "zeroInventory": true,
+      "finalOrderCount": 1,
+      "phase": "done"
+    },
+    {
+      "witnessSHA256": "29d9ea16e69e703848e7d67daf4f35fdf2e5fa465c04fe6cb98a0baffb89b52f",
+      "run": "xf20261226n089",
+      "trial": "l8",
+      "events": 41,
+      "observedFaults": [
+        "branch"
+      ],
+      "http": [
+        503
+      ],
+      "outcomes": [
+        "failure"
+      ],
+      "zeroInventory": null,
+      "issue": "control connection dropped",
+      "afterOperatorCleanup": {
+        "machine": 0,
+        "point": 0,
+        "disk": 0,
+        "network": 0,
+        "port": 0
+      }
+    }
+  ]
+}
